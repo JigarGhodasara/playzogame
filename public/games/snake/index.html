@@ -252,7 +252,13 @@ function step(){
   trails.push({x:snake[0].x*SIZE+SIZE/2,y:snake[0].y*SIZE+SIZE/2,a:0.8});
   if(trails.length>6)trails.shift();
 
-  if(h.x<0||h.x>=COLS||h.y<0||h.y>=ROWS||snake.some(s=>s.x===h.x&&s.y===h.y)){
+  // Wrap around walls
+  if(h.x<0)h.x=COLS-1;
+  if(h.x>=COLS)h.x=0;
+  if(h.y<0)h.y=ROWS-1;
+  if(h.y>=ROWS)h.y=0;
+  // Game over only on self-collision
+  if(snake.some(s=>s.x===h.x&&s.y===h.y)){
     alive=false;
     sfx.die();
     navigator.vibrate?.([30,20,30]);
