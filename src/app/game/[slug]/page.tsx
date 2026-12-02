@@ -10,7 +10,30 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const game = getGameBySlug(slug);
-  return { title: game ? `${game.name} - PlayzoGame` : "PlayzoGame" };
+  if (!game) return { title: "PlayzoGame" };
+  const desc = game.desc[0].replace(/<[^>]*>/g, "");
+  return {
+    title: `Play ${game.name} Free Online | PlayzoGame`,
+    description: desc,
+    keywords: [...game.tags.map(t => t.toLowerCase()), game.name.toLowerCase(), "free online game", "play online", "html5 game", "browser game"],
+    openGraph: {
+      title: `Play ${game.name} Free Online | PlayzoGame`,
+      description: desc,
+      url: `https://www.playzogame.com/game/${slug}`,
+      siteName: "PlayzoGame",
+      images: [{ url: `https://www.playzogame.com${game.img}`, width: 400, height: 400, alt: game.name }],
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `Play ${game.name} Free Online`,
+      description: desc,
+      images: [`https://www.playzogame.com${game.img}`],
+    },
+    alternates: {
+      canonical: `https://www.playzogame.com/game/${slug}`,
+    },
+  };
 }
 
 export default async function GamePage({ params }: { params: Promise<{ slug: string }> }) {

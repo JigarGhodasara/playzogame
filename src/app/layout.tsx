@@ -4,8 +4,43 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "PlayzoGame",
-  description: "Thousands of free games at your fingertips — no downloads, no signups.",
+  title: {
+    default: "PlayzoGame - Play Free Online Games | No Downloads, No Signups",
+    template: "%s - PlayzoGame",
+  },
+  description: "Play 20+ free online HTML5 games instantly on PlayzoGame. No downloads, no signups required. Enjoy Tetris, Snake, 2048, Space Invaders, Pong and more on any device!",
+  keywords: ["free online games", "play games online", "HTML5 games", "browser games", "no download games", "free games", "arcade games", "puzzle games", "classic games", "playzogame"],
+  authors: [{ name: "PlayzoGame" }],
+  creator: "PlayzoGame",
+  publisher: "PlayzoGame",
+  metadataBase: new URL("https://www.playzogame.com"),
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://www.playzogame.com",
+    siteName: "PlayzoGame",
+    title: "PlayzoGame - Play Free Online Games | No Downloads, No Signups",
+    description: "Play 20+ free online HTML5 games instantly. No downloads, no signups. Enjoy Tetris, Snake, 2048, Space Invaders, Pong and more!",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "PlayzoGame - Play Free Online Games",
+    description: "Play 20+ free online HTML5 games instantly. No downloads, no signups required!",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: {
+    canonical: "https://www.playzogame.com",
+  },
   icons: {
     icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%234c1d95'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial Black,Impact,sans-serif' font-weight='900' font-size='20' letter-spacing='-1'%3E%3Ctspan fill='white'%3EP%3C/tspan%3E%3Ctspan fill='%23a78bfa'%3EG%3C/tspan%3E%3C/text%3E%3C/svg%3E",
   },
