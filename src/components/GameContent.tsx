@@ -42,23 +42,24 @@ export default function GameContent({ game, otherGames }: { game: Game; otherGam
       />
       <div className="max-w-[720px] mx-auto" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px))" }}>
         {/* Title */}
-        <div className="text-center py-10">
-          <h1 className="text-[2.2rem] font-black uppercase" style={{ letterSpacing: "0.04em" }}>
+        <div className={`text-center ${playing ? "py-3" : "py-10"}`}>
+          <h1 className={`font-black uppercase ${playing ? "text-[1.3rem]" : "text-[2.2rem]"}`} style={{ letterSpacing: "0.04em" }}>
             {game.name}
           </h1>
         </div>
 
         {playing ? (
-          /* Game iframe */
+          /* Game iframe — full width, maximized height on mobile */
           <div className="mb-8">
             <div
               className="relative w-full rounded-[var(--radius)] overflow-hidden"
-              style={{ aspectRatio: "4/3", boxShadow: "var(--shadow-hover)" }}
+              style={{ height: "min(calc(100vw - 32px), calc(100vh - 140px))", boxShadow: "var(--shadow-hover)" }}
             >
               <iframe
                 src={`/games/${game.slug}/index.html`}
                 className="absolute inset-0 w-full h-full border-none"
-                allow="autoplay"
+                allow="autoplay; fullscreen"
+                style={{ touchAction: "none" }}
               />
             </div>
             <div className="flex justify-center mt-4">

@@ -34,10 +34,10 @@
   body{
     background:radial-gradient(ellipse at 50% 20%,var(--bg3),var(--bg2) 50%,var(--bg1));
     color:var(--fg);font-family:'Nunito',system-ui,sans-serif;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-    padding-left:max(16px,env(safe-area-inset-left,0px));
-    padding-right:max(16px,env(safe-area-inset-right,0px));
-    padding-block:16px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    padding-left:max(8px,env(safe-area-inset-left,0px));
+    padding-right:max(8px,env(safe-area-inset-right,0px));
+    padding-block:6px;
     user-select:none;-webkit-user-select:none;
     animation:bgShift 20s ease-in-out infinite;
   }
@@ -167,7 +167,7 @@ let trails=[];
 let foodAnim=0;
 
 function resize(){
-  const max=Math.min(window.innerWidth-48,window.innerHeight-200,400);
+  const max=Math.min(window.innerWidth-16,window.innerHeight-80);
   SIZE=Math.floor(max/COLS);
   cvs.width=COLS*SIZE;cvs.height=ROWS*SIZE;
 }
@@ -314,4 +314,6 @@ function startGame(){
 document.getElementById('startBtn').onclick=startGame;
 document.getElementById('retryBtn').onclick=startGame;
 init();draw();
+// Auto-start when in iframe
+if(window.self!==window.top){startGame();}
 </script>
