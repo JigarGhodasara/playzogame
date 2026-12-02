@@ -1,12 +1,6 @@
 import { games } from "@/lib/games";
 import GameCard from "@/components/GameCard";
-import AdSlot from "@/components/AdSlot";
-
 export default function Home() {
-  const half = Math.ceil(games.length / 2);
-  const firstHalf = games.slice(0, half);
-  const secondHalf = games.slice(half);
-
   return (
     <>
       <div className="text-center" style={{ padding: "48px max(16px, env(safe-area-inset-left, 0px)) 24px" }}>
@@ -36,25 +30,9 @@ export default function Home() {
         </p>
       </div>
 
-      <div className="max-w-[1200px] mx-auto" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px)) 24px" }}>
-        <AdSlot />
-      </div>
-
-      <div className="max-w-[1200px] mx-auto" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px))" }}>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-          {firstHalf.map((g, i) => (
-            <GameCard key={g.id} game={g} index={i} />
-          ))}
-        </div>
-      </div>
-
-      <div className="max-w-[1200px] mx-auto my-6" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px))" }}>
-        <AdSlot />
-      </div>
-
       <div className="max-w-[1200px] mx-auto" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px)) 48px" }}>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-          {secondHalf.map((g, i) => (
+          {games.map((g, i) => (
             <GameCard key={g.id} game={g} index={i} />
           ))}
         </div>

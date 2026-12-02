@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import GameCard from "@/components/GameCard";
-import AdSlot from "@/components/AdSlot";
 
 interface Game {
   id: number;
@@ -74,9 +73,6 @@ export default function GameContent({ game, otherGames }: { game: Game; otherGam
             </div>
           </>
         )}
-
-        {/* Ad */}
-        <AdSlot className="mb-8" />
 
         {/* Description */}
         <div className="mb-8">
