@@ -105,6 +105,7 @@
 
 <div class="score-bar">
   <span><span class="label">Score</span><span class="val" id="score">0</span></span>
+  <span><span class="label">Level</span><span class="val" id="level">1</span></span>
   <span><span class="label">Best</span><span class="best" id="best">0</span></span>
 </div>
 
@@ -165,6 +166,9 @@ const COLS=20,ROWS=20;
 let SIZE,snake,dir,nextDir,food,score,best=0,alive,loop;
 let trails=[];
 let foodAnim=0;
+let level=1;
+function getSpeed(){return Math.max(70, 200 - (level-1)*15);}
+function updateLevel(){const newLvl=Math.floor(score/5)+1;if(newLvl!==level){level=newLvl;clearInterval(loop);loop=setInterval(step,getSpeed());const el=document.getElementById('level');el.textContent=level;popEl(el);}}
 
 function resize(){
   const max=Math.min(window.innerWidth-16,window.innerHeight-80);
@@ -183,7 +187,7 @@ function rand(){
 function init(){
   snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];
   dir={x:1,y:0};nextDir={x:1,y:0};
-  score=0;document.getElementById('score').textContent=0;
+  score=0;level=1;document.getElementById('score').textContent=0;document.getElementById('level').textContent=1;
   food=rand();alive=true;trails=[];foodAnim=1;
 }
 
@@ -279,6 +283,7 @@ function step(){
     const el=document.getElementById('score');
     el.textContent=score;popEl(el);
     food=rand();foodAnim=1;
+    updateLevel();
   }else{snake.pop();}
   draw();
 }
@@ -309,7 +314,7 @@ function startGame(){
   document.getElementById('start').hidden=true;
   document.getElementById('over').hidden=true;
   init();draw();
-  loop=setInterval(step,120);
+  loop=setInterval(step,getSpeed());
 }
 document.getElementById('startBtn').onclick=startGame;
 document.getElementById('retryBtn').onclick=startGame;
