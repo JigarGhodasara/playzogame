@@ -1,0 +1,235 @@
+<title>Flappy Bird</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
+<style>
+  :root{--bg1:#0f1b3d;--bg2:#162050;--bg3:#1a2a6c;--fg:#edf2f4;--muted:#8d99ae;--accent:#f7b731;color-scheme:dark;}
+  @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg1:#dfe6ed;--bg2:#c9d6e3;--bg3:#a8bdd4;--fg:#1a1a2e;--muted:#5a6a80;--accent:#ca8a04;color-scheme:light;}}
+  :root[data-theme="light"]{--bg1:#dfe6ed;--bg2:#c9d6e3;--bg3:#a8bdd4;--fg:#1a1a2e;--muted:#5a6a80;--accent:#ca8a04;color-scheme:light;}
+  *{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}
+  body{
+    background:radial-gradient(ellipse at 50% 20%,var(--bg3),var(--bg2) 50%,var(--bg1));
+    color:var(--fg);font-family:'Nunito',system-ui,sans-serif;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;
+    user-select:none;-webkit-user-select:none;
+    animation:bgShift 20s ease-in-out infinite alternate;
+  }
+  @keyframes bgShift{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(10deg)}}
+
+  .particle{position:fixed;border-radius:50%;background:rgba(255,255,255,0.06);pointer-events:none;z-index:0;animation:floatUp var(--dur) linear infinite;opacity:0;}
+  @keyframes floatUp{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) scale(1);opacity:0}}
+
+  .pop{animation:popAnim 0.2s ease-out;}
+  @keyframes popAnim{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+
+  .scores{display:flex;gap:20px;font-weight:800;font-size:0.85rem;z-index:1;}
+  .scores .label{color:var(--muted);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;}
+  .scores .val{color:var(--accent);font-variant-numeric:tabular-nums;display:inline-block;}
+  .wrap{
+    position:relative;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px;padding:4px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:0 16px 48px rgba(0,0,0,0.3);z-index:1;transition:transform 0.08s;
+  }
+  .wrap.shake{animation:shake 0.3s ease-out;}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+
+  canvas{display:block;border-radius:12px;cursor:pointer;}
+  .overlay{
+    position:absolute;inset:4px;border-radius:12px;background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:2;
+    animation:overlayIn 0.3s ease-out;
+  }
+  @keyframes overlayIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+  .overlay[hidden]{display:none!important}
+  .overlay h2{font-size:1.3rem;font-weight:900;}
+  .overlay .sub{color:var(--muted);font-weight:700;font-size:0.9rem;}
+  .overlay button{
+    font-family:inherit;font-size:0.9rem;font-weight:800;
+    background:linear-gradient(135deg,#f7b731,#f06543);color:#fff;border:none;
+    padding:12px 32px;border-radius:40px;cursor:pointer;box-shadow:0 4px 16px rgba(247,183,49,0.3);
+    transition:transform 0.1s,box-shadow 0.1s;
+  }
+  .overlay button:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(247,183,49,0.4);}
+  .overlay button:active{transform:translateY(1px);box-shadow:0 2px 8px rgba(247,183,49,0.2);}
+</style>
+
+<div class="scores">
+  <span><span class="label">Score</span> <span class="val" id="score">0</span></span>
+  <span><span class="label">Best</span> <span class="val" id="best">0</span></span>
+</div>
+<div class="wrap" id="wrap">
+  <canvas id="c"></canvas>
+  <div class="overlay" id="startO"><h2>Flappy Bird</h2><div class="sub">Tap or press Space</div><button id="startBtn">Play</button></div>
+  <div class="overlay" id="overO" hidden><h2>Game Over</h2><div class="sub" id="endSub"></div><button id="retryBtn">Play Again</button></div>
+</div>
+
+<script>
+// Floating particles
+for(let i=0;i<18;i++){
+  const p=document.createElement('div');p.className='particle';
+  const s=2+Math.random()*4;
+  p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}vw;--dur:${8+Math.random()*12}s;animation-delay:${-Math.random()*20}s;`;
+  document.body.appendChild(p);
+}
+
+// Sound effects
+const sfx={
+  _ctx:null,
+  _get(){if(!this._ctx)this._ctx=new(window.AudioContext||window.webkitAudioContext)();return this._ctx;},
+  _play(freq,dur=0.08,type='sine',gain=0.12){
+    try{const c=this._get(),o=c.createOscillator(),g=c.createGain();
+    o.type=type;o.frequency.value=freq;g.gain.value=gain;
+    g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+dur);
+    o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+dur);}catch(e){}
+  },
+  flap(){this._play(500,0.06,'sine',0.1);setTimeout(()=>this._play(600,0.04,'sine',0.06),30);},
+  point(){this._play(800,0.1,'sine',0.1);setTimeout(()=>this._play(1000,0.08,'sine',0.08),80);},
+  hit(){this._play(150,0.2,'triangle',0.15);}
+};
+
+function popEl(id){const el=document.getElementById(id);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
+function screenShake(){const w=document.getElementById('wrap');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');}
+
+const cvs=document.getElementById('c'),ctx=cvs.getContext('2d');
+const W=Math.min(window.innerWidth-40,320),H=Math.round(W*1.6);
+cvs.width=W;cvs.height=H;
+const $=id=>document.getElementById(id);
+
+const GRAVITY=0.4,FLAP=-6.5,PIPE_W=44,GAP=120,PIPE_SPEED=2.2;
+let bird,pipes,score,best=0,alive,started,animId;
+let birdTrail=[],wingPhase=0,stars=[];
+
+// Generate twinkling stars
+for(let i=0;i<30;i++){
+  stars.push({x:(i*73+37)%W,y:(i*47+13)%H,baseAlpha:0.1+Math.random()*0.15,phase:Math.random()*Math.PI*2,speed:0.5+Math.random()*1.5});
+}
+
+function init(){
+  bird={x:W*0.25,y:H/2,vy:0,r:14};
+  pipes=[];score=0;alive=true;started=false;birdTrail=[];wingPhase=0;
+  $('score').textContent=0;
+}
+
+function addPipe(){
+  const minY=60,maxY=H-GAP-60;
+  const topH=minY+Math.random()*(maxY-minY);
+  pipes.push({x:W,topH,scored:false});
+}
+
+function flap(){
+  if(!alive)return;
+  if(!started){started=true;addPipe();}
+  bird.vy=FLAP;wingPhase=1;
+  sfx.flap();navigator.vibrate?.(10);
+}
+
+function draw(){
+  const time=Date.now()*0.001;
+  // Sky gradient
+  const sky=ctx.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,'#1a2a6c');sky.addColorStop(1,'#0f1b3d');
+  ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  // Twinkling stars
+  stars.forEach(s=>{
+    const alpha=s.baseAlpha+Math.sin(time*s.speed+s.phase)*0.1;
+    ctx.fillStyle=`rgba(255,255,255,${Math.max(0.02,alpha)})`;
+    ctx.beginPath();ctx.arc(s.x,s.y,1+Math.sin(time*s.speed+s.phase)*0.5,0,Math.PI*2);ctx.fill();
+  });
+  // Pipes
+  pipes.forEach(p=>{
+    const pg=ctx.createLinearGradient(p.x,0,p.x+PIPE_W,0);
+    pg.addColorStop(0,'#22c55e');pg.addColorStop(0.5,'#16a34a');pg.addColorStop(1,'#15803d');
+    ctx.fillStyle=pg;
+    ctx.beginPath();ctx.roundRect(p.x,0,PIPE_W,p.topH,0,0,6,6);ctx.fill();
+    ctx.beginPath();ctx.roundRect(p.x,p.topH+GAP,PIPE_W,H-p.topH-GAP,6,6,0,0);ctx.fill();
+    // Caps
+    ctx.fillStyle='#15803d';
+    ctx.fillRect(p.x-3,p.topH-16,PIPE_W+6,16);
+    ctx.fillRect(p.x-3,p.topH+GAP,PIPE_W+6,16);
+  });
+  // Bird trail
+  birdTrail.forEach((t,i)=>{
+    ctx.globalAlpha=0.1*(i+1)/birdTrail.length;
+    ctx.fillStyle='#f7b731';
+    ctx.beginPath();ctx.arc(t.x,t.y,4,0,Math.PI*2);ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  // Bird
+  ctx.save();
+  ctx.translate(bird.x,bird.y);
+  const angle=Math.min(Math.max(bird.vy*0.06,-0.4),0.8);
+  ctx.rotate(angle);
+  // Body
+  ctx.shadowColor='rgba(247,183,49,0.4)';ctx.shadowBlur=10;
+  ctx.fillStyle='#f7b731';
+  ctx.beginPath();ctx.ellipse(0,0,bird.r,bird.r*0.85,0,0,Math.PI*2);ctx.fill();
+  ctx.shadowBlur=0;
+  // Wing with animation
+  ctx.fillStyle='#f59e0b';
+  const wingY=2+Math.sin(wingPhase)*3;
+  const wingAngle=0.3+Math.sin(wingPhase)*0.2;
+  ctx.beginPath();ctx.ellipse(-4,wingY,8,5,wingAngle,0,Math.PI*2);ctx.fill();
+  // Eye
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(6,-3,5,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#1a1a2e';ctx.beginPath();ctx.arc(7.5,-3,2.5,0,Math.PI*2);ctx.fill();
+  // Beak
+  ctx.fillStyle='#f06543';
+  ctx.beginPath();ctx.moveTo(bird.r-2,-2);ctx.lineTo(bird.r+8,1);ctx.lineTo(bird.r-2,5);ctx.closePath();ctx.fill();
+  ctx.restore();
+  // Ground line
+  ctx.fillStyle='rgba(255,255,255,0.05)';ctx.fillRect(0,H-2,W,2);
+}
+
+function update(){
+  if(!started||!alive)return;
+  bird.vy+=GRAVITY;bird.y+=bird.vy;
+
+  // Wing phase decay
+  if(wingPhase>0){wingPhase+=0.3;if(wingPhase>Math.PI)wingPhase=0;}
+
+  // Bird trail
+  birdTrail.push({x:bird.x-8,y:bird.y});
+  if(birdTrail.length>3)birdTrail.shift();
+
+  // Pipes
+  if(pipes.length===0||pipes[pipes.length-1].x<W-160)addPipe();
+  pipes.forEach(p=>{
+    p.x-=PIPE_SPEED;
+    if(!p.scored&&p.x+PIPE_W<bird.x){
+      p.scored=true;score++;$('score').textContent=score;popEl('score');
+      sfx.point();
+    }
+    // Collision
+    if(bird.x+bird.r>p.x&&bird.x-bird.r<p.x+PIPE_W){
+      if(bird.y-bird.r<p.topH||bird.y+bird.r>p.topH+GAP)die();
+    }
+  });
+  pipes=pipes.filter(p=>p.x+PIPE_W>-10);
+  if(bird.y+bird.r>H||bird.y-bird.r<0)die();
+}
+
+function die(){
+  alive=false;
+  if(score>best){best=score;$('best').textContent=best;popEl('best');}
+  $('endSub').textContent=`Score: ${score}`;
+  $('overO').hidden=false;
+  sfx.hit();screenShake();navigator.vibrate?.(30);
+}
+
+function loop(){
+  update();draw();
+  if(alive)animId=requestAnimationFrame(loop);
+}
+
+cvs.addEventListener('click',flap);
+cvs.addEventListener('touchstart',e=>{e.preventDefault();flap();},{passive:false});
+document.addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowUp'){e.preventDefault();flap();}});
+
+function start(){
+  $('startO').hidden=true;$('overO').hidden=true;
+  init();loop();
+}
+$('startBtn').onclick=start;$('retryBtn').onclick=start;
+init();draw();
+</script>

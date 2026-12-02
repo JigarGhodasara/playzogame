@@ -1,0 +1,229 @@
+<title>Breakout</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
+<style>
+  :root{--bg1:#0f1b3d;--bg2:#162050;--bg3:#1a2a6c;--fg:#edf2f4;--muted:#8d99ae;--accent:#00b4d8;color-scheme:dark;}
+  @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg1:#dfe6ed;--bg2:#c9d6e3;--bg3:#a8bdd4;--fg:#1a1a2e;--muted:#5a6a80;--accent:#0077b6;color-scheme:light;}}
+  :root[data-theme="light"]{--bg1:#dfe6ed;--bg2:#c9d6e3;--bg3:#a8bdd4;--fg:#1a1a2e;--muted:#5a6a80;--accent:#0077b6;color-scheme:light;}
+  *{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}
+  body{
+    background:radial-gradient(ellipse at 50% 20%,var(--bg3),var(--bg2) 50%,var(--bg1));
+    color:var(--fg);font-family:'Nunito',system-ui,sans-serif;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px;
+    user-select:none;-webkit-user-select:none;
+    animation:bgShift 20s ease-in-out infinite alternate;
+  }
+  @keyframes bgShift{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(10deg)}}
+
+  .particle{position:fixed;border-radius:50%;background:rgba(255,255,255,0.06);pointer-events:none;z-index:0;animation:floatUp var(--dur) linear infinite;opacity:0;}
+  @keyframes floatUp{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) scale(1);opacity:0}}
+
+  .stats{display:flex;gap:20px;font-weight:800;font-size:0.85rem;z-index:1;}
+  .stats .label{color:var(--muted);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;}
+  .stats .val{color:var(--accent);font-variant-numeric:tabular-nums;display:inline-block;transition:color 0.2s;}
+  .pop{animation:popAnim 0.2s ease-out;}
+  @keyframes popAnim{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+
+  .wrap{
+    position:relative;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px;padding:4px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:0 16px 48px rgba(0,0,0,0.3);z-index:1;transition:transform 0.08s;
+  }
+  .wrap.shake{animation:shake 0.3s ease-out;}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+  canvas{display:block;border-radius:12px;}
+  .overlay{
+    position:absolute;inset:4px;border-radius:12px;background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:2;
+    animation:overlayIn 0.3s ease-out;
+  }
+  @keyframes overlayIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+  .overlay[hidden]{display:none!important}
+  .overlay h2{font-size:1.4rem;font-weight:900;}
+  .overlay button{
+    font-family:inherit;font-size:0.9rem;font-weight:800;
+    background:linear-gradient(135deg,#00b4d8,#7c3aed);color:#fff;border:none;
+    padding:12px 32px;border-radius:40px;cursor:pointer;box-shadow:0 4px 16px rgba(0,180,216,0.3);
+    transition:transform 0.1s,box-shadow 0.1s;
+  }
+  .overlay button:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,180,216,0.4);}
+  .overlay button:active{transform:translateY(1px);box-shadow:0 2px 8px rgba(0,180,216,0.2);}
+</style>
+
+<div class="stats">
+  <span><span class="label">Score</span> <span class="val" id="score">0</span></span>
+  <span><span class="label">Lives</span> <span class="val" id="lives">3</span></span>
+</div>
+<div class="wrap" id="wrap">
+  <canvas id="c"></canvas>
+  <div class="overlay" id="startO"><h2>Breakout</h2><button id="startBtn">Play</button></div>
+  <div class="overlay" id="overO" hidden><h2 id="endT">Game Over</h2><button id="retryBtn">Play Again</button></div>
+</div>
+
+<script>
+// Floating particles
+for(let i=0;i<18;i++){
+  const p=document.createElement('div');p.className='particle';
+  const s=2+Math.random()*4;
+  p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}vw;--dur:${8+Math.random()*12}s;animation-delay:${-Math.random()*20}s;`;
+  document.body.appendChild(p);
+}
+
+// Sound effects
+const sfx={
+  _ctx:null,
+  _get(){if(!this._ctx)this._ctx=new(window.AudioContext||window.webkitAudioContext)();return this._ctx;},
+  _play(freq,dur=0.08,type='sine',gain=0.12){
+    try{const c=this._get(),o=c.createOscillator(),g=c.createGain();
+    o.type=type;o.frequency.value=freq;g.gain.value=gain;
+    g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+dur);
+    o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+dur);}catch(e){}
+  },
+  paddle(){this._play(520,0.06);},
+  brick(row){this._play(400+row*80,0.1);},
+  wall(){this._play(300,0.04,'triangle',0.08);},
+  lifeLost(){this._play(150,0.3,'sine',0.15);},
+  win(){[0,100,200,400].forEach((d,i)=>setTimeout(()=>this._play(500+i*100,0.15),d*0.8));}
+};
+
+function popEl(id){const el=document.getElementById(id);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
+
+const cvs=document.getElementById('c'),ctx=cvs.getContext('2d');
+const wrapEl=document.getElementById('wrap');
+let W,H,sc;
+function resize(){
+  W=Math.min(window.innerWidth-40,400);H=Math.round(W*1.4);
+  sc=W/400;cvs.width=W;cvs.height=H;
+}
+resize();
+
+const COLS=8,ROWS=5,BPAD=10;
+const COLORS=['#f72585','#b5179e','#7209b7','#3a0ca3','#00b4d8'];
+let bricks,ball,paddle,score,lives,running,animId;
+let particles=[],trail=[];
+
+function initBricks(){
+  bricks=[];
+  const bw=(W-BPAD*(COLS+1))/COLS,bh=16*sc;
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+    bricks.push({x:BPAD+c*(bw+BPAD),y:40*sc+r*(bh+6*sc),w:bw,h:bh,alive:true,color:COLORS[r],row:r});
+  }
+}
+
+function init(){
+  score=0;lives=3;particles=[];trail=[];
+  document.getElementById('score').textContent=0;
+  document.getElementById('lives').textContent=3;
+  initBricks();resetBall();
+}
+
+function resetBall(){
+  const pw=70*sc,ph=12*sc;
+  paddle={x:W/2-pw/2,y:H-30*sc,w:pw,h:ph};
+  ball={x:W/2,y:paddle.y-8*sc,r:7*sc,dx:3*sc*(Math.random()>0.5?1:-1),dy:-3.5*sc};
+  trail=[];
+}
+
+function spawnBrickParticles(b){
+  for(let i=0;i<5;i++){
+    const a=Math.random()*Math.PI*2,spd=1+Math.random()*3;
+    particles.push({x:b.x+b.w/2,y:b.y+b.h/2,dx:Math.cos(a)*spd,dy:Math.sin(a)*spd,life:1,color:b.color,size:3+Math.random()*4});
+  }
+}
+
+function screenShake(){
+  wrapEl.classList.remove('shake');void wrapEl.offsetWidth;wrapEl.classList.add('shake');
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  // Bricks
+  bricks.forEach(b=>{
+    if(!b.alive)return;
+    ctx.shadowColor=b.color;ctx.shadowBlur=8;ctx.fillStyle=b.color;
+    ctx.beginPath();ctx.roundRect(b.x,b.y,b.w,b.h,4*sc);ctx.fill();ctx.shadowBlur=0;
+  });
+  // Particles
+  particles.forEach(p=>{
+    ctx.globalAlpha=p.life;ctx.fillStyle=p.color;
+    ctx.fillRect(p.x-p.size/2,p.y-p.size/2,p.size,p.size);
+  });
+  ctx.globalAlpha=1;
+  // Ball trail
+  trail.forEach((t,i)=>{
+    ctx.globalAlpha=0.15*(i+1)/trail.length;
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(t.x,t.y,ball.r*0.6,0,Math.PI*2);ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  // Paddle
+  const pg=ctx.createLinearGradient(paddle.x,0,paddle.x+paddle.w,0);
+  pg.addColorStop(0,'#00b4d8');pg.addColorStop(1,'#7c3aed');
+  ctx.shadowColor='rgba(0,180,216,0.4)';ctx.shadowBlur=12;ctx.fillStyle=pg;
+  ctx.beginPath();ctx.roundRect(paddle.x,paddle.y,paddle.w,paddle.h,6*sc);ctx.fill();ctx.shadowBlur=0;
+  // Ball
+  ctx.shadowColor='rgba(255,255,255,0.5)';ctx.shadowBlur=10;ctx.fillStyle='#fff';
+  ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+}
+
+function update(){
+  // Update particles
+  particles=particles.filter(p=>{p.x+=p.dx;p.y+=p.dy;p.life-=0.03;p.dy+=0.05;return p.life>0;});
+  // Ball trail
+  trail.push({x:ball.x,y:ball.y});
+  if(trail.length>3)trail.shift();
+
+  ball.x+=ball.dx;ball.y+=ball.dy;
+  // Walls
+  if(ball.x-ball.r<0||ball.x+ball.r>W){ball.dx*=-1;sfx.wall();}
+  if(ball.y-ball.r<0){ball.dy*=-1;sfx.wall();}
+  // Bottom
+  if(ball.y+ball.r>H){
+    lives--;document.getElementById('lives').textContent=lives;popEl('lives');
+    sfx.lifeLost();screenShake();navigator.vibrate?.(30);
+    if(lives<=0){running=false;document.getElementById('endT').textContent='Game Over';document.getElementById('overO').hidden=false;return;}
+    resetBall();
+  }
+  // Paddle
+  if(ball.dy>0&&ball.y+ball.r>=paddle.y&&ball.y+ball.r<=paddle.y+paddle.h&&ball.x>=paddle.x&&ball.x<=paddle.x+paddle.w){
+    ball.dy*=-1;ball.dx+=(ball.x-(paddle.x+paddle.w/2))*0.08;ball.y=paddle.y-ball.r;
+    sfx.paddle();navigator.vibrate?.(10);
+  }
+  // Bricks
+  bricks.forEach(b=>{
+    if(!b.alive)return;
+    if(ball.x+ball.r>b.x&&ball.x-ball.r<b.x+b.w&&ball.y+ball.r>b.y&&ball.y-ball.r<b.y+b.h){
+      b.alive=false;ball.dy*=-1;score++;
+      document.getElementById('score').textContent=score;popEl('score');
+      sfx.brick(b.row);spawnBrickParticles(b);navigator.vibrate?.(10);
+    }
+  });
+  // Win
+  if(bricks.every(b=>!b.alive)){
+    running=false;document.getElementById('endT').textContent='You Win!';document.getElementById('overO').hidden=false;sfx.win();
+  }
+}
+
+function loop(){
+  if(!running)return;
+  update();draw();animId=requestAnimationFrame(loop);
+}
+
+// Controls
+cvs.addEventListener('mousemove',e=>{const r=cvs.getBoundingClientRect();paddle.x=Math.max(0,Math.min(W-paddle.w,e.clientX-r.left-paddle.w/2));});
+cvs.addEventListener('touchmove',e=>{const r=cvs.getBoundingClientRect();paddle.x=Math.max(0,Math.min(W-paddle.w,e.touches[0].clientX-r.left-paddle.w/2));},{passive:true});
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft')paddle.x=Math.max(0,paddle.x-20*sc);
+  if(e.key==='ArrowRight')paddle.x=Math.min(W-paddle.w,paddle.x+20*sc);
+});
+
+function start(){
+  document.getElementById('startO').hidden=true;document.getElementById('overO').hidden=true;
+  init();running=true;loop();
+}
+document.getElementById('startBtn').onclick=start;
+document.getElementById('retryBtn').onclick=start;
+init();draw();
+</script>

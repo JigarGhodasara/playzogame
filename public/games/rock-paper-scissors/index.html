@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rock Paper Scissors</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
+<style>
+:root{
+  --bg1:#0f1b3d;--bg2:#162050;--bg3:#1a2a6c;
+  --fg:#edf2f4;--muted:#8d99ae;--accent:#00b4d8;
+  --win:#22c55e;--lose:#f72585;--draw:#f7b731;
+  color-scheme:dark;
+}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg1:#dfe6ed;--bg2:#c9d6e3;--bg3:#a8bdd4;
+  --fg:#1a1a2e;--muted:#5a6a80;--accent:#0077b6;
+  --win:#16a34a;--lose:#d6246e;--draw:#ca8a04;
+  color-scheme:light;
+}}
+:root[data-theme="light"]{
+  --bg1:#dfe6ed;--bg2:#c9d6e3;--bg3:#a8bdd4;
+  --fg:#1a1a2e;--muted:#5a6a80;--accent:#0077b6;
+  --win:#16a34a;--lose:#d6246e;--draw:#ca8a04;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}
+body{
+  background:radial-gradient(ellipse at 50% 20%,var(--bg3),var(--bg2) 50%,var(--bg1));
+  color:var(--fg);font-family:'Nunito',system-ui,sans-serif;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:16px;
+  user-select:none;-webkit-user-select:none;
+  animation:bgShift 20s ease-in-out infinite alternate;
+}
+@keyframes bgShift{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(10deg)}}
+.particle{position:fixed;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,0.08);pointer-events:none;z-index:0;animation:floatUp var(--dur) linear infinite;animation-delay:var(--del);left:var(--x);}
+@keyframes floatUp{0%{transform:translateY(100vh) scale(1);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) scale(0.5);opacity:0}}
+.pop{animation:popAnim 0.2s ease-out}
+@keyframes popAnim{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes overlayIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+
+h1{font-size:clamp(1.4rem,5vw,2rem);font-weight:900;
+  background:linear-gradient(135deg,var(--accent),var(--lose));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,0.3));z-index:1;
+}
+
+.score-bar{display:flex;gap:24px;font-weight:800;font-size:0.95rem;z-index:1;}
+.score-bar span{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.score-bar .label{color:var(--muted);font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;}
+.score-bar .val{font-variant-numeric:tabular-nums;font-size:1.3rem;}
+.score-bar .you{color:var(--accent);}
+.score-bar .ai{color:var(--lose);}
+.score-bar .round{color:var(--draw);}
+
+.arena{
+  position:relative;width:min(380px,90vw);height:220px;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  border-radius:24px;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.05);
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  overflow:hidden;z-index:1;
+}
+.vs-text{
+  font-size:1.6rem;font-weight:900;color:var(--muted);letter-spacing:0.15em;
+  text-shadow:0 0 20px rgba(0,180,216,0.3);
+  animation:vsPulse 2s ease-in-out infinite;
+}
+@keyframes vsPulse{0%,100%{transform:scale(1);opacity:0.6}50%{transform:scale(1.15);opacity:1}}
+
+.hand-slot{
+  width:110px;height:110px;border-radius:50%;
+  background:rgba(255,255,255,0.06);border:3px solid rgba(255,255,255,0.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;transition:all 0.3s;position:relative;
+}
+.hand-slot.waiting{animation:waitPulse 1.5s ease-in-out infinite;}
+@keyframes waitPulse{0%,100%{border-color:rgba(255,255,255,0.12);box-shadow:0 0 0 0 rgba(0,180,216,0)}50%{border-color:rgba(0,180,216,0.5);box-shadow:0 0 20px 4px rgba(0,180,216,0.2)}}
+
+.hand-slot.win{
+  border-color:var(--win);box-shadow:0 0 40px rgba(34,197,94,0.5);background:rgba(34,197,94,0.1);
+  animation:winBounce 0.5s ease-out;
+}
+@keyframes winBounce{0%{transform:scale(1)}20%{transform:scale(1.2) translateY(-10px)}40%{transform:scale(1) translateY(0)}60%{transform:scale(1.1) translateY(-5px)}80%{transform:scale(1)}100%{transform:scale(1)}}
+
+.hand-slot.lose{
+  border-color:var(--lose);box-shadow:0 0 30px rgba(247,37,133,0.4);background:rgba(247,37,133,0.08);
+  animation:loseFade 0.5s ease-out forwards;
+}
+@keyframes loseFade{0%{opacity:1;filter:none}100%{opacity:0.55;filter:saturate(0.4)}}
+
+.hand-slot.draw{border-color:var(--draw);box-shadow:0 0 25px rgba(247,183,49,0.3);background:rgba(247,183,49,0.1);}
+.hand-slot.reveal{animation:slideReveal 0.3s ease-out;}
+@keyframes slideReveal{0%{transform:scale(0.5) rotateY(90deg);opacity:0}100%{transform:scale(1) rotateY(0deg);opacity:1}}
+
+.countdown{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(5rem,20vw,8rem);font-weight:900;color:var(--accent);
+  text-shadow:0 0 60px rgba(0,180,216,0.6),0 0 120px rgba(0,180,216,0.3);
+  z-index:3;pointer-events:none;
+}
+.countdown.pulse{animation:countPulse 0.45s cubic-bezier(0.17,0.67,0.21,1.2);}
+@keyframes countPulse{0%{transform:scale(2.5);opacity:0}30%{opacity:1}100%{transform:scale(1);opacity:1}}
+.countdown.go-text{
+  font-size:clamp(3rem,12vw,5rem);
+  color:#f72585;
+  text-shadow:0 0 40px rgba(247,37,133,0.6),0 0 80px rgba(247,37,133,0.3);
+  animation:goExplode 0.5s cubic-bezier(0.17,0.67,0.21,1.2) forwards;
+}
+@keyframes goExplode{0%{transform:scale(3);opacity:0}30%{opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(1.05);opacity:0.9}}
+.countdown[hidden]{display:none!important}
+
+.result-text{font-size:1.1rem;font-weight:900;min-height:1.6em;z-index:1;transition:all 0.3s;}
+.result-text.win{color:var(--win);text-shadow:0 0 20px rgba(34,197,94,0.4);}
+.result-text.lose{color:var(--lose);text-shadow:0 0 20px rgba(247,37,133,0.4);}
+.result-text.draw{color:var(--draw);}
+
+.choices{display:flex;gap:16px;z-index:1;}
+.choice-btn{
+  width:clamp(80px,20vw,100px);height:clamp(80px,20vw,100px);
+  border-radius:50%;border:2px solid rgba(255,255,255,0.1);
+  background:linear-gradient(145deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02));
+  font-size:clamp(2rem,6vw,2.8rem);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(0,0,0,0.3),inset 0 2px 0 rgba(255,255,255,0.06);
+  transition:all 0.15s;-webkit-tap-highlight-color:transparent;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.choice-btn:hover{
+  transform:translateY(-4px) scale(1.08);
+  box-shadow:0 12px 32px rgba(0,0,0,0.4),inset 0 2px 0 rgba(255,255,255,0.1),0 0 20px rgba(0,180,216,0.3);
+  border-color:var(--accent);
+}
+.choice-btn:active{transform:translateY(2px) scale(0.95);box-shadow:0 2px 8px rgba(0,0,0,0.3);}
+.choice-btn[disabled]{opacity:0.4;pointer-events:none;}
+
+.new-match{
+  font-family:inherit;font-size:0.85rem;font-weight:800;
+  background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;border:none;
+  padding:10px 28px;border-radius:30px;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,180,216,0.3);z-index:1;transition:all 0.15s;
+}
+.new-match:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,180,216,0.4);}
+.new-match:active{transform:translateY(1px);}
+.new-match[hidden]{display:none!important}
+
+.confetti{position:fixed;z-index:10;pointer-events:none;animation:confettiFall var(--cdur,1.5s) ease-out forwards;}
+@keyframes confettiFall{0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) scale(0.1)}}
+
+.match-overlay{
+  position:fixed;inset:0;z-index:8;
+  background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  animation:overlayIn 0.3s ease-out;
+}
+.match-overlay[hidden]{display:none!important}
+.match-overlay h2{font-size:1.6rem;font-weight:900;}
+.match-overlay .sub{color:var(--muted);font-weight:700;}
+
+.arena-flash{position:absolute;inset:0;border-radius:24px;pointer-events:none;z-index:2;}
+.arena-flash.lightning{animation:lightningFlash 0.5s ease-out forwards;}
+@keyframes lightningFlash{0%{opacity:0}5%{opacity:0.7}10%{opacity:0.1}15%{opacity:0.5}25%{opacity:0}50%{opacity:0.3}100%{opacity:0}}
+</style>
+</head>
+<body>
+
+<h1>Rock Paper Scissors</h1>
+
+<div class="score-bar">
+  <span><span class="label">You</span><span class="val you" id="youScore">0</span></span>
+  <span><span class="label">Round</span><span class="val round" id="roundNum">1</span>/5</span>
+  <span><span class="label">AI</span><span class="val ai" id="aiScore">0</span></span>
+</div>
+
+<div class="arena" id="arena">
+  <div class="hand-slot waiting" id="playerHand">?</div>
+  <span class="vs-text">VS</span>
+  <div class="hand-slot waiting" id="aiHand">?</div>
+  <div class="countdown" id="countdown" hidden></div>
+</div>
+
+<div class="result-text" id="result">&nbsp;</div>
+
+<div class="choices" id="choices">
+  <button class="choice-btn" data-choice="rock">✊</button>
+  <button class="choice-btn" data-choice="paper">✋</button>
+  <button class="choice-btn" data-choice="scissors">✌️</button>
+</div>
+
+<button class="new-match" id="newMatch" hidden>New Match</button>
+
+<div class="match-overlay" id="matchOverlay" hidden>
+  <h2 id="matchTitle"></h2>
+  <div class="sub" id="matchSub"></div>
+  <button class="new-match" id="matchBtn">Play Again</button>
+</div>
+
+<script>
+for(let i=0;i<18;i++){
+  const p=document.createElement('div');p.className='particle';
+  p.style.setProperty('--x',Math.random()*100+'vw');
+  p.style.setProperty('--dur',(8+Math.random()*12)+'s');
+  p.style.setProperty('--del',(-Math.random()*20)+'s');
+  p.style.width=p.style.height=(2+Math.random()*4)+'px';
+  document.body.appendChild(p);
+}
+
+const AC=new(window.AudioContext||window.webkitAudioContext)();
+function beep(freq,dur,type='sine',gain=0.12){
+  const o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.value=freq;g.gain.value=gain;
+  g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+dur);
+  o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+dur);
+}
+const sfx={
+  pick(){beep(600,0.08);beep(800,0.06)},
+  countdown(){beep(440,0.12);beep(880,0.06)},
+  go(){beep(880,0.15);setTimeout(()=>beep(1100,0.12),80);setTimeout(()=>beep(1320,0.1),160)},
+  win(){beep(523,0.1);setTimeout(()=>beep(659,0.1),100);setTimeout(()=>beep(784,0.15),200)},
+  lose(){beep(300,0.12,'triangle');setTimeout(()=>beep(220,0.15,'triangle'),120)},
+  draw(){beep(440,0.12,'triangle')},
+  matchWin(){[0,80,160,240,320,400].forEach((d,i)=>setTimeout(()=>beep(523+i*50,0.15),d))},
+  matchLose(){beep(200,0.3,'sawtooth',0.08)}
+};
+
+function popEl(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
+
+const EMOJI={rock:'✊',paper:'✋',scissors:'✌️'};
+const BEATS={rock:'scissors',paper:'rock',scissors:'paper'};
+const CHOICES=['rock','paper','scissors'];
+
+let youScore=0,aiScore=0,round=1,busy=false;
+const $=id=>document.getElementById(id);
+
+function celebrate(cx,cy,count=80){
+  const colors=['#00b4d8','#f72585','#ffd166','#06d6a0','#7c3aed','#f7b731','#22c55e','#f06543'];
+  for(let i=0;i<count;i++){
+    const p=document.createElement('div');
+    const a=Math.random()*Math.PI*2,d=100+Math.random()*300;
+    const s=3+Math.random()*10;
+    const dur=1+Math.random()*1.5;
+    p.className='confetti';
+    p.style.cssText=`left:${cx}px;top:${cy}px;width:${s}px;height:${s*0.4}px;background:${colors[i%colors.length]};border-radius:${Math.random()>0.5?'50%':'2px'};--tx:${Math.cos(a)*d}px;--ty:${Math.sin(a)*d-120}px;--rot:${Math.random()*1080}deg;--cdur:${dur}s;`;
+    document.body.appendChild(p);
+    p.addEventListener('animationend',()=>p.remove());
+  }
+}
+
+function lightningFlash(){
+  const f=document.createElement('div');
+  f.className='arena-flash lightning';
+  f.style.background='radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.8), rgba(0,180,216,0.3) 40%, transparent 70%)';
+  $('arena').appendChild(f);f.addEventListener('animationend',()=>f.remove());
+}
+
+async function play(choice){
+  if(busy)return;
+  busy=true;
+  AC.resume();
+  navigator.vibrate?.(10);
+  sfx.pick();
+
+  document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+
+  $('playerHand').textContent='?';$('playerHand').className='hand-slot waiting';
+  $('aiHand').textContent='?';$('aiHand').className='hand-slot waiting';
+  $('result').textContent='';$('result').className='result-text';
+
+  for(const txt of ['3','2','1']){
+    $('countdown').hidden=false;
+    $('countdown').textContent=txt;
+    $('countdown').className='countdown pulse';
+    void $('countdown').offsetWidth;
+    $('countdown').className='countdown pulse';
+    sfx.countdown();
+    navigator.vibrate?.(15);
+    await new Promise(r=>setTimeout(r,550));
+  }
+
+  $('countdown').textContent='GO!';
+  $('countdown').className='countdown go-text';
+  sfx.go();
+  navigator.vibrate?.(30);
+  await new Promise(r=>setTimeout(r,400));
+  $('countdown').hidden=true;
+
+  lightningFlash();
+
+  const aiChoice=CHOICES[Math.floor(Math.random()*3)];
+
+  $('playerHand').className='hand-slot';
+  $('playerHand').textContent=EMOJI[choice];
+  $('playerHand').classList.add('reveal');
+  $('aiHand').className='hand-slot';
+  $('aiHand').textContent=EMOJI[aiChoice];
+  $('aiHand').classList.add('reveal');
+
+  await new Promise(r=>setTimeout(r,400));
+
+  let resultText,resultClass;
+  if(choice===aiChoice){
+    resultText="It's a Draw!";resultClass='draw';
+    $('playerHand').classList.add('draw');$('aiHand').classList.add('draw');
+    sfx.draw();
+  }else if(BEATS[choice]===aiChoice){
+    resultText='You Win!';resultClass='win';
+    youScore++;$('youScore').textContent=youScore;popEl($('youScore'));
+    $('playerHand').classList.add('win');$('aiHand').classList.add('lose');
+    sfx.win();navigator.vibrate?.(20);
+  }else{
+    resultText='AI Wins!';resultClass='lose';
+    aiScore++;$('aiScore').textContent=aiScore;popEl($('aiScore'));
+    $('playerHand').classList.add('lose');$('aiHand').classList.add('win');
+    sfx.lose();
+  }
+
+  $('result').textContent=resultText;$('result').className='result-text '+resultClass;
+
+  await new Promise(r=>setTimeout(r,900));
+
+  if(youScore>=3||aiScore>=3||round>=5){
+    await new Promise(r=>setTimeout(r,400));
+    if(youScore>aiScore){
+      $('matchTitle').textContent='🎉 You Win the Match!';
+      $('matchTitle').style.color='var(--win)';
+      sfx.matchWin();
+      const rect=document.body.getBoundingClientRect();
+      celebrate(rect.width/2,rect.height/3,80);
+      setTimeout(()=>celebrate(rect.width*0.3,rect.height*0.5,40),300);
+      setTimeout(()=>celebrate(rect.width*0.7,rect.height*0.5,40),500);
+    }else if(aiScore>youScore){
+      $('matchTitle').textContent='AI Wins the Match';
+      $('matchTitle').style.color='var(--lose)';
+      sfx.matchLose();
+    }else{
+      $('matchTitle').textContent="It's a Tie!";
+      $('matchTitle').style.color='var(--draw)';
+      sfx.draw();
+    }
+    $('matchSub').textContent=`Final Score: ${youScore} - ${aiScore}`;
+    $('matchOverlay').hidden=false;
+    busy=false;return;
+  }
+
+  round++;$('roundNum').textContent=round;popEl($('roundNum'));
+  $('playerHand').className='hand-slot waiting';
+  $('aiHand').className='hand-slot waiting';
+  $('playerHand').textContent='?';$('aiHand').textContent='?';
+  document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=false);
+  busy=false;
+}
+
+function resetMatch(){
+  youScore=0;aiScore=0;round=1;busy=false;
+  $('youScore').textContent=0;$('aiScore').textContent=0;$('roundNum').textContent=1;
+  $('playerHand').textContent='?';$('playerHand').className='hand-slot waiting';
+  $('aiHand').textContent='?';$('aiHand').className='hand-slot waiting';
+  $('result').textContent='';$('result').className='result-text';
+  $('matchOverlay').hidden=true;
+  document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=false);
+}
+
+document.querySelectorAll('.choice-btn').forEach(b=>{
+  b.addEventListener('click',()=>play(b.dataset.choice));
+});
+$('matchBtn').onclick=resetMatch;
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='1')play('rock');
+  if(e.key==='2')play('paper');
+  if(e.key==='3')play('scissors');
+});
+</script>
+</body>
+</html>

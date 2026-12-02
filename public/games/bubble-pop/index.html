@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bubble Pop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
+<style>
+:root{
+  --bg1:#0f1b3d;--bg2:#162050;--bg3:#1a2a6c;
+  --fg:#edf2f4;--muted:#8d99ae;--accent:#00b4d8;
+  color-scheme:dark;
+}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg1:#dfe6ed;--bg2:#c9d6e3;--bg3:#a8bdd4;
+  --fg:#1a1a2e;--muted:#5a6a80;--accent:#0077b6;
+  color-scheme:light;
+}}
+:root[data-theme="light"]{
+  --bg1:#dfe6ed;--bg2:#c9d6e3;--bg3:#a8bdd4;
+  --fg:#1a1a2e;--muted:#5a6a80;--accent:#0077b6;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}
+body{
+  background:radial-gradient(ellipse at 50% 20%,var(--bg3),var(--bg2) 50%,var(--bg1));
+  color:var(--fg);font-family:'Nunito',system-ui,sans-serif;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;
+  user-select:none;-webkit-user-select:none;
+  animation:bgShift 20s ease-in-out infinite alternate;
+}
+@keyframes bgShift{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(10deg)}}
+.particle{position:fixed;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,0.08);pointer-events:none;z-index:0;animation:floatUp var(--dur) linear infinite;animation-delay:var(--del);left:var(--x);}
+@keyframes floatUp{0%{transform:translateY(100vh) scale(1);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) scale(0.5);opacity:0}}
+.pop-anim{animation:popAnim 0.2s ease-out}
+@keyframes popAnim{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes overlayIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+
+.top-bar{display:flex;gap:16px;align-items:center;z-index:1;width:min(380px,90vw);}
+.stat{display:flex;flex-direction:column;align-items:center;gap:1px;}
+.stat .label{color:var(--muted);font-size:0.6rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;}
+.stat .val{font-size:1.1rem;font-weight:900;font-variant-numeric:tabular-nums;}
+.score-val{color:var(--accent);}
+.time-val{color:#f7b731;}
+.combo-val{color:#f72585;}
+.top-bar h1{flex:1;font-size:1.2rem;font-weight:900;
+  background:linear-gradient(135deg,#00b4d8,#f72585);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+
+.wrap{
+  position:relative;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  border-radius:16px;padding:4px;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 16px 48px rgba(0,0,0,0.3);z-index:1;
+}
+canvas{display:block;border-radius:12px;cursor:crosshair;}
+
+.overlay{
+  position:absolute;inset:4px;border-radius:12px;background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:2;
+  animation:overlayIn 0.3s ease-out;
+}
+.overlay[hidden]{display:none!important}
+.overlay h2{font-size:1.4rem;font-weight:900;}
+.overlay .sub{color:var(--muted);font-weight:700;}
+.overlay .final{font-size:2.2rem;font-weight:900;color:var(--accent);}
+.overlay button{
+  font-family:inherit;font-size:0.9rem;font-weight:800;
+  background:linear-gradient(135deg,#00b4d8,#7c3aed);color:#fff;border:none;
+  padding:12px 32px;border-radius:40px;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,180,216,0.3);transition:all 0.15s;
+}
+.overlay button:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,180,216,0.4);}
+.overlay button:active{transform:translateY(1px);}
+
+.combo-display{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-weight:900;color:#f72585;
+  pointer-events:none;z-index:5;opacity:0;transition:opacity 0.3s;
+}
+.combo-display.show{opacity:1;animation:comboIn 0.3s ease-out;}
+@keyframes comboIn{0%{transform:translate(-50%,-50%) scale(0.5)}50%{transform:translate(-50%,-50%) scale(1.2)}100%{transform:translate(-50%,-50%) scale(1)}}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <h1>Bubble Pop</h1>
+  <div class="stat"><span class="label">Score</span><span class="val score-val" id="score">0</span></div>
+  <div class="stat"><span class="label">Time</span><span class="val time-val" id="timer">60</span></div>
+  <div class="stat"><span class="label">Combo</span><span class="val combo-val" id="combo">x1</span></div>
+</div>
+
+<div class="wrap">
+  <canvas id="c"></canvas>
+  <div class="overlay" id="startO">
+    <h2>Bubble Pop</h2>
+    <div class="sub">Pop bubbles before they escape!</div>
+    <div class="sub">Small = more points</div>
+    <button id="startBtn">Play</button>
+  </div>
+  <div class="overlay" id="overO" hidden>
+    <h2>Time's Up!</h2>
+    <div class="final" id="finalScore">0</div>
+    <div class="sub" id="endSub"></div>
+    <button id="retryBtn">Play Again</button>
+  </div>
+</div>
+
+<div class="combo-display" id="comboDisplay"></div>
+
+<script>
+for(let i=0;i<18;i++){
+  const p=document.createElement('div');p.className='particle';
+  p.style.setProperty('--x',Math.random()*100+'vw');
+  p.style.setProperty('--dur',(8+Math.random()*12)+'s');
+  p.style.setProperty('--del',(-Math.random()*20)+'s');
+  p.style.width=p.style.height=(2+Math.random()*4)+'px';
+  document.body.appendChild(p);
+}
+
+const AC=new(window.AudioContext||window.webkitAudioContext)();
+function beep(freq,dur,type='sine',gain=0.12){
+  const o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.value=freq;g.gain.value=gain;
+  g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+dur);
+  o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+dur);
+}
+const sfx={
+  pop(pitch){beep(600+pitch*200,0.08);beep(900+pitch*150,0.05)},
+  miss(){beep(200,0.1,'triangle',0.06)},
+  combo(){beep(800,0.06);setTimeout(()=>beep(1000,0.06),50);setTimeout(()=>beep(1200,0.08),100)},
+  timeUp(){beep(300,0.2,'triangle');setTimeout(()=>beep(200,0.3,'triangle'),150)},
+  tick(){beep(1000,0.03,'sine',0.05)}
+};
+
+function popEl(el){el.classList.remove('pop-anim');void el.offsetWidth;el.classList.add('pop-anim');}
+
+const cvs=document.getElementById('c'),ctx=cvs.getContext('2d');
+const W=Math.min(window.innerWidth-40,380),H=Math.round(W*1.4);
+cvs.width=W;cvs.height=H;
+const $=id=>document.getElementById(id);
+
+const BUBBLE_COLORS=[
+  {h:'#f72585',r:247,g:37,b:133},
+  {h:'#00b4d8',r:0,g:180,b:216},
+  {h:'#22c55e',r:34,g:197,b:94},
+  {h:'#f7b731',r:247,g:183,b:49},
+  {h:'#7c3aed',r:124,g:58,b:237},
+  {h:'#f06543',r:240,g:101,b:67},
+  {h:'#06d6a0',r:6,g:214,b:160}
+];
+
+let bubbles,popEffects,popParticles,ripples,causticTime=0;
+let score,timeLeft,combo,comboTimer,maxCombo,running,gameTimer,spawnTimer,animId;
+let missFlash=0;
+let screenPulse=0;
+
+function init(){
+  bubbles=[];popEffects=[];popParticles=[];ripples=[];
+  score=0;timeLeft=60;combo=0;comboTimer=0;maxCombo=0;missFlash=0;screenPulse=0;
+  $('score').textContent=0;$('timer').textContent=60;$('combo').textContent='x1';
+}
+
+function spawnBubble(){
+  const r=15+Math.random()*30;
+  const speed=0.5+Math.random()*1.5+(30-r)*0.03;
+  const ci=Math.floor(Math.random()*BUBBLE_COLORS.length);
+  const hasInner=r>28;
+  bubbles.push({
+    x:r+Math.random()*(W-r*2),
+    y:H+r+Math.random()*50,
+    r,speed,
+    wobble:Math.random()*Math.PI*2,
+    wobbleSpeed:0.02+Math.random()*0.03,
+    wobbleAmp:0.5+Math.random()*1.5,
+    color:BUBBLE_COLORS[ci],
+    shimmerPhase:Math.random()*Math.PI*2,
+    deformPhase:Math.random()*Math.PI*2,
+    hasInner,
+    innerBubbles:hasInner?Array.from({length:2+Math.floor(Math.random()*2)},()=>({
+      ox:(Math.random()-0.5)*r*0.5,
+      oy:(Math.random()-0.5)*r*0.5,
+      r:3+Math.random()*4,
+      phase:Math.random()*Math.PI*2
+    })):[]
+  });
+}
+
+function drawCaustics(){
+  causticTime+=0.008;
+  ctx.save();
+  ctx.globalAlpha=0.04;
+  for(let i=0;i<6;i++){
+    const cx=W*0.5+Math.sin(causticTime+i*1.2)*W*0.3;
+    const cy=H*0.3+Math.cos(causticTime*0.7+i*0.9)*H*0.2;
+    const grad=ctx.createRadialGradient(cx,cy,0,cx,cy,120+Math.sin(causticTime+i)*40);
+    grad.addColorStop(0,'rgba(100,200,255,1)');
+    grad.addColorStop(0.5,'rgba(50,150,255,0.5)');
+    grad.addColorStop(1,'transparent');
+    ctx.fillStyle=grad;
+    ctx.fillRect(0,0,W,H);
+  }
+  ctx.restore();
+}
+
+function drawBubble(b){
+  ctx.save();
+
+  const deform=Math.sin(b.deformPhase)*0.06;
+  b.deformPhase+=0.03;
+  const sx=1+deform;
+  const sy=1-deform;
+
+  ctx.translate(b.x,b.y);
+  ctx.scale(sx,sy);
+
+  const c=b.color;
+
+  // Outer glow
+  ctx.shadowColor=c.h;ctx.shadowBlur=15;
+
+  // Main bubble - double gradient
+  const grad1=ctx.createRadialGradient(-b.r*0.3,-b.r*0.3,b.r*0.05,0,0,b.r);
+  grad1.addColorStop(0,`rgba(${c.r},${c.g},${c.b},0.5)`);
+  grad1.addColorStop(0.4,`rgba(${c.r},${c.g},${c.b},0.25)`);
+  grad1.addColorStop(0.7,`rgba(${c.r},${c.g},${c.b},0.15)`);
+  grad1.addColorStop(1,`rgba(${c.r},${c.g},${c.b},0.08)`);
+  ctx.fillStyle=grad1;
+  ctx.beginPath();ctx.arc(0,0,b.r,0,Math.PI*2);ctx.fill();
+  ctx.shadowBlur=0;
+
+  // Second inner gradient for depth
+  const grad2=ctx.createRadialGradient(b.r*0.2,b.r*0.2,b.r*0.1,0,0,b.r);
+  grad2.addColorStop(0,`rgba(${c.r},${c.g},${c.b},0.3)`);
+  grad2.addColorStop(1,'transparent');
+  ctx.fillStyle=grad2;
+  ctx.beginPath();ctx.arc(0,0,b.r,0,Math.PI*2);ctx.fill();
+
+  // Rainbow shimmer
+  b.shimmerPhase+=0.04;
+  const shimAngle=b.shimmerPhase;
+  const shimX=Math.cos(shimAngle)*b.r*0.3;
+  const shimY=Math.sin(shimAngle)*b.r*0.3;
+  const shimGrad=ctx.createRadialGradient(shimX,shimY,0,shimX,shimY,b.r*0.6);
+  shimGrad.addColorStop(0,'rgba(255,100,200,0.12)');
+  shimGrad.addColorStop(0.3,'rgba(100,200,255,0.08)');
+  shimGrad.addColorStop(0.6,'rgba(100,255,150,0.06)');
+  shimGrad.addColorStop(1,'transparent');
+  ctx.fillStyle=shimGrad;
+  ctx.beginPath();ctx.arc(0,0,b.r,0,Math.PI*2);ctx.fill();
+
+  // Border
+  ctx.strokeStyle=`rgba(${c.r},${c.g},${c.b},0.35)`;ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.arc(0,0,b.r,0,Math.PI*2);ctx.stroke();
+
+  // Main glass highlight
+  ctx.fillStyle='rgba(255,255,255,0.35)';
+  ctx.beginPath();ctx.ellipse(-b.r*0.25,-b.r*0.35,b.r*0.4,b.r*0.22,-0.5,0,Math.PI*2);ctx.fill();
+
+  // Sharp highlight dot
+  ctx.fillStyle='rgba(255,255,255,0.65)';
+  ctx.beginPath();ctx.arc(-b.r*0.2,-b.r*0.4,b.r*0.08+1,0,Math.PI*2);ctx.fill();
+
+  // Bottom rim light
+  ctx.strokeStyle='rgba(255,255,255,0.1)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.arc(0,0,b.r-1,0.6*Math.PI,0.9*Math.PI);ctx.stroke();
+
+  // Inner bubbles for large ones
+  if(b.hasInner){
+    b.innerBubbles.forEach(ib=>{
+      ib.phase+=0.02;
+      const ix=ib.ox+Math.sin(ib.phase)*2;
+      const iy=ib.oy+Math.cos(ib.phase)*2;
+      ctx.fillStyle=`rgba(${c.r},${c.g},${c.b},0.2)`;
+      ctx.beginPath();ctx.arc(ix,iy,ib.r,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle=`rgba(${c.r},${c.g},${c.b},0.3)`;ctx.lineWidth=0.5;
+      ctx.beginPath();ctx.arc(ix,iy,ib.r,0,Math.PI*2);ctx.stroke();
+      ctx.fillStyle='rgba(255,255,255,0.3)';
+      ctx.beginPath();ctx.arc(ix-ib.r*0.3,iy-ib.r*0.3,ib.r*0.25,0,Math.PI*2);ctx.fill();
+    });
+  }
+
+  ctx.restore();
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+
+  // Deep underwater background
+  const bg=ctx.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,'rgba(10,20,60,0.4)');bg.addColorStop(0.5,'rgba(15,27,61,0.3)');bg.addColorStop(1,'rgba(26,42,108,0.4)');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+
+  drawCaustics();
+
+  // Miss flash (red at top)
+  if(missFlash>0){
+    const mg=ctx.createLinearGradient(0,0,0,60);
+    mg.addColorStop(0,`rgba(239,68,68,${missFlash*0.4})`);
+    mg.addColorStop(1,'transparent');
+    ctx.fillStyle=mg;ctx.fillRect(0,0,W,60);
+    missFlash-=0.04;
+  }
+
+  // Screen pulse on high combo
+  if(screenPulse>0){
+    ctx.fillStyle=`rgba(247,37,133,${screenPulse*0.08})`;
+    ctx.fillRect(0,0,W,H);
+    screenPulse-=0.02;
+  }
+
+  // Draw bubbles
+  bubbles.forEach(b=>{if(!b.popping)drawBubble(b);});
+
+  // Pop effects: expanding ring → particles → ripple
+  popEffects.forEach(pe=>{
+    pe.frame++;
+    // Ring expansion
+    if(pe.frame<12){
+      const t=pe.frame/12;
+      ctx.globalAlpha=(1-t)*0.6;
+      ctx.strokeStyle=pe.color;
+      ctx.lineWidth=3*(1-t);
+      ctx.beginPath();ctx.arc(pe.x,pe.y,pe.r*(1+t*1.5),0,Math.PI*2);ctx.stroke();
+    }
+  });
+
+  // Ripple waves
+  ripples.forEach(rp=>{
+    rp.frame++;
+    const t=rp.frame/rp.maxFrame;
+    ctx.globalAlpha=(1-t)*0.2;
+    ctx.strokeStyle=rp.color;
+    ctx.lineWidth=1;
+    ctx.beginPath();ctx.arc(rp.x,rp.y,rp.startR+t*60,0,Math.PI*2);ctx.stroke();
+  });
+
+  // Pop particles
+  popParticles.forEach(p=>{
+    ctx.globalAlpha=p.life;
+    ctx.fillStyle=p.color;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+  });
+  ctx.globalAlpha=1;
+
+  // Timer bar
+  const pct=timeLeft/60;
+  const barH=4;
+  ctx.fillStyle='rgba(255,255,255,0.08)';
+  ctx.fillRect(0,H-barH,W,barH);
+  const barGrad=ctx.createLinearGradient(0,0,W*pct,0);
+  barGrad.addColorStop(0,'#00b4d8');barGrad.addColorStop(1,pct<0.3?'#f72585':'#22c55e');
+  ctx.fillStyle=barGrad;
+  ctx.fillRect(0,H-barH,W*pct,barH);
+}
+
+function update(){
+  if(!running)return;
+
+  bubbles.forEach(b=>{
+    b.y-=b.speed;
+    b.wobble+=b.wobbleSpeed;
+    b.x+=Math.sin(b.wobble)*b.wobbleAmp;
+  });
+
+  const escaped=bubbles.filter(b=>b.y<-b.r*2);
+  if(escaped.length>0){
+    combo=0;$('combo').textContent='x1';
+    missFlash=1;
+    sfx.miss();
+  }
+  bubbles=bubbles.filter(b=>b.y>-b.r*2);
+
+  popParticles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=0.08;p.life-=0.03;p.r*=0.98;
+  });
+  popParticles=popParticles.filter(p=>p.life>0);
+
+  popEffects=popEffects.filter(pe=>pe.frame<15);
+  ripples=ripples.filter(rp=>rp.frame<rp.maxFrame);
+
+  if(combo>0){
+    comboTimer--;
+    if(comboTimer<=0){combo=0;$('combo').textContent='x1';}
+  }
+}
+
+function tryPop(mx,my){
+  if(!running)return;
+  for(let i=bubbles.length-1;i>=0;i--){
+    const b=bubbles[i];
+    const dx=mx-b.x,dy=my-b.y;
+    if(dx*dx+dy*dy<=b.r*b.r){
+      // Stage 1: pop effect ring
+      popEffects.push({x:b.x,y:b.y,r:b.r,frame:0,color:b.color.h});
+
+      // Stage 2: burst particles
+      const c=b.color;
+      for(let j=0;j<12;j++){
+        const angle=Math.random()*Math.PI*2;
+        const spd=2+Math.random()*5;
+        popParticles.push({
+          x:b.x,y:b.y,
+          vx:Math.cos(angle)*spd,vy:Math.sin(angle)*spd-2,
+          r:1.5+Math.random()*3.5,life:1,color:c.h
+        });
+      }
+
+      // Stage 3: ripple wave
+      ripples.push({x:b.x,y:b.y,startR:b.r,frame:0,maxFrame:25,color:c.h});
+
+      bubbles.splice(i,1);
+
+      const basePoints=Math.round((45-b.r)/3)+1;
+      combo++;comboTimer=45;
+      if(combo>maxCombo)maxCombo=combo;
+      const multiplier=Math.min(combo,10);
+      const points=basePoints*multiplier;
+      score+=points;
+      $('score').textContent=score;popEl($('score'));
+
+      $('combo').textContent='x'+multiplier;
+      if(multiplier>=3){popEl($('combo'));}
+
+      // Combo display with increasing drama
+      if(combo===5||combo===10||combo===15||combo===20){
+        sfx.combo();
+        const cd=$('comboDisplay');
+        const size=1.8+Math.min(combo/10,2);
+        cd.style.fontSize=size+'rem';
+        cd.style.textShadow=`0 0 ${20+combo*3}px rgba(247,37,133,${0.3+combo*0.03})`;
+        cd.textContent=`x${multiplier} COMBO!`;
+        cd.classList.remove('show');void cd.offsetWidth;cd.classList.add('show');
+        screenPulse=Math.min(combo/5,2);
+        setTimeout(()=>cd.classList.remove('show'),1000);
+      }
+
+      sfx.pop(1-b.r/45);
+      navigator.vibrate?.(8);
+      return;
+    }
+  }
+}
+
+cvs.addEventListener('click',e=>{
+  AC.resume();
+  const rect=cvs.getBoundingClientRect();
+  tryPop(e.clientX-rect.left,e.clientY-rect.top);
+});
+cvs.addEventListener('touchstart',e=>{
+  e.preventDefault();AC.resume();
+  const rect=cvs.getBoundingClientRect();
+  for(const t of e.changedTouches){
+    tryPop(t.clientX-rect.left,t.clientY-rect.top);
+  }
+},{passive:false});
+
+function gameLoop(){
+  update();draw();
+  if(running)animId=requestAnimationFrame(gameLoop);
+}
+
+function startGame(){
+  init();running=true;
+  $('startO').hidden=true;$('overO').hidden=true;
+  AC.resume();
+
+  clearInterval(spawnTimer);
+  spawnTimer=setInterval(()=>{
+    if(!running)return;
+    spawnBubble();
+    if(Math.random()<0.3)spawnBubble();
+    if(timeLeft<30&&Math.random()<0.3)spawnBubble();
+  },600);
+
+  clearInterval(gameTimer);
+  gameTimer=setInterval(()=>{
+    if(!running)return;
+    timeLeft--;
+    $('timer').textContent=timeLeft;
+    if(timeLeft<=10)sfx.tick();
+    if(timeLeft<=0){
+      running=false;
+      clearInterval(gameTimer);clearInterval(spawnTimer);
+      sfx.timeUp();
+      $('finalScore').textContent=score;
+      $('endSub').textContent=`Max combo: x${Math.max(maxCombo,1)}`;
+      $('overO').hidden=false;
+    }
+  },1000);
+
+  cancelAnimationFrame(animId);
+  gameLoop();
+}
+
+$('startBtn').onclick=startGame;
+$('retryBtn').onclick=startGame;
+</script>
+</body>
+</html>
