@@ -92,8 +92,11 @@ function popEl(id){const el=document.getElementById(id);el.classList.remove('pop
 function screenShake(){const w=document.getElementById('wrap');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');}
 
 const cvs=document.getElementById('c'),ctx=cvs.getContext('2d');
+const DPR=window.devicePixelRatio||1;
 const W=Math.min(window.innerWidth-40,320),H=Math.round(W*1.6);
-cvs.width=W;cvs.height=H;
+cvs.style.width=W+'px';cvs.style.height=H+'px';
+cvs.width=W*DPR;cvs.height=H*DPR;
+ctx.setTransform(DPR,0,0,DPR,0,0);
 const $=id=>document.getElementById(id);
 
 const GRAVITY=0.4,FLAP=-6.5,PIPE_W=44,GAP=120,PIPE_SPEED=2.2;

@@ -56,10 +56,13 @@ function pop(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add
 function haptic(ms=10){navigator.vibrate?.(ms);}
 
 const cvs=document.getElementById('c'),ctx=cvs.getContext('2d');
+const DPR=window.devicePixelRatio||1;
 const $=id=>document.getElementById(id);
 let W,H;
 W=Math.min(window.innerWidth-40,400);H=Math.round(W*1.4);
-cvs.width=W;cvs.height=H;
+cvs.style.width=W+'px';cvs.style.height=H+'px';
+cvs.width=W*DPR;cvs.height=H*DPR;
+ctx.setTransform(DPR,0,0,DPR,0,0);
 const sc=W/400;
 
 const ALIEN_COLS=8,ALIEN_ROWS=5;

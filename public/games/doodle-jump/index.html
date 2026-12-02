@@ -135,8 +135,11 @@ const sfx={
 function popEl(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
 
 const cvs=document.getElementById('c'),ctx=cvs.getContext('2d');
+const DPR=window.devicePixelRatio||1;
 const W=Math.min(window.innerWidth-40,320),H=Math.round(W*1.7);
-cvs.width=W;cvs.height=H;
+cvs.style.width=W+'px';cvs.style.height=H+'px';
+cvs.width=W*DPR;cvs.height=H*DPR;
+ctx.setTransform(DPR,0,0,DPR,0,0);
 const $=id=>document.getElementById(id);
 
 const PLAT_W=60,PLAT_H=14,GRAVITY=0.35,JUMP_V=-10,CHAR_R=14;

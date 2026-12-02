@@ -162,6 +162,7 @@ const sfx=(()=>{
 function popEl(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
 
 const cvs=document.getElementById('c'),ctx=cvs.getContext('2d');
+const DPR=window.devicePixelRatio||1;
 const COLS=20,ROWS=20;
 let SIZE,snake,dir,nextDir,food,score,best=0,alive,loop;
 let trails=[];
@@ -173,7 +174,10 @@ function updateLevel(){const newLvl=Math.floor(score/5)+1;if(newLvl!==level){lev
 function resize(){
   const max=Math.min(window.innerWidth-16,window.innerHeight-80);
   SIZE=Math.floor(max/COLS);
-  cvs.width=COLS*SIZE;cvs.height=ROWS*SIZE;
+  const w=COLS*SIZE,h=ROWS*SIZE;
+  cvs.style.width=w+'px';cvs.style.height=h+'px';
+  cvs.width=w*DPR;cvs.height=h*DPR;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
 }
 resize();window.addEventListener('resize',()=>{resize();if(!alive)draw();});
 

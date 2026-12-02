@@ -125,8 +125,15 @@ function screenShake(){const w=document.getElementById('wrap');w.classList.remov
 
 const COLS=10,ROWS=20,S=Math.floor(Math.min((window.innerWidth-100)/COLS,(window.innerHeight-180)/ROWS,28));
 const cvs=document.getElementById('c'),ctx=cvs.getContext('2d');
-cvs.width=COLS*S;cvs.height=ROWS*S;
+const DPR=window.devicePixelRatio||1;
+const cw=COLS*S,ch=ROWS*S;
+cvs.style.width=cw+'px';cvs.style.height=ch+'px';
+cvs.width=cw*DPR;cvs.height=ch*DPR;
+ctx.setTransform(DPR,0,0,DPR,0,0);
 const nc=document.getElementById('nc'),nctx=nc.getContext('2d');
+nc.style.width='80px';nc.style.height='80px';
+nc.width=80*DPR;nc.height=80*DPR;
+nctx.setTransform(DPR,0,0,DPR,0,0);
 
 const SHAPES=[
   {shape:[[1,1,1,1]],color:'#00b4d8'},
