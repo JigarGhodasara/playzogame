@@ -1,0 +1,124 @@
+import { games } from "./games";
+
+export interface Guide {
+  slug: string;
+  gameName: string;
+  gameSlug: string;
+  steps: string[];
+  tips: string[];
+  controls: string[];
+}
+
+const guideData: Record<string, { steps: string[]; tips: string[]; controls: string[] }> = {
+  "tic-tac-toe": {
+    steps: ["Open Tic Tac Toe on PlayzoGame and click START GAME.", "Player 1 (X) clicks any empty cell to place their mark.", "Player 2 (O) takes their turn by clicking another empty cell.", "Take turns until one player gets three marks in a row — horizontally, vertically, or diagonally.", "The game announces the winner with a glowing line and confetti celebration!"],
+    tips: ["Always take the center square if you go first — it gives you the most winning opportunities.", "If your opponent takes the center, take a corner.", "Look for 'fork' opportunities where you can create two winning paths at once."],
+    controls: ["Mouse click or tap to place your mark on any empty cell."],
+  },
+  "snake": {
+    steps: ["Open Snake on PlayzoGame and click START GAME.", "Your snake starts moving automatically — guide it toward the food.", "Each food item makes your snake grow one segment longer.", "Avoid hitting the walls or your own tail — that ends the game!", "Try to achieve the highest score possible."],
+    tips: ["Keep your snake near the edges early on so you have more room to maneuver.", "Plan your path 2-3 moves ahead to avoid getting trapped.", "Move in loops and spirals rather than straight lines as your snake grows."],
+    controls: ["Arrow keys or WASD to change direction.", "Swipe on mobile devices.", "On-screen D-pad available for touch controls."],
+  },
+  "2048": {
+    steps: ["Open 2048 on PlayzoGame and click START GAME.", "Swipe or use arrow keys to slide all tiles in one direction.", "When two tiles with the same number collide, they merge into one tile with double the value.", "A new tile (2 or 4) appears after each move.", "Keep merging tiles to reach 2048 — or go even higher!"],
+    tips: ["Keep your highest tile in one corner and build around it.", "Never move your highest tile away from the corner.", "Try to keep tiles in descending order along one edge."],
+    controls: ["Arrow keys to slide tiles.", "Swipe on mobile devices."],
+  },
+  "breakout": {
+    steps: ["Open Breakout on PlayzoGame and click START GAME.", "Move your paddle left and right to keep the ball in play.", "The ball bounces off your paddle and smashes bricks above.", "Clear all bricks to complete the level.", "Don't let the ball fall below your paddle — you have limited lives!"],
+    tips: ["Hit the ball with the edge of the paddle to angle it toward specific bricks.", "Focus on creating a path through the bricks so the ball bounces above them.", "Keep the paddle centered until you need to make a save."],
+    controls: ["Mouse movement or touch to control the paddle.", "Keyboard arrow keys also work."],
+  },
+  "flappy-bird": {
+    steps: ["Open Flappy Bird on PlayzoGame and click START GAME.", "Tap or press space to make the bird flap upward.", "The bird naturally falls due to gravity — keep tapping to stay airborne.", "Navigate through gaps between green pipes.", "Each pipe you pass scores one point."],
+    tips: ["Tap gently and consistently — big flaps make you overshoot.", "Focus on the upcoming gap, not the bird itself.", "Stay in the middle of gaps for the safest passage."],
+    controls: ["Spacebar, click, or tap to flap.", "Works the same on all devices."],
+  },
+  "memory-match": {
+    steps: ["Open Memory Match on PlayzoGame and click START GAME.", "Click any card to flip it and reveal the emoji animal underneath.", "Click a second card to try to find its match.", "If the two cards match, they stay face up. If not, they flip back.", "Find all 8 pairs to win the game!"],
+    tips: ["Start by flipping cards systematically from one corner.", "Pay attention to cards that other flips reveal — remember their positions.", "Focus on remembering 2-3 card positions at a time rather than trying to memorize everything."],
+    controls: ["Click or tap to flip cards."],
+  },
+  "minesweeper": {
+    steps: ["Open Minesweeper on PlayzoGame and click START GAME.", "Click any cell to reveal it — the first click is always safe.", "Numbers tell you how many mines are in the 8 surrounding cells.", "Use logic to figure out which cells are safe and which contain mines.", "Flag suspected mines and reveal all safe cells to win!"],
+    tips: ["Start by clicking corners or edges — they have fewer adjacent cells to analyze.", "If a number equals the count of flagged neighbors, all remaining neighbors are safe.", "When stuck, look for cells where the number already matches the count of unrevealed neighbors."],
+    controls: ["Left click to reveal a cell.", "Right click or long press to flag a mine."],
+  },
+  "tetris": {
+    steps: ["Open Tetris on PlayzoGame and click START GAME.", "Tetrominoes (block shapes) fall from the top of the screen.", "Move and rotate the pieces to fit them together at the bottom.", "Complete a full horizontal line to clear it and score points.", "The game speeds up as you level up — keep clearing lines!"],
+    tips: ["Keep the board as flat as possible — don't leave gaps.", "Save the I-piece (long bar) for clearing 4 lines at once (a Tetris).", "Use the ghost piece preview to see where your piece will land."],
+    controls: ["Left/Right arrow keys to move.", "Up arrow to rotate.", "Down arrow for soft drop, Space for hard drop."],
+  },
+  "wordle": {
+    steps: ["Open Wordle on PlayzoGame and click START GAME.", "Type a 5-letter word and press Enter to guess.", "Green = correct letter in the correct position.", "Yellow = correct letter but wrong position.", "Grey = letter not in the word. Guess the word in 6 tries!"],
+    tips: ["Start with vowel-rich words like CRANE, AUDIO, or STARE.", "Use your second guess to test letters not covered in the first.", "Pay attention to yellow letters — they're in the word but need to move."],
+    controls: ["Type using keyboard or on-screen keyboard.", "Press Enter to submit guess.", "Press Backspace to delete."],
+  },
+  "bubble-pop": {
+    steps: ["Open Bubble Pop on PlayzoGame and click START GAME.", "Aim your bubble shooter at the cluster of bubbles above.", "Shoot to match 3 or more bubbles of the same color.", "Matched bubbles pop and any disconnected bubbles fall.", "Clear all bubbles from the board to win!"],
+    tips: ["Aim for clusters where your bubble color appears most.", "Try to cut off groups of bubbles by popping their connectors.", "Bank shots off the walls to reach difficult spots."],
+    controls: ["Mouse or touch to aim and click/tap to shoot."],
+  },
+  "color-match": {
+    steps: ["Open Color Match on PlayzoGame and click START GAME.", "A color word appears on screen — read what it says.", "Tap the dot that matches the WORD, not the text color.", "Score points for each correct match within the time limit.", "The game gets faster as your score increases!"],
+    tips: ["Read the word quickly and ignore the misleading text color.", "Build a rhythm — consistent quick taps are better than hesitating.", "If unsure, go with your first instinct rather than second-guessing."],
+    controls: ["Click or tap the matching color dot."],
+  },
+  "connect-four": {
+    steps: ["Open Connect Four on PlayzoGame and click START GAME.", "Click a column to drop your colored disc into it.", "Discs fall to the lowest available position in that column.", "Take turns with your opponent.", "Get four discs in a row — horizontally, vertically, or diagonally — to win!"],
+    tips: ["Control the center column — it's part of the most winning combinations.", "Build threats in multiple directions to create a 'fork'.", "Always check if your opponent has three in a row before making your move."],
+    controls: ["Click or tap a column to drop your disc."],
+  },
+  "doodle-jump": {
+    steps: ["Open Doodle Jump on PlayzoGame and click START GAME.", "Your character automatically bounces on platforms.", "Tilt or tap left/right to guide your character to the next platform.", "Collect power-ups for extra boosts.", "Avoid gaps and obstacles — falling off screen ends the game!"],
+    tips: ["Keep your character near the center for more platform options.", "Watch for moving platforms — time your landing carefully.", "Prioritize power-ups when they appear — they give huge height boosts."],
+    controls: ["Arrow keys or tilt device to move left/right.", "Tap sides of screen on mobile."],
+  },
+  "fruit-catch": {
+    steps: ["Open Fruit Catch on PlayzoGame and click START GAME.", "Move your basket left and right to catch falling fruits.", "Each caught fruit adds to your score.", "Avoid catching bad items — they reduce your score or lives.", "The fruits fall faster as you progress!"],
+    tips: ["Stay near the center and react to fruits as they appear.", "Prioritize star items for bonus points.", "Learn to predict where fruits will land based on their trajectory."],
+    controls: ["Arrow keys or mouse to move the basket.", "Touch and drag on mobile devices."],
+  },
+  "pong": {
+    steps: ["Open Pong on PlayzoGame and click START GAME.", "Move your paddle up and down to hit the ball.", "The ball bounces between your paddle and the opponent's.", "Score a point when the ball passes your opponent's paddle.", "First to reach the target score wins!"],
+    tips: ["Keep your paddle centered and react to the ball's approach.", "Hit the ball with the paddle edge to change its angle.", "Watch the ball's trajectory early to position yourself."],
+    controls: ["Mouse or arrow keys to move paddle up/down.", "Touch and drag on mobile."],
+  },
+  "rock-paper-scissors": {
+    steps: ["Open Rock Paper Scissors on PlayzoGame and click START GAME.", "Choose rock, paper, or scissors by clicking your choice.", "Rock beats scissors, scissors beats paper, paper beats rock.", "The computer makes its choice simultaneously.", "Best of multiple rounds determines the winner!"],
+    tips: ["Mix up your choices — don't fall into predictable patterns.", "Rock is the most commonly thrown first move — try paper.", "If you lose with one choice, most people switch — predict accordingly."],
+    controls: ["Click or tap your choice of rock, paper, or scissors."],
+  },
+  "simon-says": {
+    steps: ["Open Simon Says on PlayzoGame and click START GAME.", "Watch the colored panels light up in a sequence.", "After the sequence plays, repeat it by clicking the panels in the same order.", "Each round adds one more step to the sequence.", "Make a mistake and the game is over!"],
+    tips: ["Say the colors in your head as they light up to help remember.", "Focus on the new addition each round — you already know the earlier parts.", "Create mental groupings of 3-4 colors to chunk the sequence."],
+    controls: ["Click or tap the colored panels in the correct order."],
+  },
+  "sliding-puzzle": {
+    steps: ["Open Sliding Puzzle on PlayzoGame and click START GAME.", "You see a 4x4 grid with numbered tiles and one empty space.", "Click a tile adjacent to the empty space to slide it.", "Rearrange all tiles in numerical order from 1 to 15.", "Complete the puzzle in as few moves as possible!"],
+    tips: ["Solve the top row first, then the second row, then work on the bottom two rows together.", "Never break a completed row to fix another section.", "The last two rows should be solved simultaneously using rotation techniques."],
+    controls: ["Click or tap a tile next to the empty space to slide it."],
+  },
+  "space-invaders": {
+    steps: ["Open Space Invaders on PlayzoGame and click START GAME.", "Move your ship left and right at the bottom of the screen.", "Fire lasers upward to destroy the alien invaders.", "Aliens march across and down — destroy them before they reach you.", "Clear all aliens to advance to the next wave!"],
+    tips: ["Start by picking off aliens from the edges — this slows their approach.", "Use the remaining aliens' position to predict their movement pattern.", "Focus on dodging enemy fire while taking opportunistic shots."],
+    controls: ["Arrow keys to move left/right.", "Space to shoot.", "Touch controls available on mobile."],
+  },
+  "whack-a-mole": {
+    steps: ["Open Whack-a-Mole on PlayzoGame and click START GAME.", "Moles pop up randomly from their holes.", "Click or tap a mole before it goes back underground.", "Score points for each successful whack.", "Golden moles are worth extra points — don't miss them!"],
+    tips: ["Keep your eyes on the entire board, not just one hole.", "React to movement — don't wait to identify the mole fully before clicking.", "Position your cursor/finger near the center for quickest access to all holes."],
+    controls: ["Click or tap moles as they appear."],
+  },
+};
+
+export function getGuide(gameSlug: string): Guide | undefined {
+  const game = games.find((g) => g.slug === gameSlug);
+  const data = guideData[gameSlug];
+  if (!game || !data) return undefined;
+  return { slug: gameSlug, gameName: game.name, gameSlug: game.slug, ...data };
+}
+
+export function getAllGuides(): Guide[] {
+  return games.map((g) => getGuide(g.slug)).filter((g): g is Guide => g !== undefined);
+}

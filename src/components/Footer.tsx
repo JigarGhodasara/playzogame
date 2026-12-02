@@ -3,9 +3,9 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer style={{ background: "var(--bg)", padding: "48px max(16px, env(safe-area-inset-left, 0px)) 24px" }}>
-      <div className="max-w-[1200px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] gap-10 pb-8">
+      <div className="max-w-[1200px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 pb-8">
         <div>
-          <h4 className="text-[0.9rem] font-semibold mb-4" style={{ color: "var(--fg)" }}>Resources</h4>
+          <h4 className="text-[0.9rem] font-semibold mb-4" style={{ color: "var(--fg)" }}>RESOURCES</h4>
           {[
             { href: "/", label: "HOME" },
             { href: "/about", label: "ABOUT US" },
@@ -24,19 +24,60 @@ export default function Footer() {
           ))}
         </div>
         <div>
-          <h4 className="text-[0.9rem] font-semibold mb-4" style={{ color: "var(--fg)" }}>Recent Games</h4>
-          {["Tic Tac Toe", "Snake", "2048", "Breakout", "Flappy Bird"].map((g) => (
-            <span key={g} className="block text-[0.85rem] py-1 uppercase" style={{ color: "var(--fg-muted)", letterSpacing: "0.03em" }}>
-              {g}
-            </span>
+          <h4 className="text-[0.9rem] font-semibold mb-4" style={{ color: "var(--fg)" }}>CATEGORIES</h4>
+          {[
+            { href: "/category/puzzle", label: "PUZZLE GAMES" },
+            { href: "/category/arcade", label: "ARCADE GAMES" },
+            { href: "/category/strategy", label: "STRATEGY GAMES" },
+            { href: "/category/classic", label: "CLASSIC GAMES" },
+            { href: "/category/brain", label: "BRAIN GAMES" },
+          ].map((l) => (
+            <Link
+              key={l.label}
+              href={l.href}
+              className="block no-underline text-[0.85rem] py-1 uppercase tracking-wide transition-colors duration-200 hover:text-[var(--accent)]"
+              style={{ color: "var(--fg-muted)", letterSpacing: "0.03em" }}
+            >
+              {l.label}
+            </Link>
           ))}
         </div>
         <div>
-          <h4 className="text-[0.9rem] font-semibold mb-4" style={{ color: "var(--fg)" }}>Top Games</h4>
-          {["Tetris", "Space Invaders", "Pong", "Connect Four", "Wordle"].map((g) => (
-            <span key={g} className="block text-[0.85rem] py-1 uppercase" style={{ color: "var(--fg-muted)", letterSpacing: "0.03em" }}>
-              {g}
-            </span>
+          <h4 className="text-[0.9rem] font-semibold mb-4" style={{ color: "var(--fg)" }}>TOP GAMES</h4>
+          {[
+            { href: "/game/tetris", label: "TETRIS" },
+            { href: "/game/space-invaders", label: "SPACE INVADERS" },
+            { href: "/game/pong", label: "PONG" },
+            { href: "/game/connect-four", label: "CONNECT FOUR" },
+            { href: "/game/wordle", label: "WORDLE" },
+          ].map((l) => (
+            <Link
+              key={l.label}
+              href={l.href}
+              className="block no-underline text-[0.85rem] py-1 uppercase tracking-wide transition-colors duration-200 hover:text-[var(--accent)]"
+              style={{ color: "var(--fg-muted)", letterSpacing: "0.03em" }}
+            >
+              {l.label}
+            </Link>
+          ))}
+        </div>
+        <div>
+          <h4 className="text-[0.9rem] font-semibold mb-4" style={{ color: "var(--fg)" }}>GUIDES</h4>
+          {[
+            { href: "/how-to-play/tetris", label: "HOW TO PLAY TETRIS" },
+            { href: "/how-to-play/snake", label: "HOW TO PLAY SNAKE" },
+            { href: "/how-to-play/2048", label: "HOW TO PLAY 2048" },
+            { href: "/how-to-play/wordle", label: "HOW TO PLAY WORDLE" },
+            { href: "/how-to-play/flappy-bird", label: "HOW TO PLAY FLAPPY BIRD" },
+          ].map((l) => (
+            <Link
+              key={l.label}
+              href={l.href}
+              className="block no-underline text-[0.85rem] py-1 uppercase tracking-wide transition-colors duration-200 hover:text-[var(--accent)]"
+              style={{ color: "var(--fg-muted)", letterSpacing: "0.03em" }}
+            >
+              {l.label}
+            </Link>
           ))}
         </div>
         <div>

@@ -17,12 +17,18 @@ export default function GameCard({ game, index }: { game: Game; index: number })
       <div className="aspect-square overflow-hidden relative">
         <Image
           src={game.img}
-          alt={game.name}
+          alt={`Play ${game.name} Online Free - PlayzoGame`}
           fill
           className="object-cover"
           sizes="(max-width: 480px) 50vw, (max-width: 860px) 33vw, 20vw"
-          loading="lazy"
+          loading={index < 10 ? "eager" : "lazy"}
+          priority={index < 5}
         />
+      </div>
+      <div className="p-2 text-center">
+        <span className="text-[0.75rem] font-bold uppercase" style={{ color: "var(--fg)", letterSpacing: "0.03em" }}>
+          {game.name.toUpperCase()}
+        </span>
       </div>
     </Link>
   );

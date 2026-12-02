@@ -1,5 +1,8 @@
 import { games } from "@/lib/games";
+import { categories } from "@/lib/categories";
 import GameCard from "@/components/GameCard";
+import Link from "next/link";
+
 export default function Home() {
   return (
     <>
@@ -28,6 +31,22 @@ export default function Home() {
         >
           THOUSANDS OF FREE GAMES AT YOUR FINGERTIPS — NO DOWNLOADS, NO SIGNUPS.
         </p>
+      </div>
+
+      {/* Categories */}
+      <div className="max-w-[1200px] mx-auto mb-6" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px))" }}>
+        <div className="flex flex-wrap justify-center gap-2.5">
+          {categories.map((c) => (
+            <Link
+              key={c.slug}
+              href={`/category/${c.slug}`}
+              className="no-underline px-4 py-1.5 rounded-full text-[0.75rem] font-bold uppercase transition-all duration-200 hover:translate-y-[-1px] hover:text-[var(--accent)] hover:border-[var(--accent)]"
+              style={{ border: "1.5px solid var(--border)", color: "var(--fg-muted)", letterSpacing: "0.04em" }}
+            >
+              {c.name.toUpperCase()}
+            </Link>
+          ))}
+        </div>
       </div>
 
       <div className="max-w-[1200px] mx-auto" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px)) 48px" }}>

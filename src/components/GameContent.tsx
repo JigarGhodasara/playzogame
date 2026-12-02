@@ -166,8 +166,20 @@ export default function GameContent({ game, otherGames }: { game: Game; otherGam
         />
       </div>
 
-      {/* Blog CTA */}
-      <div className="max-w-[720px] mx-auto mb-10" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px))" }}>
+      {/* How to Play & Blog CTAs */}
+      <div className="max-w-[720px] mx-auto mb-10 flex flex-col gap-3" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px))" }}>
+        <Link
+          href={`/how-to-play/${game.slug}`}
+          className="block no-underline rounded-xl p-5 text-center transition-all duration-200 hover:translate-y-[-2px]"
+          style={{ background: "var(--card)", border: "1px solid var(--border)" }}
+        >
+          <p className="text-[0.9rem] font-bold uppercase mb-1" style={{ color: "var(--fg)", letterSpacing: "0.04em" }}>
+            HOW TO PLAY {game.name.toUpperCase()}
+          </p>
+          <p className="text-[0.8rem] uppercase" style={{ color: "var(--fg-muted)", letterSpacing: "0.03em" }}>
+            STEP-BY-STEP GUIDE, TIPS & CONTROLS →
+          </p>
+        </Link>
         <Link
           href="/blog"
           className="block no-underline rounded-xl p-5 text-center transition-all duration-200 hover:translate-y-[-2px]"

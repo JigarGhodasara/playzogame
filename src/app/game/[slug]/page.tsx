@@ -29,14 +29,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: desc,
       url: `https://www.playzogame.com/game/${slug}`,
       siteName: "PlayzoGame",
-      images: [{ url: `https://www.playzogame.com${game.img}`, width: 400, height: 400, alt: game.name }],
+      images: [{ url: `https://www.playzogame.com/og?title=${encodeURIComponent(`Play ${game.name} Online Free`)}`, width: 1200, height: 630, alt: game.name }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title: `Play ${game.name} Free Online`,
       description: desc,
-      images: [`https://www.playzogame.com${game.img}`],
+      images: [`https://www.playzogame.com/og?title=${encodeURIComponent(`Play ${game.name} Online Free`)}`],
     },
     alternates: {
       canonical: `https://www.playzogame.com/game/${slug}`,
