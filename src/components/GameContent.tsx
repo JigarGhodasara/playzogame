@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import GameCard from "@/components/GameCard";
@@ -18,6 +18,15 @@ export default function GameContent({ game, otherGames }: { game: Game; otherGam
   const [playing, setPlaying] = useState(false);
 
   const plainDesc = game.desc[0].replace(/<[^>]*>/g, "");
+
+  useEffect(() => {
+    if (playing) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => { document.body.style.overflow = ""; };
+  }, [playing]);
 
   return (
     <>
@@ -40,62 +49,99 @@ export default function GameContent({ game, otherGames }: { game: Game; otherGam
           }),
         }}
       />
+
+      {/* Fullscreen Game Overlay */}
+      {playing && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 9999,
+            background: "#0a0a0a",
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          {/* Top bar with game name and close */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              padding: "8px 12px",
+              paddingTop: "max(8px, env(safe-area-inset-top, 0px))",
+              background: "rgba(0,0,0,0.9)",
+              flexShrink: 0,
+            }}
+          >
+            <span
+              className="text-[0.85rem] font-bold uppercase"
+              style={{ color: "#fff", letterSpacing: "0.04em" }}
+            >
+              {game.name}
+            </span>
+            <button
+              onClick={() => setPlaying(false)}
+              className="text-[0.8rem] font-bold uppercase cursor-pointer"
+              style={{
+                background: "rgba(255,255,255,0.1)",
+                border: "1px solid rgba(255,255,255,0.2)",
+                color: "#fff",
+                padding: "6px 16px",
+                borderRadius: "20px",
+                letterSpacing: "0.04em",
+                fontFamily: "'Nunito', sans-serif",
+              }}
+            >
+              ✕ CLOSE
+            </button>
+          </div>
+          {/* Game iframe fills remaining space */}
+          <div style={{ flex: 1, position: "relative" }}>
+            <iframe
+              src={`/games/${game.slug}/index.html`}
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                border: "none",
+                touchAction: "none",
+              }}
+              allow="autoplay; fullscreen"
+            />
+          </div>
+        </div>
+      )}
+
       <div className="max-w-[720px] mx-auto" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px))" }}>
         {/* Title */}
-        <div className={`text-center ${playing ? "py-3" : "py-10"}`}>
-          <h1 className={`font-black uppercase ${playing ? "text-[1.3rem]" : "text-[2.2rem]"}`} style={{ letterSpacing: "0.04em" }}>
+        <div className="text-center py-10">
+          <h1 className="text-[2.2rem] font-black uppercase" style={{ letterSpacing: "0.04em" }}>
             {game.name}
           </h1>
         </div>
 
-        {playing ? (
-          /* Game iframe — full width, maximized height on mobile */
-          <div className="mb-8">
-            <div
-              className="relative w-full rounded-[var(--radius)] overflow-hidden"
-              style={{ height: "min(calc(100vw - 32px), calc(100vh - 140px))", boxShadow: "var(--shadow-hover)" }}
-            >
-              <iframe
-                src={`/games/${game.slug}/index.html`}
-                className="absolute inset-0 w-full h-full border-none"
-                allow="autoplay; fullscreen"
-                style={{ touchAction: "none" }}
-              />
-            </div>
-            <div className="flex justify-center mt-4">
-              <button
-                onClick={() => setPlaying(false)}
-                className="flex items-center gap-2 px-8 py-2.5 rounded-[var(--radius)] text-[0.9rem] font-bold uppercase cursor-pointer transition-all duration-200 hover:translate-y-[-2px]"
-                style={{ background: "var(--bg-card)", border: "1.5px solid var(--border)", color: "var(--fg)", letterSpacing: "0.06em", fontFamily: "'Nunito', sans-serif" }}
-              >
-                CLOSE GAME
-              </button>
-            </div>
+        {/* Poster */}
+        <div className="flex justify-center mb-5">
+          <div className="w-[320px] max-w-full relative aspect-square rounded-[var(--radius)] overflow-hidden" style={{ boxShadow: "var(--shadow-hover)" }}>
+            <Image src={game.img} alt={game.name} fill className="object-cover" sizes="320px" priority />
           </div>
-        ) : (
-          <>
-            {/* Poster */}
-            <div className="flex justify-center mb-5">
-              <div className="w-[320px] max-w-full relative aspect-square rounded-[var(--radius)] overflow-hidden" style={{ boxShadow: "var(--shadow-hover)" }}>
-                <Image src={game.img} alt={game.name} fill className="object-cover" sizes="320px" priority />
-              </div>
-            </div>
+        </div>
 
-            {/* Start Button */}
-            <div className="flex justify-center mb-8">
-              <button
-                onClick={() => setPlaying(true)}
-                className="flex items-center gap-2.5 px-15 py-3.5 rounded-[var(--radius)] text-[1.05rem] font-extrabold uppercase text-white border-none cursor-pointer transition-all duration-200 hover:translate-y-[-2px]"
-                style={{ background: "var(--accent)", letterSpacing: "0.08em", fontFamily: "'Nunito', sans-serif" }}
-              >
-                <svg viewBox="0 0 24 24" className="w-5 h-5" fill="white">
-                  <polygon points="5,3 19,12 5,21" />
-                </svg>
-                START GAME
-              </button>
-            </div>
-          </>
-        )}
+        {/* Start Button */}
+        <div className="flex justify-center mb-8">
+          <button
+            onClick={() => setPlaying(true)}
+            className="flex items-center gap-2.5 px-15 py-3.5 rounded-[var(--radius)] text-[1.05rem] font-extrabold uppercase text-white border-none cursor-pointer transition-all duration-200 hover:translate-y-[-2px]"
+            style={{ background: "var(--accent)", letterSpacing: "0.08em", fontFamily: "'Nunito', sans-serif" }}
+          >
+            <svg viewBox="0 0 24 24" className="w-5 h-5" fill="white">
+              <polygon points="5,3 19,12 5,21" />
+            </svg>
+            START GAME
+          </button>
+        </div>
 
         {/* Description */}
         <div className="mb-8">
