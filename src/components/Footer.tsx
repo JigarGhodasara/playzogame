@@ -10,7 +10,7 @@ export default function Footer() {
             { href: "/", label: "HOME" },
             { href: "/about", label: "ABOUT US" },
             { href: "/developer", label: "DEVELOPER" },
-            { href: "#", label: "PRIVACY POLICY" },
+            { href: "/privacy-policy", label: "PRIVACY POLICY" },
           ].map((l) => (
             <Link
               key={l.label}
