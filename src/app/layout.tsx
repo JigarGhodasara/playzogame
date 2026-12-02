@@ -53,6 +53,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5295696551934037" crossOrigin="anonymous"></script>
       </head>
       <body className="min-h-screen flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "PlayzoGame",
+              url: "https://www.playzogame.com",
+              description: "Play 20+ free online HTML5 games instantly. No downloads, no signups required.",
+              potentialAction: {
+                "@type": "SearchAction",
+                target: "https://www.playzogame.com/?q={search_term_string}",
+                "query-input": "required name=search_term_string",
+              },
+            }),
+          }}
+        />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

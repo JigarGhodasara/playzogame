@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import GameCard from "@/components/GameCard";
 
 interface Game {
@@ -16,8 +17,29 @@ interface Game {
 export default function GameContent({ game, otherGames }: { game: Game; otherGames: Game[] }) {
   const [playing, setPlaying] = useState(false);
 
+  const plainDesc = game.desc[0].replace(/<[^>]*>/g, "");
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "VideoGame",
+            name: game.name,
+            description: plainDesc,
+            image: `https://www.playzogame.com${game.img}`,
+            url: `https://www.playzogame.com/game/${game.slug}`,
+            genre: game.tags.map((t) => t.toLowerCase()),
+            gamePlatform: "Web Browser",
+            applicationCategory: "Game",
+            operatingSystem: "Any",
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
+            author: { "@type": "Organization", name: "PlayzoGame", url: "https://www.playzogame.com" },
+          }),
+        }}
+      />
       <div className="max-w-[720px] mx-auto" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px))" }}>
         {/* Title */}
         <div className="text-center py-10">
@@ -101,6 +123,22 @@ export default function GameContent({ game, otherGames }: { game: Game; otherGam
             </span>
           ))}
         </div>
+      </div>
+
+      {/* Blog CTA */}
+      <div className="max-w-[720px] mx-auto mb-10" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px))" }}>
+        <Link
+          href="/blog"
+          className="block no-underline rounded-xl p-5 text-center transition-all duration-200 hover:translate-y-[-2px]"
+          style={{ background: "var(--card)", border: "1px solid var(--border)" }}
+        >
+          <p className="text-[0.9rem] font-bold uppercase mb-1" style={{ color: "var(--fg)", letterSpacing: "0.04em" }}>
+            READ OUR GAMING BLOG
+          </p>
+          <p className="text-[0.8rem] uppercase" style={{ color: "var(--fg-muted)", letterSpacing: "0.03em" }}>
+            TIPS, TRICKS & GAMING NEWS →
+          </p>
+        </Link>
       </div>
 
       {/* More Games */}
