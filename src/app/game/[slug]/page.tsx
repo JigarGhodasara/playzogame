@@ -13,9 +13,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!game) return { title: "PlayzoGame" };
   const desc = game.desc[0].replace(/<[^>]*>/g, "");
   return {
-    title: `Play ${game.name} Free Online | PlayzoGame`,
-    description: desc,
-    keywords: [...game.tags.map(t => t.toLowerCase()), game.name.toLowerCase(), "free online game", "play online", "html5 game", "browser game"],
+    title: `Play ${game.name} Online Free - No Download | PlayzoGame`,
+    description: `Play ${game.name} online for free on PlayzoGame. No download, no signup required. ${desc} Play instantly in your browser on any device!`,
+    keywords: [
+      `play ${game.name.toLowerCase()} online`,
+      `play ${game.name.toLowerCase()} online free`,
+      `${game.name.toLowerCase()} game online`,
+      `${game.name.toLowerCase()} free no download`,
+      `play ${game.name.toLowerCase()} browser`,
+      ...game.tags.map(t => t.toLowerCase()),
+      "free online game", "play online", "no download game", "browser game",
+    ],
     openGraph: {
       title: `Play ${game.name} Free Online | PlayzoGame`,
       description: desc,
