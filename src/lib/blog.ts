@@ -18,7 +18,7 @@ export const blogPosts: BlogPost[] = [
       "Browser games have come a long way from the simple Flash games of the early 2000s. Today, HTML5 technology powers incredible gaming experiences that run directly in your web browser — no downloads, no installations, no hassle.",
       "Whether you're looking to kill a few minutes during a break or dive into an extended gaming session, browser games offer something for everyone. Here are our top 10 picks that you can play right now on PlayzoGame.",
       "<strong>1. Tetris</strong> — The timeless block-stacking puzzle game needs no introduction. Rotate falling tetrominoes, complete lines, and chase high scores. Our HTML5 version features ghost pieces, next piece preview, and silky smooth controls.",
-      "<strong>2. Snake</strong> — Guide your glowing snake across the board, eating food to grow longer while avoiding walls and your own tail. Simple to learn, incredibly addictive to master.",
+      "<strong>2. Snake</strong> — Guide your glowing snake across the board, eating food to grow longer while avoiding your own tail — the walls wrap around to the other side. Simple to learn, incredibly addictive to master.",
       "<strong>3. 2048</strong> — Slide numbered tiles on a grid, combining matching numbers to reach the elusive 2048 tile. This addictive math puzzle will keep you coming back for one more try.",
       "<strong>4. Space Invaders</strong> — Defend Earth from waves of descending aliens in this iconic arcade shooter. Move your ship, fire lasers, and clear each wave before they reach the bottom.",
       "<strong>5. Flappy Bird</strong> — The legendary tap-to-fly game that took the world by storm. Navigate through pipe gaps with precise timing — it sounds easy but will test your patience.",

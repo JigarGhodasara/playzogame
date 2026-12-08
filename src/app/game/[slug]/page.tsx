@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { games, getGameBySlug } from "@/lib/games";
 import GameContent from "@/components/GameContent";
+import { getGuide } from "@/lib/guides";
+import { getCategoriesForGame, getRelatedGames } from "@/lib/categories";
 
 export function generateStaticParams() {
   return games.map((g) => ({ slug: g.slug }));
@@ -49,7 +51,17 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
   const game = getGameBySlug(slug);
   if (!game) notFound();
 
-  const otherGames = games.filter((g) => g.id !== game.id);
+  const related = getRelatedGames(game.id, game.tags);
+  const guide = getGuide(game.slug);
+  const gameCategories = getCategoriesForGame(game.tags).map((c) => ({ name: c.name, slug: c.slug }));
 
-  return <GameContent game={game} otherGames={otherGames} />;
+  return (
+    <GameContent
+      game={game}
+      relatedGames={related.slice(0, 5)}
+      otherGames={related.slice(5)}
+      guide={guide ? { steps: guide.steps, controls: guide.controls } : undefined}
+      categories={gameCategories}
+    />
+  );
 }

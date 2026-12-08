@@ -14,7 +14,15 @@ interface Game {
   tags: string[];
 }
 
-export default function GameContent({ game, otherGames }: { game: Game; otherGames: Game[] }) {
+interface Props {
+  game: Game;
+  relatedGames: Game[];
+  otherGames: Game[];
+  guide?: { steps: string[]; controls: string[] };
+  categories: { name: string; slug: string }[];
+}
+
+export default function GameContent({ game, relatedGames, otherGames, guide, categories }: Props) {
   const [playing, setPlaying] = useState(false);
 
   const plainDesc = game.desc[0].replace(/<[^>]*>/g, "");
@@ -155,6 +163,54 @@ export default function GameContent({ game, otherGames }: { game: Game; otherGam
           ))}
         </div>
 
+        {/* How to Play */}
+        {guide && (
+          <div className="mb-8">
+            <h2 className="text-[1.3rem] font-black uppercase mb-5" style={{ letterSpacing: "0.04em" }}>
+              HOW TO PLAY {game.name.toUpperCase()}
+            </h2>
+            <ol className="list-none p-0 m-0 mb-5 flex flex-col gap-2.5">
+              {guide.steps.map((step, i) => (
+                <li key={i} className="flex gap-3 items-start text-[0.95rem] leading-[1.7]" style={{ color: "var(--fg-muted)" }}>
+                  <span
+                    className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-[0.8rem] font-black text-white"
+                    style={{ background: "var(--accent)" }}
+                  >
+                    {i + 1}
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="rounded-lg p-4" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
+              <h3 className="text-[0.85rem] font-bold uppercase mb-2" style={{ color: "var(--fg)", letterSpacing: "0.03em" }}>
+                CONTROLS
+              </h3>
+              <ul className="m-0 pl-5 text-[0.85rem] leading-relaxed" style={{ color: "var(--fg-muted)" }}>
+                {guide.controls.map((c, i) => (
+                  <li key={i}>{c}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
+
+        {/* Categories */}
+        {categories.length > 0 && (
+          <div className="flex flex-wrap gap-2.5 mb-4">
+            {categories.map((c) => (
+              <Link
+                key={c.slug}
+                href={`/category/${c.slug}`}
+                className="no-underline px-4.5 py-1.5 rounded-full text-[0.8rem] font-bold uppercase text-white transition-all duration-200 hover:translate-y-[-2px]"
+                style={{ background: "var(--accent)", letterSpacing: "0.04em" }}
+              >
+                MORE {c.name.toUpperCase()} →
+              </Link>
+            ))}
+          </div>
+        )}
+
         {/* Tags */}
         <div
           className="flex flex-wrap gap-2.5 mb-10 pb-10"
@@ -241,6 +297,22 @@ export default function GameContent({ game, otherGames }: { game: Game; otherGam
         </Link>
       </div>
 
+      {/* Related Games */}
+      {relatedGames.length > 0 && (
+        <div className="max-w-[1200px] mx-auto" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px)) 40px" }}>
+          <div className="text-center mb-7">
+            <h2 className="text-[1.5rem] font-black uppercase" style={{ letterSpacing: "0.04em" }}>
+              GAMES LIKE {game.name.toUpperCase()}
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+            {relatedGames.map((g, i) => (
+              <GameCard key={g.id} game={g} index={i + 5} />
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* More Games */}
       <div className="max-w-[1200px] mx-auto" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px)) 48px" }}>
         <div className="text-center mb-7">
@@ -262,7 +334,7 @@ export default function GameContent({ game, otherGames }: { game: Game; otherGam
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
           {otherGames.map((g, i) => (
-            <GameCard key={g.id} game={g} index={i} />
+            <GameCard key={g.id} game={g} index={i + 10} />
           ))}
         </div>
       </div>

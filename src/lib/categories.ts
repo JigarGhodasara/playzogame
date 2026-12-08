@@ -46,3 +46,19 @@ export function getGamesByCategory(categorySlug: string) {
 export function getCategoryBySlug(slug: string): Category | undefined {
   return categories.find((c) => c.slug === slug);
 }
+
+export function getCategoriesForGame(tags: string[]): Category[] {
+  const slugs = new Set(tags.map((t) => tagMap[t]).filter(Boolean));
+  return categories.filter((c) => slugs.has(c.slug));
+}
+
+export function getRelatedGames(gameId: number, tags: string[]) {
+  const slugs = new Set(tags.map((t) => tagMap[t]).filter(Boolean));
+  const score = (g: (typeof games)[number]) =>
+    new Set(g.tags.map((t) => tagMap[t]).filter((s) => slugs.has(s))).size;
+  return games
+    .filter((g) => g.id !== gameId)
+    .map((g) => ({ g, s: score(g) }))
+    .sort((a, b) => b.s - a.s || a.g.id - b.g.id)
+    .map((x) => x.g);
+}

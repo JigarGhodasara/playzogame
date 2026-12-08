@@ -16,7 +16,7 @@ const guideData: Record<string, { steps: string[]; tips: string[]; controls: str
     controls: ["Mouse click or tap to place your mark on any empty cell."],
   },
   "snake": {
-    steps: ["Open Snake on PlayzoGame and click START GAME.", "Your snake starts moving automatically — guide it toward the food.", "Each food item makes your snake grow one segment longer.", "Avoid hitting the walls or your own tail — that ends the game!", "Try to achieve the highest score possible."],
+    steps: ["Open Snake on PlayzoGame and click START GAME.", "Your snake starts moving automatically — guide it toward the food.", "Each food item makes your snake grow one segment longer.", "Walls are safe — go through one edge and your snake comes out the opposite side.", "The game ends only when the snake hits its own tail.", "Every 5 food items you level up and the snake gets faster."],
     tips: ["Keep your snake near the edges early on so you have more room to maneuver.", "Plan your path 2-3 moves ahead to avoid getting trapped.", "Move in loops and spirals rather than straight lines as your snake grows."],
     controls: ["Arrow keys or WASD to change direction.", "Swipe on mobile devices.", "On-screen D-pad available for touch controls."],
   },
