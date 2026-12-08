@@ -1,6 +1,8 @@
 import { games } from "@/lib/games";
 import { categories } from "@/lib/categories";
 import GameCard from "@/components/GameCard";
+import InstallButton from "@/components/InstallButton";
+import ContinuePlaying from "@/components/ContinuePlaying";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -41,7 +43,12 @@ export default function Home() {
         >
           30 FREE GAMES — TAP ANY GAME TO PLAY INSTANTLY. NO DOWNLOADS, NO SIGNUPS.
         </p>
+        <div>
+          <InstallButton />
+        </div>
       </div>
+
+      <ContinuePlaying games={games.map((g) => ({ ...g, desc: [] }))} />
 
       {/* Featured */}
       <div className="max-w-[1200px] mx-auto mb-8" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px))" }}>

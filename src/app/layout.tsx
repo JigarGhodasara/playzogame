@@ -1,9 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+export const viewport: Viewport = {
+  themeColor: "#4c1d95",
+};
+
 export const metadata: Metadata = {
+  appleWebApp: { capable: true, title: "PlayzoGame", statusBarStyle: "black-translucent" },
   title: {
     default: "PlayzoGame - Free Browser Games, No Download | Play Online Without Login",
     template: "%s - PlayzoGame",
@@ -39,6 +44,7 @@ export const metadata: Metadata = {
     },
   },
   icons: {
+    apple: "/apple-touch-icon.png",
     icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%234c1d95'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial Black,Impact,sans-serif' font-weight='900' font-size='20' letter-spacing='-1'%3E%3Ctspan fill='white'%3EP%3C/tspan%3E%3Ctspan fill='%23a78bfa'%3EG%3C/tspan%3E%3C/text%3E%3C/svg%3E",
   },
 };

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import GameCard from "@/components/GameCard";
+import { rememberGame } from "@/components/ContinuePlaying";
 
 interface Game {
   id: number;
@@ -45,12 +46,13 @@ export default function GameContent({ game, relatedGames, otherGames, guide, cat
 
   useEffect(() => {
     if (playing) {
+      rememberGame(game.slug);
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
     }
     return () => { document.body.style.overflow = ""; };
-  }, [playing]);
+  }, [playing, game.slug]);
 
   return (
     <>
