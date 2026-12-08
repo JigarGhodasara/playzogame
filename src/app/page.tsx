@@ -4,7 +4,7 @@ import GameCard from "@/components/GameCard";
 import Link from "next/link";
 import Image from "next/image";
 
-const FEATURED_SLUGS = ["snake", "2048", "tetris", "flappy-bird"];
+const FEATURED_SLUGS = ["ludo", "snake", "2048", "chess"];
 
 export default function Home() {
   const featured = FEATURED_SLUGS.map((s) => games.find((g) => g.slug === s)).filter((g) => g !== undefined);

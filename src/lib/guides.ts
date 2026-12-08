@@ -110,6 +110,31 @@ const guideData: Record<string, { steps: string[]; tips: string[]; controls: str
     tips: ["Keep your eyes on the entire board, not just one hole.", "React to movement — don't wait to identify the mole fully before clicking.", "Position your cursor/finger near the center for quickest access to all holes."],
     controls: ["Click or tap moles as they appear."],
   },
+  "ludo": {
+    steps: ["Open Ludo on PlayzoGame, choose a 2 or 4 player board and start the game.", "Tap ROLL on your turn. You need a six to bring a token out of your yard onto the start square.", "After rolling, tap one of the highlighted tokens to move it forward by the number on the dice.", "Land on a rival's token to send it back to its yard — but tokens on start and star squares are safe.", "Rolling a six, capturing a token, or getting a token home gives you another turn.", "Take each token around the board and up your home column with an exact roll. The first player to get all four tokens home wins."],
+    tips: ["Bring out more than one token early so a bad roll never leaves you stuck.", "Rest your tokens on star squares when rivals are close behind.", "Chase a rival that is 1 to 6 squares ahead of you — a capture gives you an extra turn."],
+    controls: ["Tap or click ROLL to throw the dice.", "Tap or click a highlighted token to move it.", "If only one move is possible it is played for you."],
+  },
+  "sudoku": {
+    steps: ["Open Sudoku on PlayzoGame and pick Easy, Medium or Hard.", "Tap an empty cell to select it.", "Tap a number from 1 to 9 to place it in the cell.", "Every row, every column and every 3×3 box must contain each digit from 1 to 9 exactly once.", "Turn on NOTES to pencil in possible digits, and use ERASE to clear a cell.", "Fill the whole grid with fewer than three mistakes to win."],
+    tips: ["Start with the rows, columns and boxes that already have the most numbers.", "Look for a digit that can only fit in one cell of a box.", "Use notes on hard puzzles instead of guessing — a wrong guess costs a mistake."],
+    controls: ["Tap or click a cell, then a number on the pad.", "Keyboard: number keys to place, arrow keys to move, Backspace to erase, N for notes.", "HINT fills one cell correctly (3 per game)."],
+  },
+  "solitaire": {
+    steps: ["Open Solitaire on PlayzoGame — the cards are dealt into seven columns.", "Move cards between columns in descending order with alternating colours, such as a red 6 on a black 7.", "Tap the stock pile to draw a new card when you have no useful move.", "Move Aces to the four foundations and build each suit up from Ace to King.", "Only a King (or a run starting with a King) can go into an empty column.", "Get all 52 cards onto the foundations to win."],
+    tips: ["Uncover face-down cards in the longest columns first.", "Do not empty a column unless you have a King ready to place there.", "Use UNDO freely to try a different line when you get stuck."],
+    controls: ["Tap or click a card to send it to the best legal spot.", "Drag and drop a card or a run onto another column.", "Tap the stock to draw; tap the empty stock to recycle the waste pile."],
+  },
+  "chess": {
+    steps: ["Open Chess on PlayzoGame and choose VS COMPUTER or 2 PLAYERS.", "White moves first. Tap one of your pieces to see where it can go.", "Tap a highlighted square to move there. Capture by moving onto a rival piece.", "If your king is attacked you are in check and must get out of it on your next move.", "Use the special moves: castling to protect your king, en passant with pawns, and promotion when a pawn reaches the last rank.", "Trap the rival king so it cannot escape check — that is checkmate, and you win."],
+    tips: ["Control the centre squares with your pawns and knights in the opening.", "Castle early to keep your king safe.", "Before every move, check which of your pieces the rival can capture next."],
+    controls: ["Tap or click a piece, then tap a highlighted square.", "You can also drag a piece to its target square.", "UNDO takes back your last move; FLIP BOARD turns the board around."],
+  },
+  "word-search": {
+    steps: ["Open Word Search on PlayzoGame and pick a theme and a level.", "Read the word list — these words are hidden somewhere in the letter grid.", "Find a word, press on its first letter and drag in a straight line to its last letter.", "Release to mark it. A correct word stays highlighted and is crossed off the list.", "On Medium, words also run diagonally; on Hard, they can be written backwards too.", "Find every word on the list to finish the puzzle."],
+    tips: ["Scan for rare letters such as Q, Z, X or J first.", "Search for the first two letters of a word together instead of one letter.", "Check the edges and corners — long words often hide there."],
+    controls: ["Drag across the letters with your finger or mouse.", "Or tap the first letter and then the last letter of a word.", "HINT flashes the first letter of a word you have not found (3 per puzzle)."],
+  },
 };
 
 export function getGuide(gameSlug: string): Guide | undefined {
