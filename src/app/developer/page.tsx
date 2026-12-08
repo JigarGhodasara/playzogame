@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Developers - PlayzoGame" };
+export const metadata: Metadata = {
+  title: "Developers",
+  description: "Information for game developers who want to work with PlayzoGame.",
+  alternates: { canonical: "https://www.playzogame.com/developer" },
+};
 
 export default function DeveloperPage() {
   return (

@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "About Us - PlayzoGame" };
+export const metadata: Metadata = {
+  title: "About Us",
+  description: "About PlayzoGame — a free browser games site with no downloads and no signups.",
+  alternates: { canonical: "https://www.playzogame.com/about" },
+};
 
 export default function AboutPage() {
   return (

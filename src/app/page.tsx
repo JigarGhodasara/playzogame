@@ -1,8 +1,13 @@
 import { games } from "@/lib/games";
 import { categories } from "@/lib/categories";
 import GameCard from "@/components/GameCard";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://www.playzogame.com" },
+};
 
 const FEATURED_SLUGS = ["ludo", "snake", "2048", "chess"];
 

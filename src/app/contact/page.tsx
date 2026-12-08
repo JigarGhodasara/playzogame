@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import ContactForm from "./ContactForm";
 
-export const metadata: Metadata = { title: "Contact Us - PlayzoGame" };
+export const metadata: Metadata = {
+  title: "Contact Us",
+  description: "Contact the PlayzoGame team with questions, feedback or game suggestions.",
+  alternates: { canonical: "https://www.playzogame.com/contact" },
+};
 
 export default function ContactPage() {
   return (

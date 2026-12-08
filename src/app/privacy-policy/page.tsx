@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "How PlayzoGame collects, uses and protects information, including cookies used for analytics and advertising.",
+  alternates: { canonical: "https://www.playzogame.com/privacy-policy" },
+};
 
 export default function PrivacyPolicyPage() {
   return (
