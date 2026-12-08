@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const guide = getGuide(slug);
   if (!guide) return { title: "PlayzoGame" };
   return {
-    title: `How to Play ${guide.gameName} Online - Guide & Tips | PlayzoGame`,
+    title: `How to Play ${guide.gameName} Online - Guide & Tips`,
     description: `Learn how to play ${guide.gameName} online for free. Step-by-step guide, pro tips, controls, and strategies. Play ${guide.gameName} instantly on PlayzoGame!`,
     keywords: [
       `how to play ${guide.gameName.toLowerCase()}`,

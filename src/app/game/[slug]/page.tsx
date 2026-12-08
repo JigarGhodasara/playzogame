@@ -15,11 +15,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!game) return { title: "PlayzoGame" };
   const desc = game.desc[0].replace(/<[^>]*>/g, "");
   return {
-    title: `Play ${game.name} Online Free - No Download | PlayzoGame`,
-    description: `Play ${game.name} online for free on PlayzoGame. No download, no signup required. ${desc} Play instantly in your browser on any device!`,
+    title: `Play ${game.name} Online Free - No Download`,
+    description: `${game.name} game online free on PlayzoGame — play instantly with no download and no login. ${desc} Works in your browser on PC and mobile!`,
     keywords: [
       `play ${game.name.toLowerCase()} online`,
       `play ${game.name.toLowerCase()} online free`,
+      `${game.name.toLowerCase()} game online free`,
       `${game.name.toLowerCase()} game online`,
       `${game.name.toLowerCase()} free no download`,
       `play ${game.name.toLowerCase()} browser`,

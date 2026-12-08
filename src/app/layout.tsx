@@ -5,11 +5,11 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: {
-    default: "PlayzoGame - Play Free Online Games | No Downloads, No Signups",
+    default: "PlayzoGame - Free Browser Games, No Download | Play Online Without Login",
     template: "%s - PlayzoGame",
   },
-  description: "Play 20+ free online HTML5 games instantly on PlayzoGame. No downloads, no signups required. Enjoy Tetris, Snake, 2048, Space Invaders, Pong and more on any device!",
-  keywords: ["free online games", "play games online", "HTML5 games", "browser games", "no download games", "free games", "arcade games", "puzzle games", "classic games", "playzogame"],
+  description: "Free browser games with no download. Play 20+ free online games without login on PlayzoGame — Snake, 2048, Tetris, Space Invaders, Pong and more on PC and mobile!",
+  keywords: ["free browser games no download", "free online games without login", "casual games for pc and mobile", "quick games to play during breaks", "free online games", "play games online", "HTML5 games", "browser games", "no download games", "free games", "arcade games", "puzzle games", "classic games", "playzogame"],
   authors: [{ name: "PlayzoGame" }],
   creator: "PlayzoGame",
   publisher: "PlayzoGame",
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.playzogame.com",
     siteName: "PlayzoGame",
-    title: "PlayzoGame - Play Free Online Games | No Downloads, No Signups",
-    description: "Play 20+ free online HTML5 games instantly. No downloads, no signups. Enjoy Tetris, Snake, 2048, Space Invaders, Pong and more!",
+    title: "PlayzoGame - Free Browser Games, No Download | Play Online Without Login",
+    description: "Free browser games with no download. Play 20+ free online games without login — Snake, 2048, Tetris, Space Invaders, Pong and more!",
   },
   twitter: {
     card: "summary_large_image",
