@@ -32,7 +32,7 @@ export default function BlogPage() {
 
       <div className="max-w-[900px] mx-auto" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px)) 60px" }}>
         <div className="flex flex-col gap-6">
-          {blogPosts.map((post) => (
+          {[...blogPosts].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).map((post) => (
             <Link
               key={post.id}
               href={`/blog/${post.slug}`}
