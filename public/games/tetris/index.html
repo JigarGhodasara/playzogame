@@ -123,7 +123,7 @@ const sfx={
 function popEl(id){const el=document.getElementById(id);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
 function screenShake(){const w=document.getElementById('wrap');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');}
 
-const COLS=10,ROWS=20,S=Math.floor(Math.min((window.innerWidth-100)/COLS,(window.innerHeight-180)/ROWS,28));
+const COLS=10,ROWS=20,S=Math.floor(Math.min((window.innerWidth-140)/COLS,(window.innerHeight-180)/ROWS,28));
 const cvs=document.getElementById('c'),ctx=cvs.getContext('2d');
 const DPR=window.devicePixelRatio||1;
 const cw=COLS*S,ch=ROWS*S;

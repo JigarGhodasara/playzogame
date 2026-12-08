@@ -28,6 +28,22 @@ export default function GameContent({ game, relatedGames, otherGames, guide, cat
   const plainDesc = game.desc[0].replace(/<[^>]*>/g, "");
 
   useEffect(() => {
+    const openFromHash = () => {
+      if (window.location.hash === "#play") setPlaying(true);
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
+
+  const closeGame = () => {
+    setPlaying(false);
+    if (window.location.hash === "#play") {
+      history.replaceState(null, "", window.location.pathname);
+    }
+  };
+
+  useEffect(() => {
     if (playing) {
       document.body.style.overflow = "hidden";
     } else {
@@ -89,7 +105,7 @@ export default function GameContent({ game, relatedGames, otherGames, guide, cat
               {game.name}
             </span>
             <button
-              onClick={() => setPlaying(false)}
+              onClick={closeGame}
               className="text-[0.8rem] font-bold uppercase cursor-pointer"
               style={{
                 background: "rgba(255,255,255,0.1)",

@@ -2,11 +2,16 @@ import { games } from "@/lib/games";
 import { categories } from "@/lib/categories";
 import GameCard from "@/components/GameCard";
 import Link from "next/link";
+import Image from "next/image";
+
+const FEATURED_SLUGS = ["snake", "2048", "tetris", "flappy-bird"];
 
 export default function Home() {
+  const featured = FEATURED_SLUGS.map((s) => games.find((g) => g.slug === s)).filter((g) => g !== undefined);
+
   return (
     <>
-      <div className="text-center" style={{ padding: "48px max(16px, env(safe-area-inset-left, 0px)) 24px" }}>
+      <div className="text-center" style={{ padding: "32px max(16px, env(safe-area-inset-left, 0px)) 20px" }}>
         <h1
           className="text-[2.6rem] font-black leading-tight"
           style={{ fontFamily: "'Nunito', sans-serif", letterSpacing: "0.06em" }}
@@ -29,8 +34,53 @@ export default function Home() {
           className="mt-2 text-[0.88rem] font-semibold uppercase"
           style={{ color: "var(--fg-muted)", letterSpacing: "0.06em" }}
         >
-          THOUSANDS OF FREE GAMES AT YOUR FINGERTIPS — NO DOWNLOADS, NO SIGNUPS.
+          20+ FREE GAMES — TAP ANY GAME TO PLAY INSTANTLY. NO DOWNLOADS, NO SIGNUPS.
         </p>
+      </div>
+
+      {/* Featured */}
+      <div className="max-w-[1200px] mx-auto mb-8" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px))" }}>
+        <h2 className="text-[1.1rem] font-black uppercase mb-3" style={{ letterSpacing: "0.06em" }}>
+          POPULAR GAMES
+        </h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {featured.map((g) => (
+            <Link
+              key={g.id}
+              href={`/game/${g.slug}#play`}
+              className="block no-underline rounded-[var(--radius)] overflow-hidden relative transition-all duration-200 hover:translate-y-[-5px]"
+              style={{ border: "1px solid var(--border)", boxShadow: "var(--shadow-hover)" }}
+            >
+              <div className="aspect-[4/5] relative">
+                <Image
+                  src={g.img}
+                  alt={`Play ${g.name} Online Free - PlayzoGame`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                  priority
+                />
+                <div
+                  className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 p-3 pt-10"
+                  style={{ background: "linear-gradient(to top, rgba(17,10,31,0.92), rgba(17,10,31,0))" }}
+                >
+                  <span className="text-[0.95rem] font-black uppercase text-white" style={{ letterSpacing: "0.04em" }}>
+                    {g.name.toUpperCase()}
+                  </span>
+                  <span
+                    className="flex items-center gap-1.5 px-5 py-1.5 rounded-full text-[0.78rem] font-extrabold uppercase text-white"
+                    style={{ background: "var(--accent)", letterSpacing: "0.08em" }}
+                  >
+                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="white" aria-hidden="true">
+                      <polygon points="6,3 20,12 6,21" />
+                    </svg>
+                    PLAY NOW
+                  </span>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
 
       {/* Categories */}
@@ -50,9 +100,12 @@ export default function Home() {
       </div>
 
       <div className="max-w-[1200px] mx-auto" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px)) 48px" }}>
+        <h2 className="text-[1.1rem] font-black uppercase mb-3" style={{ letterSpacing: "0.06em" }}>
+          ALL GAMES
+        </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
           {games.map((g, i) => (
-            <GameCard key={g.id} game={g} index={i} />
+            <GameCard key={g.id} game={g} index={i + 4} />
           ))}
         </div>
       </div>
