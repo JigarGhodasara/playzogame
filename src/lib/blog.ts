@@ -120,7 +120,7 @@ export const blogPosts: BlogPost[] = [
       "Use a modern browser — Chrome, Firefox, or Edge provide the best HTML5 game performance. Keep your browser updated for optimal speed and compatibility.",
       "Use a stable internet connection — While some HTML5 games can work offline after loading, an initial internet connection is needed to load the game.",
       "Try fullscreen mode — Most browser games look and play better in fullscreen. Press F11 or use the game's fullscreen button for an immersive experience.",
-      "PlayzoGame offers 20+ free games that you can play instantly. Visit www.playzogame.com and start playing now!",
+      "PlayzoGame offers 30 free games that you can play instantly. Visit www.playzogame.com and start playing now!",
     ],
     date: "2026-11-15",
     tags: ["HOW TO", "FREE GAMES", "TIPS"],

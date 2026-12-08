@@ -39,7 +39,7 @@ export default function Home() {
           className="mt-2 text-[0.88rem] font-semibold uppercase"
           style={{ color: "var(--fg-muted)", letterSpacing: "0.06em" }}
         >
-          20+ FREE GAMES — TAP ANY GAME TO PLAY INSTANTLY. NO DOWNLOADS, NO SIGNUPS.
+          30 FREE GAMES — TAP ANY GAME TO PLAY INSTANTLY. NO DOWNLOADS, NO SIGNUPS.
         </p>
       </div>
 

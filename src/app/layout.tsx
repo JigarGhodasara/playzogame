@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     default: "PlayzoGame - Free Browser Games, No Download | Play Online Without Login",
     template: "%s - PlayzoGame",
   },
-  description: "Free browser games with no download. Play 20+ free online games without login on PlayzoGame — Snake, 2048, Tetris, Space Invaders, Pong and more on PC and mobile!",
+  description: "Free browser games with no download. Play 30 free online games without login on PlayzoGame — Ludo, Chess, Carrom, Sudoku, Snake, 2048 and more on PC and mobile!",
   keywords: ["free browser games no download", "free online games without login", "casual games for pc and mobile", "quick games to play during breaks", "free online games", "play games online", "HTML5 games", "browser games", "no download games", "free games", "arcade games", "puzzle games", "classic games", "playzogame"],
   authors: [{ name: "PlayzoGame" }],
   creator: "PlayzoGame",
@@ -20,12 +20,12 @@ export const metadata: Metadata = {
     url: "https://www.playzogame.com",
     siteName: "PlayzoGame",
     title: "PlayzoGame - Free Browser Games, No Download | Play Online Without Login",
-    description: "Free browser games with no download. Play 20+ free online games without login — Snake, 2048, Tetris, Space Invaders, Pong and more!",
+    description: "Free browser games with no download. Play 30 free online games without login — Ludo, Chess, Carrom, Sudoku, Snake, 2048 and more!",
   },
   twitter: {
     card: "summary_large_image",
     title: "PlayzoGame - Play Free Online Games",
-    description: "Play 20+ free online HTML5 games instantly. No downloads, no signups required!",
+    description: "Play 30 free online HTML5 games instantly. No downloads, no signups required!",
   },
   robots: {
     index: true,
@@ -60,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "@type": "WebSite",
               name: "PlayzoGame",
               url: "https://www.playzogame.com",
-              description: "Play 20+ free online HTML5 games instantly. No downloads, no signups required.",
+              description: "Play 30 free online HTML5 games instantly. No downloads, no signups required.",
               potentialAction: {
                 "@type": "SearchAction",
                 target: "https://www.playzogame.com/?q={search_term_string}",

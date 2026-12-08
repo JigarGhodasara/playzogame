@@ -135,6 +135,31 @@ const guideData: Record<string, { steps: string[]; tips: string[]; controls: str
     tips: ["Scan for rare letters such as Q, Z, X or J first.", "Search for the first two letters of a word together instead of one letter.", "Check the edges and corners — long words often hide there."],
     controls: ["Drag across the letters with your finger or mouse.", "Or tap the first letter and then the last letter of a word.", "HINT flashes the first letter of a word you have not found (3 per puzzle)."],
   },
+  "carrom": {
+    steps: ["Open Carrom on PlayzoGame and choose VS COMPUTER or 2 PLAYERS.", "On your turn, move the striker left or right along your baseline with the slider.", "Pull back on the board to aim and set power, then release to shoot.", "Pocket coins of your own colour to score a point and shoot again.", "Pocket the red queen and then one of your own coins to cover it for 3 bonus points.", "Do not pocket the striker — that is a foul and costs you a point. The player with the most points when a colour is cleared wins."],
+    tips: ["Use gentle shots for coins near a pocket; full power usually scatters them.", "Aim to hit the coin on the side opposite the pocket you want.", "Go for the queen when one of your coins is sitting close to a pocket, so you can cover it easily."],
+    controls: ["Use the slider under the board (or drag the striker) to position it.", "Pull back anywhere on the board and release to shoot, like a slingshot.", "Works with touch on phones and the mouse on PC."],
+  },
+  "checkers": {
+    steps: ["Open Checkers on PlayzoGame and choose VS COMPUTER or 2 PLAYERS.", "Tap one of your pieces to see where it can move.", "Pieces move one square diagonally forward onto an empty dark square.", "Jump over a rival piece next to you to capture it. If a capture is available you must take it.", "If the same piece can jump again, keep jumping until no more captures are possible.", "Reach the far row to crown a king, which can move forwards and backwards. Capture or block all rival pieces to win."],
+    tips: ["Keep your back row in place as long as you can to stop rival kings.", "Move pieces in pairs so they protect each other from jumps.", "Trade pieces when you are ahead — fewer pieces makes your lead stronger."],
+    controls: ["Tap or click a piece, then a highlighted square.", "UNDO takes back your last move.", "NEW GAME starts again."],
+  },
+  "hangman": {
+    steps: ["Open Hangman on PlayzoGame and pick a category.", "A hidden word appears as blank spaces — the category is your clue.", "Tap a letter to guess it. Correct letters appear in the word.", "Every wrong letter costs a life and adds a part to the drawing.", "You have six lives. Use HINT to reveal a letter in exchange for one life.", "Reveal the whole word before the drawing is finished to win and grow your streak."],
+    tips: ["Start with common letters: E, A, R, I, O, T, N and S.", "Use the category to narrow down the answer before guessing rare letters.", "Look at word length and the position of vowels to spot patterns."],
+    controls: ["Tap or click the on-screen letters.", "Or type letters on your keyboard.", "HINT reveals one letter and costs one life."],
+  },
+  "typing-test": {
+    steps: ["Open Typing Test on PlayzoGame and choose 15, 30 or 60 seconds.", "Pick WORDS for random words or SENTENCES for full sentences.", "Tap the text area and start typing — the timer starts with your first key.", "Press space after each word to move to the next one.", "Fix mistakes with backspace, or keep going to save time.", "When the timer ends you see your WPM, accuracy and mistakes."],
+    tips: ["Accuracy first — mistakes lower your score more than slow typing.", "Keep your eyes on the text, not on the keyboard.", "Practise a few minutes every day; speed builds up steadily."],
+    controls: ["Type with your keyboard or your phone's on-screen keyboard.", "Space moves to the next word; Backspace corrects.", "RESTART (or Tab / Esc) starts a new test."],
+  },
+  "mahjong": {
+    steps: ["Open Mahjong on PlayzoGame and choose an Easy, Medium or Hard layout.", "Look for free tiles: a tile is free when nothing is on top of it and its left or right side is open.", "Tap two free tiles with the same face to remove them.", "Removing tiles frees the ones underneath and beside them.", "Use HINT to see a matching pair, SHUFFLE when you are stuck, and UNDO to take back a move.", "Clear every tile from the board to win."],
+    tips: ["Clear the tallest stacks and the long rows first — they block the most tiles.", "When three matching tiles are free, think about which pair opens more of the board.", "Save your shuffles for when no moves are left."],
+    controls: ["Tap or click a free tile, then its match.", "HINT, SHUFFLE and UNDO buttons are above the board.", "NEW GAME deals a fresh layout."],
+  },
 };
 
 export function getGuide(gameSlug: string): Guide | undefined {
