@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import GameCard from "@/components/GameCard";
 import { rememberGame } from "@/components/ContinuePlaying";
+import { markDailyPlayed } from "@/components/DailyChallenge";
 
 interface Game {
   id: number;
@@ -21,9 +22,10 @@ interface Props {
   otherGames: Game[];
   guide?: { steps: string[]; controls: string[] };
   categories: { name: string; slug: string }[];
+  allSlugs: string[];
 }
 
-export default function GameContent({ game, relatedGames, otherGames, guide, categories }: Props) {
+export default function GameContent({ game, relatedGames, otherGames, guide, categories, allSlugs }: Props) {
   const [playing, setPlaying] = useState(false);
 
   const plainDesc = game.desc[0].replace(/<[^>]*>/g, "");
@@ -47,12 +49,13 @@ export default function GameContent({ game, relatedGames, otherGames, guide, cat
   useEffect(() => {
     if (playing) {
       rememberGame(game.slug);
+      markDailyPlayed(game.slug, allSlugs);
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
     }
     return () => { document.body.style.overflow = ""; };
-  }, [playing, game.slug]);
+  }, [playing, game.slug, allSlugs]);
 
   return (
     <>

@@ -3,6 +3,7 @@ import { categories } from "@/lib/categories";
 import GameCard from "@/components/GameCard";
 import InstallButton from "@/components/InstallButton";
 import ContinuePlaying from "@/components/ContinuePlaying";
+import DailyChallenge from "@/components/DailyChallenge";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -47,6 +48,8 @@ export default function Home() {
           <InstallButton />
         </div>
       </div>
+
+      <DailyChallenge games={games.map((g) => ({ slug: g.slug, name: g.name, img: g.img }))} />
 
       <ContinuePlaying games={games.map((g) => ({ ...g, desc: [] }))} />
 

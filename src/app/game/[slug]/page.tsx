@@ -63,6 +63,7 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
       otherGames={related.slice(5)}
       guide={guide ? { steps: guide.steps, controls: guide.controls } : undefined}
       categories={gameCategories}
+      allSlugs={games.map((g) => g.slug)}
     />
   );
 }
