@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { SCORE_SELECTORS, readBest } from "@/lib/scores";
 
 export const DAILY_KEY = "pz_daily";
 
@@ -58,14 +59,16 @@ function timeLeft(now: Date) {
 }
 
 export default function DailyChallenge({ games }: { games: DailyGame[] }) {
-  const [view, setView] = useState<{ game: DailyGame; done: boolean; streak: number; best: number; left: string } | null>(null);
+  const [view, setView] = useState<{ game: DailyGame; done: boolean; streak: number; best: number; left: string; score: number | null } | null>(null);
 
   useEffect(() => {
     const update = () => {
       const now = new Date();
       const s = readState();
+      const game = games[dailyIndex(games.length, now)];
       setView({
-        game: games[dailyIndex(games.length, now)],
+        game,
+        score: game.slug in SCORE_SELECTORS ? readBest()[game.slug] || 0 : null,
         done: s.last === dateKey(now),
         streak: liveStreak(s, now),
         best: s.best,
@@ -112,6 +115,11 @@ export default function DailyChallenge({ games }: { games: DailyGame[] }) {
                   {view.streak > 0 ? `🔥 ${view.streak} DAY STREAK` : "PLAY TODAY TO START A STREAK"}
                   {view.best > view.streak ? ` · BEST ${view.best}` : ""}
                 </p>
+                {view.score !== null && (
+                  <p className="text-[0.72rem] font-extrabold uppercase mt-0.5" style={{ color: "var(--accent)", letterSpacing: "0.05em" }}>
+                    {view.score > 0 ? `BEAT YOUR BEST: ${view.score.toLocaleString("en-US")}` : "SET YOUR FIRST HIGH SCORE"}
+                  </p>
+                )}
                 <p className="text-[0.68rem] font-semibold uppercase mt-0.5" style={{ color: "var(--fg-muted)", letterSpacing: "0.05em" }}>
                   NEW GAME IN {view.left}
                 </p>
@@ -125,7 +133,7 @@ export default function DailyChallenge({ games }: { games: DailyGame[] }) {
                     : { background: "var(--accent)", color: "#fff", letterSpacing: "0.08em" }
                 }
               >
-                {view.done ? "✓ DONE — PLAY AGAIN" : "PLAY NOW"}
+                {view.done ? "✓ DONE · REPLAY" : "PLAY NOW"}
               </Link>
             </div>
           </>

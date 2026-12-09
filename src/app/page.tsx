@@ -4,6 +4,8 @@ import GameCard from "@/components/GameCard";
 import InstallButton from "@/components/InstallButton";
 import ContinuePlaying from "@/components/ContinuePlaying";
 import DailyChallenge from "@/components/DailyChallenge";
+import HighScores from "@/components/HighScores";
+import { SCORE_SELECTORS } from "@/lib/scores";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -52,6 +54,8 @@ export default function Home() {
       <DailyChallenge games={games.map((g) => ({ slug: g.slug, name: g.name, img: g.img }))} />
 
       <ContinuePlaying games={games.map((g) => ({ ...g, desc: [] }))} />
+
+      <HighScores games={games.filter((g) => g.slug in SCORE_SELECTORS).map((g) => ({ slug: g.slug, name: g.name }))} />
 
       {/* Featured */}
       <div className="max-w-[1200px] mx-auto mb-8" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px))" }}>

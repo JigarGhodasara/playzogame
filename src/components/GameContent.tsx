@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import GameCard from "@/components/GameCard";
 import { rememberGame } from "@/components/ContinuePlaying";
 import { markDailyPlayed } from "@/components/DailyChallenge";
+import { SCORE_SELECTORS, readBest, saveBest } from "@/lib/scores";
 
 interface Game {
   id: number;
@@ -27,6 +28,10 @@ interface Props {
 
 export default function GameContent({ game, relatedGames, otherGames, guide, categories, allSlugs }: Props) {
   const [playing, setPlaying] = useState(false);
+  const [best, setBest] = useState(0);
+  const [newBest, setNewBest] = useState(false);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const scoreSelector = SCORE_SELECTORS[game.slug];
 
   const plainDesc = game.desc[0].replace(/<[^>]*>/g, "");
 
@@ -56,6 +61,23 @@ export default function GameContent({ game, relatedGames, otherGames, guide, cat
     }
     return () => { document.body.style.overflow = ""; };
   }, [playing, game.slug, allSlugs]);
+
+  // Read the live score out of the game while it is open and keep the player's best.
+  useEffect(() => {
+    if (!scoreSelector || !playing) return;
+    const start = readBest()[game.slug] || 0;
+    const id = setInterval(() => {
+      let saved = start;
+      try {
+        const text = frameRef.current?.contentDocument?.querySelector(scoreSelector)?.textContent || "";
+        const score = parseInt(text.replace(/[^0-9]/g, ""), 10);
+        saved = Number.isFinite(score) && score > 0 ? saveBest(game.slug, score) : readBest()[game.slug] || 0;
+      } catch {}
+      setBest(saved);
+      setNewBest(saved > start);
+    }, 1000);
+    return () => clearInterval(id);
+  }, [playing, game.slug, scoreSelector]);
 
   return (
     <>
@@ -109,6 +131,15 @@ export default function GameContent({ game, relatedGames, otherGames, guide, cat
             >
               {game.name}
             </span>
+            {scoreSelector && best > 0 && (
+              <span
+                className="text-[0.75rem] font-extrabold uppercase"
+                style={{ color: newBest ? "#fbbf24" : "#a78bfa", letterSpacing: "0.06em", marginLeft: "auto", marginRight: 12 }}
+              >
+                {newBest ? "★ NEW BEST " : "BEST "}
+                {best.toLocaleString("en-US")}
+              </span>
+            )}
             <button
               onClick={closeGame}
               className="text-[0.8rem] font-bold uppercase cursor-pointer"
@@ -128,6 +159,7 @@ export default function GameContent({ game, relatedGames, otherGames, guide, cat
           {/* Game iframe fills remaining space */}
           <div style={{ flex: 1, position: "relative" }}>
             <iframe
+              ref={frameRef}
               src={`/games/${game.slug}/index.html`}
               style={{
                 position: "absolute",
