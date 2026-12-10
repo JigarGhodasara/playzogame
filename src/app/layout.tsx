@@ -10,10 +10,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "PlayzoGame", statusBarStyle: "black-translucent" },
   title: {
-    default: "PlayzoGame - Free Browser Games, No Download | Play Online Without Login",
+    default: "Play Free Online Games – No Downloads, No Signups | PlayzoGame",
     template: "%s - PlayzoGame",
   },
-  description: "Free browser games with no download. Play 30 free online games without login on PlayzoGame — Ludo, Chess, Carrom, Sudoku, Snake, 2048 and more on PC and mobile!",
+  description: "Play free browser games on PlayzoGame. Explore classic arcade games, puzzles, brain games and casual challenges without downloading or signing up.",
   keywords: ["free browser games no download", "free online games without login", "casual games for pc and mobile", "quick games to play during breaks", "free online games", "play games online", "HTML5 games", "browser games", "no download games", "free games", "arcade games", "puzzle games", "classic games", "playzogame"],
   authors: [{ name: "PlayzoGame" }],
   creator: "PlayzoGame",
@@ -24,13 +24,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.playzogame.com",
     siteName: "PlayzoGame",
-    title: "PlayzoGame - Free Browser Games, No Download | Play Online Without Login",
-    description: "Free browser games with no download. Play 30 free online games without login — Ludo, Chess, Carrom, Sudoku, Snake, 2048 and more!",
+    title: "Play Free Online Games – No Downloads, No Signups | PlayzoGame",
+    description: "Play free browser games on PlayzoGame. Explore classic arcade games, puzzles, brain games and casual challenges without downloading or signing up.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "PlayzoGame - Play Free Online Games",
-    description: "Play 30 free online HTML5 games instantly. No downloads, no signups required!",
+    title: "Play Free Online Games – No Downloads, No Signups | PlayzoGame",
+    description: "Play free browser games on PlayzoGame. Explore classic arcade games, puzzles, brain games and casual challenges without downloading or signing up.",
   },
   robots: {
     index: true,
