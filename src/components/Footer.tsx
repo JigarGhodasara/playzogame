@@ -65,6 +65,7 @@ export default function Footer() {
         <div>
           <h4 className="text-[0.9rem] font-semibold mb-4" style={{ color: "var(--fg)" }}>GUIDES</h4>
           {[
+            { href: "/how-to-play", label: "ALL GAME GUIDES" },
             { href: "/how-to-play/tetris", label: "HOW TO PLAY TETRIS" },
             { href: "/how-to-play/snake", label: "HOW TO PLAY SNAKE" },
             { href: "/how-to-play/2048", label: "HOW TO PLAY 2048" },
