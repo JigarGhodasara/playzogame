@@ -7,136 +7,151 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
 <style>
 :root{
-  --bg1:#0f1b3d;--bg2:#162050;--bg3:#1a2a6c;
-  --fg:#edf2f4;--muted:#8d99ae;--accent:#00b4d8;
+  --bg1:#f43f5e;--bg2:#f97316;--bg3:#f59e0b;
+  --fg:#fff;--muted:#ffe4d6;--accent:#334155;--pill:rgba(136,19,55,0.42);
   color-scheme:dark;
 }
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){
-  --bg1:#dfe6ed;--bg2:#c9d6e3;--bg3:#a8bdd4;--fg:#1a1a2e;--muted:#5a6a80;--accent:#0077b6;color-scheme:light;
+  --bg1:#f43f5e;--bg2:#f97316;--bg3:#f59e0b;--fg:#fff;--muted:#ffe4d6;--accent:#334155;--pill:rgba(136,19,55,0.42);color-scheme:light;
 }}
 :root[data-theme="light"]{
-  --bg1:#dfe6ed;--bg2:#c9d6e3;--bg3:#a8bdd4;--fg:#1a1a2e;--muted:#5a6a80;--accent:#0077b6;color-scheme:light;
+  --bg1:#f43f5e;--bg2:#f97316;--bg3:#f59e0b;--fg:#fff;--muted:#ffe4d6;--accent:#334155;--pill:rgba(136,19,55,0.42);color-scheme:light;
 }
 *{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}
 body{
-  background:radial-gradient(ellipse at 50% 20%,var(--bg3),var(--bg2) 50%,var(--bg1));
+  background:
+    radial-gradient(circle at 16% 8%,rgba(255,255,255,0.30),transparent 40%),
+    radial-gradient(circle at 92% 96%,rgba(146,64,14,0.45),transparent 50%),
+    linear-gradient(135deg,var(--bg1),var(--bg2) 50%,var(--bg3));
   color:var(--fg);font-family:'Nunito',system-ui,sans-serif;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px;
   user-select:none;-webkit-user-select:none;
-  animation:bgShift 20s ease-in-out infinite alternate;
 }
-@keyframes bgShift{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(10deg)}}
+body::before,body::after{content:"";position:fixed;border-radius:50%;background:rgba(255,255,255,0.10);pointer-events:none;z-index:0;}
+body::before{width:260px;height:260px;right:-90px;top:-80px;}
+body::after{width:340px;height:340px;left:-130px;bottom:-120px;}
 
-.particle{position:fixed;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,0.08);pointer-events:none;animation:floatUp var(--dur) linear infinite;left:var(--x);bottom:-10px;z-index:0;}
-@keyframes floatUp{0%{transform:translateY(0);opacity:0.08}50%{opacity:0.15}100%{transform:translateY(calc(-100vh - 20px));opacity:0}}
+.particle{position:fixed;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.35);pointer-events:none;animation:floatUp var(--dur) linear infinite;left:var(--x);bottom:-10px;z-index:0;}
+@keyframes floatUp{0%{transform:translateY(0);opacity:0}15%{opacity:0.5}100%{transform:translateY(calc(-100vh - 20px));opacity:0}}
 
-.top{display:flex;gap:24px;z-index:1;font-weight:800;}
-.stat .label{font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;}
-.stat .val{font-size:1.4rem;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums;}
+.top{display:flex;gap:12px;z-index:1;font-weight:800;}
+.stat{
+  background:var(--pill);border-radius:16px;min-width:92px;padding:6px 16px 7px;text-align:center;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,0.2),inset 0 -3px 0 rgba(0,0,0,0.16),0 6px 14px rgba(0,0,0,0.16);
+}
+.stat .label{font-size:0.62rem;font-weight:900;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;}
+.stat .val{font-size:1.4rem;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1;}
+#best{color:#fef08a;}
 .stat .val.pop{animation:popAnim 0.2s ease-out;}
 @keyframes popAnim{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
 
 .word-area{position:relative;z-index:1;text-align:center;}
 .timer-ring{
-  width:min(220px,55vw);height:min(220px,55vw);border-radius:50%;
+  width:min(310px,84vw);aspect-ratio:300/160;border-radius:30px;
   display:flex;align-items:center;justify-content:center;
-  background:rgba(255,255,255,0.04);
-  border:4px solid rgba(255,255,255,0.08);
-  position:relative;
-  box-shadow:0 10px 40px rgba(0,0,0,0.3);
+  background:#fff;position:relative;transform:rotate(-2deg);
+  box-shadow:0 8px 0 #fecdd3,0 9px 0 rgba(159,18,57,0.25),0 26px 40px rgba(127,29,29,0.35);
   transition:box-shadow 0.3s;
 }
-.timer-ring.urgent{box-shadow:0 10px 40px rgba(0,0,0,0.3),0 0 30px rgba(247,37,133,0.3);animation:ringPulse 0.5s ease-in-out infinite;}
-@keyframes ringPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-.timer-ring svg{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);}
-.timer-ring circle.track{fill:none;stroke:rgba(255,255,255,0.06);stroke-width:4;}
-.timer-ring circle.progress{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;
-  transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 0.1s linear,stroke 0.3s;}
+.timer-ring.urgent{box-shadow:0 8px 0 #fda4af,0 9px 0 rgba(159,18,57,0.25),0 26px 40px rgba(127,29,29,0.35),0 0 0 5px rgba(255,255,255,0.45);animation:ringPulse 0.5s ease-in-out infinite;}
+@keyframes ringPulse{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(-2deg) scale(1.03)}}
+.timer-ring svg{position:absolute;inset:0;width:100%;height:100%;}
+.timer-ring .track{fill:none;stroke:#e2e8f0;stroke-width:6;}
+.timer-ring .progress{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset 0.1s linear,stroke 0.3s;}
 
 .color-word{
-  font-size:clamp(2.5rem,10vw,4rem);font-weight:900;text-transform:uppercase;
-  letter-spacing:0.08em;
-  text-shadow:0 0 40px currentColor,0 0 80px currentColor,0 0 120px currentColor;
-  -webkit-text-stroke:2px rgba(0,0,0,0.15);
-  transition:all 0.2s;
+  position:relative;font-size:clamp(2.4rem,12vw,3.5rem);font-weight:900;text-transform:uppercase;
+  letter-spacing:0.04em;line-height:1;
+  -webkit-text-stroke:1.5px rgba(0,0,0,0.14);
+  text-shadow:0 4px 0 rgba(15,23,42,0.13);
 }
 
-.hint{font-size:0.7rem;color:var(--muted);font-weight:700;margin-top:2px;z-index:1;}
+.hint{font-size:0.78rem;color:#fff;font-weight:800;margin-top:6px;z-index:1;text-shadow:0 1px 2px rgba(127,29,29,0.5);text-align:center;}
 
 .streak-area{z-index:1;text-align:center;min-height:1.6em;}
-.streak{font-weight:900;color:#f7b731;transition:font-size 0.2s;}
+.streak{font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(159,18,57,0.6),0 4px 10px rgba(0,0,0,0.2);transition:font-size 0.2s;}
 
 .buttons{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
-  width:min(320px,80vw);z-index:1;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px 16px;
+  width:min(318px,84vw);z-index:1;padding-bottom:8px;
 }
 .cbtn{
-  height:64px;border:none;border-radius:50px;cursor:pointer;
-  font-family:inherit;font-size:0.8rem;font-weight:900;color:#fff;
-  text-transform:uppercase;letter-spacing:0.08em;
-  position:relative;overflow:hidden;
-  transition:transform 0.1s,box-shadow 0.1s;
+  aspect-ratio:1;border:none;border-radius:50%;cursor:pointer;background:none;padding:0;
+  font-family:inherit;font-size:0.74rem;font-weight:900;color:#fff;
+  text-transform:uppercase;letter-spacing:0.06em;
+  position:relative;display:flex;align-items:center;justify-content:center;
+  transition:transform 0.1s;
   -webkit-tap-highlight-color:transparent;
+  filter:drop-shadow(0 10px 10px rgba(127,29,29,0.3));
 }
 .cbtn .bg{
-  position:absolute;inset:0;border-radius:50px;
-  box-shadow:0 8px 24px rgba(0,0,0,0.3),inset 0 2px 0 rgba(255,255,255,0.2),inset 0 -3px 6px rgba(0,0,0,0.25);
+  position:absolute;inset:0;border-radius:50%;
+  box-shadow:0 8px 0 var(--d),inset 0 4px 0 rgba(255,255,255,0.45),inset 0 -6px 10px rgba(0,0,0,0.12);
 }
 .cbtn .shine{
-  position:absolute;top:3px;left:15%;width:70%;height:40%;border-radius:50%;
-  background:radial-gradient(ellipse,rgba(255,255,255,0.3),transparent 70%);
+  position:absolute;top:9%;left:20%;width:60%;height:34%;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,255,255,0.5),transparent 70%);
   pointer-events:none;
 }
-.cbtn .txt{position:relative;z-index:1;text-shadow:0 1px 3px rgba(0,0,0,0.3);}
+.cbtn .txt{position:relative;z-index:1;text-shadow:0 1px 0 rgba(0,0,0,0.35),0 0 6px rgba(0,0,0,0.35);}
 .cbtn:hover{transform:translateY(-2px);}
-.cbtn:active{transform:translateY(2px) scale(0.96);}
+.cbtn:active{transform:translateY(5px) scale(0.97);}
 
 .feedback{
   position:fixed;top:35%;left:50%;transform:translate(-50%,-50%);
-  font-size:2.2rem;font-weight:900;pointer-events:none;z-index:15;
+  font-size:1.9rem;font-weight:900;pointer-events:none;z-index:15;white-space:nowrap;
+  background:#fff;padding:2px 20px 4px;border-radius:40px;box-shadow:0 5px 0 rgba(0,0,0,0.12),0 10px 20px rgba(0,0,0,0.2);
   animation:feedbackRise 0.7s ease-out forwards;
-  text-shadow:0 0 20px currentColor;
 }
 @keyframes feedbackRise{0%{opacity:1;transform:translate(-50%,-50%) scale(0.5)}20%{transform:translate(-50%,-50%) scale(1.2)}40%{transform:translate(-50%,-60%) scale(1)}100%{opacity:0;transform:translate(-50%,-120%) scale(0.8)}}
 
 .ring-burst{
   position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
   width:60px;height:60px;border-radius:50%;pointer-events:none;z-index:12;
-  border:4px solid #22c55e;
+  border:5px solid #fff;
   animation:ringBurstAnim 0.5s ease-out forwards;
 }
-@keyframes ringBurstAnim{0%{width:60px;height:60px;opacity:1;border-width:4px}100%{width:300px;height:300px;opacity:0;border-width:1px}}
+@keyframes ringBurstAnim{0%{width:60px;height:60px;opacity:0.9;border-width:5px}100%{width:300px;height:300px;opacity:0;border-width:1px}}
+.spark{position:fixed;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:12;animation:sparkFly 0.6s ease-out forwards;}
+@keyframes sparkFly{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(0.2);opacity:0}}
 
-.wrong-flash{position:fixed;inset:0;background:rgba(239,68,68,0.15);pointer-events:none;z-index:12;animation:wFlash 0.3s ease-out forwards;}
+.wrong-flash{position:fixed;inset:0;background:rgba(127,29,29,0.35);pointer-events:none;z-index:12;animation:wFlash 0.3s ease-out forwards;}
 @keyframes wFlash{to{opacity:0}}
-.correct-flash{position:fixed;inset:0;background:rgba(34,197,94,0.1);pointer-events:none;z-index:12;animation:wFlash 0.3s ease-out forwards;}
+.correct-flash{position:fixed;inset:0;background:rgba(255,255,255,0.22);pointer-events:none;z-index:12;animation:wFlash 0.3s ease-out forwards;}
 
-.shake{animation:shakeAnim 0.3s ease-out;}
-@keyframes shakeAnim{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.shake{animation:shakeAnim 0.3s ease-out!important;}
+@keyframes shakeAnim{0%,100%{transform:rotate(-2deg) translateX(0)}20%{transform:rotate(-2deg) translateX(-8px)}40%{transform:rotate(-2deg) translateX(8px)}60%{transform:rotate(-2deg) translateX(-4px)}80%{transform:rotate(-2deg) translateX(4px)}}
 
 .crack-line{position:fixed;pointer-events:none;z-index:13;animation:crackFade 0.6s ease-out forwards;}
 @keyframes crackFade{0%{opacity:0.8}100%{opacity:0}}
 
 .overlay{
-  position:fixed;inset:0;z-index:20;
-  background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  position:fixed;inset:0;z-index:20;padding:20px;
+  background:rgba(136,19,55,0.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
   animation:overlayIn 0.3s ease-out;
 }
 .overlay[hidden]{display:none!important}
 @keyframes overlayIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
-.overlay h2{font-size:1.5rem;font-weight:900;}
-.overlay .final{font-size:2.4rem;font-weight:900;color:var(--accent);}
-.overlay .sub{color:var(--muted);font-weight:700;}
-.overlay button{
-  font-family:inherit;font-size:0.95rem;font-weight:800;
-  background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;border:none;
-  padding:14px 36px;border-radius:40px;cursor:pointer;
-  box-shadow:0 4px 16px rgba(0,180,216,0.3);transition:transform 0.15s;
+.ocard{
+  background:#fff;color:#881337;border-radius:28px;padding:24px 24px 28px;width:min(300px,100%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
+  box-shadow:0 8px 0 #fecdd3,0 26px 44px rgba(0,0,0,0.35);
 }
-.overlay button:hover{transform:translateY(-2px);}
-.overlay button:active{transform:translateY(1px);}
+.overlay h2{font-size:1.7rem;font-weight:900;color:#e11d48;}
+.overlay .final{font-size:3rem;font-weight:900;color:#f97316;line-height:1;}
+.overlay .sub{color:#9f1239;font-weight:800;font-size:0.92rem;}
+.overlay .sub:empty{display:none;}
+.overlay button{
+  font-family:inherit;font-size:1.1rem;font-weight:900;letter-spacing:0.04em;margin-top:6px;
+  background:linear-gradient(180deg,#fb7185,#f43f5e);color:#fff;border:none;
+  padding:14px 44px 16px;border-radius:40px;cursor:pointer;
+  box-shadow:0 6px 0 #be123c,0 12px 20px rgba(244,63,94,0.4);transition:transform 0.1s,box-shadow 0.1s;
+}
+.overlay button:active{transform:translateY(5px);box-shadow:0 1px 0 #be123c,0 4px 8px rgba(244,63,94,0.4);}
+.dots{display:flex;gap:6px;}
+.dots i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 -3px 0 rgba(0,0,0,0.2),inset 0 2px 0 rgba(255,255,255,0.45);}
 </style>
 </head>
 <body>
@@ -148,7 +163,7 @@ body{
 
 <div class="word-area">
   <div class="timer-ring" id="ring">
-    <svg viewBox="0 0 116 116"><circle class="track" cx="58" cy="58" r="54"/><circle class="progress" id="prog" cx="58" cy="58" r="54" stroke-dasharray="339.29" stroke-dashoffset="0"/></svg>
+    <svg viewBox="0 0 300 160"><rect class="track" x="9" y="9" width="282" height="142" rx="22"/><rect class="progress" id="prog" x="9" y="9" width="282" height="142" rx="22" pathLength="339.29" stroke-dasharray="339.29" stroke-dashoffset="0"/></svg>
     <div class="color-word" id="word">RED</div>
   </div>
 </div>
@@ -157,17 +172,18 @@ body{
 
 <div class="buttons" id="btns"></div>
 
-<div class="overlay" id="startO">
+<div class="overlay" id="startO"><div class="ocard">
+  <div class="dots"><i style="background:#ef4444"></i><i style="background:#3b82f6"></i><i style="background:#22c55e"></i><i style="background:#f7b731"></i></div>
   <h2>Color Match</h2>
   <div class="sub">Tap the color the word is shown in, not what it says!</div>
   <button id="startBtn">Play</button>
-</div>
-<div class="overlay" id="overO" hidden>
+</div></div>
+<div class="overlay" id="overO" hidden><div class="ocard">
   <h2>Game Over</h2>
   <div class="final" id="finalScore">0</div>
   <div class="sub" id="endSub"></div>
   <button id="retryBtn">Play Again</button>
-</div>
+</div></div>
 
 <script>
 for(let i=0;i<18;i++){
@@ -223,6 +239,13 @@ function feedback(text,color){
 function ringBurst(){
   const r=document.createElement('div');r.className='ring-burst';
   document.body.appendChild(r);r.addEventListener('animationend',()=>r.remove());
+  const cols=['#ef4444','#3b82f6','#22c55e','#f7b731','#a855f7','#ec4899','#fff'];
+  for(let i=0;i<14;i++){
+    const s=document.createElement('div');s.className='spark';
+    const a=Math.random()*Math.PI*2,d=70+Math.random()*90;
+    s.style.cssText=`left:calc(50% - 5px);top:calc(50% - 5px);background:${cols[i%cols.length]};--tx:${Math.cos(a)*d}px;--ty:${Math.sin(a)*d}px;`;
+    document.body.appendChild(s);s.addEventListener('animationend',()=>s.remove());
+  }
 }
 
 function crackEffect(){
@@ -274,7 +297,8 @@ function newRound(){
     b.className='cbtn';
     const hex=COLORS[idx].hex;
     const dark=darkenColor(hex,40);
-    b.innerHTML=`<div class="bg" style="background:linear-gradient(145deg,${hex},${dark})"></div><div class="shine"></div><span class="txt">${COLORS[idx].name}</span>`;
+    b.style.setProperty('--d',dark);
+    b.innerHTML=`<div class="bg" style="background:${hex}"></div><div class="shine"></div><span class="txt">${COLORS[idx].name}</span>`;
     b.addEventListener('click',()=>answer(idx));
     b.addEventListener('touchstart',e=>{e.preventDefault();answer(idx);},{passive:false});
     container.appendChild(b);
@@ -318,7 +342,7 @@ function answer(idx){
     streakEl.style.fontSize=streakSize+'rem';
     flash('correct-flash');
     ringBurst();
-    feedback(bonusText||'+1','#22c55e');
+    feedback(bonusText||'+1','#16a34a');
     newRound();
   }else{
     sfx.wrong();
