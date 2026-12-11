@@ -246,6 +246,27 @@ export const blogPosts: BlogPost[] = [
     date: "2026-12-10",
     tags: ["SNAKE", "TIPS", "HIGH SCORE"],
   },
+  {
+    id: 12,
+    title: "5 Free Online Brain Games for Your Daily Puzzle Break",
+    slug: "free-online-brain-games",
+    excerpt: "Discover five free online brain games, including Sudoku, Chess and Word Search. Enjoy fun puzzle challenges directly in your browser.",
+    content: [
+      "Looking for something more engaging than scrolling through social media? Online puzzle games offer a fun way to spend your free time while challenging your problem-solving skills.",
+      "Here are five games worth adding to your daily gaming routine.",
+      "<strong>1. Sudoku</strong> — Fill a grid with numbers while following logical rules. Start with simpler puzzles and gradually challenge yourself with more difficult ones. <a href=\"/game/sudoku\" style=\"color:var(--accent);font-weight:700\">Play Sudoku</a>",
+      "<strong>2. Chess</strong> — Plan your moves, protect your pieces and anticipate your opponent's strategy. Every match offers a different challenge. <a href=\"/game/chess\" style=\"color:var(--accent);font-weight:700\">Play Chess</a>",
+      "<strong>3. Word Search</strong> — Discover hidden words within a grid of letters. It is an enjoyable choice for anyone who likes vocabulary-based puzzles. <a href=\"/game/word-search\" style=\"color:var(--accent);font-weight:700\">Play Word Search</a>",
+      "<strong>4. Mahjong</strong> — Find matching available tiles and work towards clearing the board. Think carefully before choosing your next pair. <a href=\"/game/mahjong\" style=\"color:var(--accent);font-weight:700\">Play Mahjong</a>",
+      "<strong>5. Memory Match</strong> — Flip cards, remember their positions and find matching pairs. Challenge yourself to complete the game in fewer moves. <a href=\"/game/memory-match\" style=\"color:var(--accent);font-weight:700\">Play Memory Match</a>",
+      "<strong>Create Your Daily Puzzle Routine</strong>",
+      "Choose a different puzzle each day, record your personal progress and enjoy a short break whenever you have spare time. The Daily Challenge on our homepage picks a new game for you every day and keeps track of your streak.",
+      "<strong>Start Your Next Challenge</strong>",
+      "Discover these games and more at <a href=\"/\" style=\"color:var(--accent);font-weight:700\">PlayzoGame.com</a>. Find your favourite puzzle and start playing today.",
+    ],
+    date: "2026-12-11",
+    tags: ["BRAIN GAMES", "PUZZLE", "SUDOKU"],
+  },
 ];
 
 export function getBlogBySlug(slug: string): BlogPost | undefined {
