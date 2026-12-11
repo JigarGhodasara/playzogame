@@ -1,65 +1,81 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Breakout</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
 <style>
-  :root{--bg1:#0f1b3d;--bg2:#162050;--bg3:#1a2a6c;--fg:#edf2f4;--muted:#8d99ae;--accent:#00b4d8;color-scheme:dark;}
-  @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg1:#dfe6ed;--bg2:#c9d6e3;--bg3:#a8bdd4;--fg:#1a1a2e;--muted:#5a6a80;--accent:#0077b6;color-scheme:light;}}
-  :root[data-theme="light"]{--bg1:#dfe6ed;--bg2:#c9d6e3;--bg3:#a8bdd4;--fg:#1a1a2e;--muted:#5a6a80;--accent:#0077b6;color-scheme:light;}
+  :root{--bg1:#4338ca;--bg2:#6366f1;--bg3:#0ea5e9;--fg:#ffffff;--muted:rgba(255,255,255,0.78);--accent:#fde047;color-scheme:dark;}
+  @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg1:#4f46e5;--bg2:#6d7cf7;--bg3:#22b8f0;--fg:#ffffff;--muted:rgba(255,255,255,0.82);--accent:#fde047;color-scheme:dark;}}
+  :root[data-theme="light"]{--bg1:#4f46e5;--bg2:#6d7cf7;--bg3:#22b8f0;--fg:#ffffff;--muted:rgba(255,255,255,0.82);--accent:#fde047;color-scheme:dark;}
   *{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}
   body{
-    background:radial-gradient(ellipse at 50% 20%,var(--bg3),var(--bg2) 50%,var(--bg1));
+    background:
+      radial-gradient(circle at 18% 10%,rgba(255,255,255,0.30),transparent 42%),
+      radial-gradient(circle at 92% 96%,rgba(30,27,75,0.45),transparent 50%),
+      linear-gradient(150deg,var(--bg3),var(--bg2) 55%,var(--bg1));
     color:var(--fg);font-family:'Nunito',system-ui,sans-serif;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
     padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px;
-    user-select:none;-webkit-user-select:none;
-    animation:bgShift 20s ease-in-out infinite alternate;
+    user-select:none;-webkit-user-select:none;position:relative;
   }
-  @keyframes bgShift{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(10deg)}}
+  body::before,body::after{content:"";position:fixed;border-radius:50%;background:rgba(255,255,255,0.10);pointer-events:none;z-index:0;}
+  body::before{width:340px;height:340px;left:-130px;bottom:-120px;}
+  body::after{width:220px;height:220px;right:-80px;top:-70px;}
 
-  .particle{position:fixed;border-radius:50%;background:rgba(255,255,255,0.06);pointer-events:none;z-index:0;animation:floatUp var(--dur) linear infinite;opacity:0;}
+  .particle{position:fixed;border-radius:50%;background:rgba(255,255,255,0.28);pointer-events:none;z-index:0;animation:floatUp var(--dur) linear infinite;opacity:0;}
   @keyframes floatUp{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) scale(1);opacity:0}}
 
-  .stats{display:flex;gap:20px;font-weight:800;font-size:0.85rem;z-index:1;}
-  .stats .label{color:var(--muted);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;}
-  .stats .val{color:var(--accent);font-variant-numeric:tabular-nums;display:inline-block;transition:color 0.2s;}
+  .stats{display:flex;gap:10px;font-weight:900;font-size:1rem;z-index:1;}
+  .stats>span{
+    display:flex;align-items:center;gap:8px;padding:7px 16px;border-radius:40px;
+    background:rgba(255,255,255,0.20);border:1.5px solid rgba(255,255,255,0.38);
+    box-shadow:0 6px 16px rgba(30,27,75,0.25),inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .stats .label{color:var(--muted);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:800;}
+  .stats .val{color:var(--accent);font-variant-numeric:tabular-nums;display:inline-block;text-shadow:0 2px 0 rgba(30,27,75,0.35);}
+  #lives{color:#fb7185;letter-spacing:2px;font-size:0.95rem;}
   .pop{animation:popAnim 0.2s ease-out;}
-  @keyframes popAnim{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+  @keyframes popAnim{0%{transform:scale(1)}50%{transform:scale(1.35)}100%{transform:scale(1)}}
 
   .wrap{
-    position:relative;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
-    border-radius:16px;padding:4px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-    box-shadow:0 16px 48px rgba(0,0,0,0.3);z-index:1;transition:transform 0.08s;
+    position:relative;background:rgba(255,255,255,0.22);border:1.5px solid rgba(255,255,255,0.45);
+    border-radius:26px;padding:6px;
+    box-shadow:0 24px 50px rgba(30,27,75,0.45),inset 0 2px 0 rgba(255,255,255,0.45);z-index:1;
   }
   .wrap.shake{animation:shake 0.3s ease-out;}
+  .wrap.bump{animation:bump 0.12s ease-out;}
   @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  @keyframes bump{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-2px)}}
 
-  canvas{display:block;border-radius:12px;}
+  canvas{display:block;border-radius:20px;background:linear-gradient(180deg,#1e1b6b,#312e9a 55%,#1d4ed8);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08);}
   .overlay{
-    position:absolute;inset:4px;border-radius:12px;background:rgba(0,0,0,0.6);
+    position:absolute;inset:6px;border-radius:20px;background:rgba(30,27,75,0.55);
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:2;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:2;
     animation:overlayIn 0.3s ease-out;
   }
   @keyframes overlayIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
   .overlay[hidden]{display:none!important}
-  .overlay h2{font-size:1.4rem;font-weight:900;}
+  .overlay h2{font-size:2.1rem;font-weight:900;letter-spacing:0.02em;color:#fff;text-shadow:0 4px 0 rgba(30,27,75,0.45),0 10px 24px rgba(0,0,0,0.3);}
+  .overlay .sub{font-size:0.82rem;font-weight:800;color:rgba(255,255,255,0.85);margin-top:-10px;}
   .overlay button{
-    font-family:inherit;font-size:0.9rem;font-weight:800;
-    background:linear-gradient(135deg,#00b4d8,#7c3aed);color:#fff;border:none;
-    padding:12px 32px;border-radius:40px;cursor:pointer;box-shadow:0 4px 16px rgba(0,180,216,0.3);
+    font-family:inherit;font-size:1.1rem;font-weight:900;letter-spacing:0.04em;
+    background:linear-gradient(180deg,#fde047,#f59e0b);color:#422006;border:none;
+    padding:14px 44px;border-radius:40px;cursor:pointer;
+    box-shadow:0 6px 0 #b45309,0 14px 24px rgba(0,0,0,0.3),inset 0 2px 0 rgba(255,255,255,0.6);
     transition:transform 0.1s,box-shadow 0.1s;
   }
-  .overlay button:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,180,216,0.4);}
-  .overlay button:active{transform:translateY(1px);box-shadow:0 2px 8px rgba(0,180,216,0.2);}
+  .overlay button:hover{transform:translateY(-2px);}
+  .overlay button:active{transform:translateY(4px);box-shadow:0 2px 0 #b45309,0 6px 12px rgba(0,0,0,0.3),inset 0 2px 0 rgba(255,255,255,0.6);}
 </style>
 
 <div class="stats">
   <span><span class="label">Score</span> <span class="val" id="score">0</span></span>
-  <span><span class="label">Lives</span> <span class="val" id="lives">3</span></span>
+  <span><span class="label">Lives</span> <span class="val" id="lives">♥♥♥</span></span>
 </div>
 <div class="wrap" id="wrap">
   <canvas id="c"></canvas>
-  <div class="overlay" id="startO"><h2>Breakout</h2><button id="startBtn">Play</button></div>
+  <div class="overlay" id="startO"><h2>Breakout</h2><div class="sub">Break every brick!</div><button id="startBtn">▶ Play</button></div>
   <div class="overlay" id="overO" hidden><h2 id="endT">Game Over</h2><button id="retryBtn">Play Again</button></div>
 </div>
 
@@ -105,7 +121,8 @@ function resize(){
 resize();
 
 const COLS=8,ROWS=5,BPAD=10;
-const COLORS=['#f72585','#b5179e','#7209b7','#3a0ca3','#00b4d8'];
+const COLORS=['#fb4d8a','#fb923c','#facc15','#4ade80','#22d3ee'];
+function showLives(){document.getElementById('lives').textContent=lives>0?'♥'.repeat(lives):'–';}
 let bricks,ball,paddle,score,lives,running,animId;
 let particles=[],trail=[];
 
@@ -120,7 +137,7 @@ function initBricks(){
 function init(){
   score=0;lives=3;particles=[];trail=[];
   document.getElementById('score').textContent=0;
-  document.getElementById('lives').textContent=3;
+  showLives();
   initBricks();resetBall();
 }
 
@@ -132,7 +149,8 @@ function resetBall(){
 }
 
 function spawnBrickParticles(b){
-  for(let i=0;i<5;i++){
+  wrapEl.classList.remove('bump');void wrapEl.offsetWidth;wrapEl.classList.add('bump');
+  for(let i=0;i<10;i++){
     const a=Math.random()*Math.PI*2,spd=1+Math.random()*3;
     particles.push({x:b.x+b.w/2,y:b.y+b.h/2,dx:Math.cos(a)*spd,dy:Math.sin(a)*spd,life:1,color:b.color,size:3+Math.random()*4});
   }
@@ -144,31 +162,49 @@ function screenShake(){
 
 function draw(){
   ctx.clearRect(0,0,W,H);
-  // Bricks
+  // Soft backdrop dots
+  ctx.fillStyle='rgba(255,255,255,0.045)';
+  for(let y=30*sc;y<H;y+=40*sc)for(let x=20*sc;x<W;x+=40*sc){ctx.beginPath();ctx.arc(x,y,1.6*sc,0,Math.PI*2);ctx.fill();}
+  // Bricks: glossy candy blocks
   bricks.forEach(b=>{
     if(!b.alive)return;
-    ctx.shadowColor=b.color;ctx.shadowBlur=8;ctx.fillStyle=b.color;
-    ctx.beginPath();ctx.roundRect(b.x,b.y,b.w,b.h,4*sc);ctx.fill();ctx.shadowBlur=0;
+    const r=5*sc;
+    ctx.fillStyle='rgba(10,10,60,0.35)';
+    ctx.beginPath();ctx.roundRect(b.x,b.y+3*sc,b.w,b.h,r);ctx.fill();
+    ctx.fillStyle=b.color;
+    ctx.beginPath();ctx.roundRect(b.x,b.y,b.w,b.h,r);ctx.fill();
+    ctx.fillStyle='rgba(0,0,0,0.18)';
+    ctx.beginPath();ctx.roundRect(b.x,b.y+b.h*0.62,b.w,b.h*0.38,[0,0,r,r]);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,0.45)';
+    ctx.beginPath();ctx.roundRect(b.x+3*sc,b.y+2.5*sc,b.w-6*sc,b.h*0.28,r);ctx.fill();
   });
   // Particles
   particles.forEach(p=>{
-    ctx.globalAlpha=p.life;ctx.fillStyle=p.color;
-    ctx.fillRect(p.x-p.size/2,p.y-p.size/2,p.size,p.size);
+    ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.size/2,0,Math.PI*2);ctx.fill();
   });
   ctx.globalAlpha=1;
   // Ball trail
   trail.forEach((t,i)=>{
-    ctx.globalAlpha=0.15*(i+1)/trail.length;
-    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(t.x,t.y,ball.r*0.6,0,Math.PI*2);ctx.fill();
+    ctx.globalAlpha=0.3*(i+1)/trail.length;
+    ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(t.x,t.y,ball.r*(0.45+0.15*i),0,Math.PI*2);ctx.fill();
   });
   ctx.globalAlpha=1;
-  // Paddle
-  const pg=ctx.createLinearGradient(paddle.x,0,paddle.x+paddle.w,0);
-  pg.addColorStop(0,'#00b4d8');pg.addColorStop(1,'#7c3aed');
-  ctx.shadowColor='rgba(0,180,216,0.4)';ctx.shadowBlur=12;ctx.fillStyle=pg;
-  ctx.beginPath();ctx.roundRect(paddle.x,paddle.y,paddle.w,paddle.h,6*sc);ctx.fill();ctx.shadowBlur=0;
-  // Ball
-  ctx.shadowColor='rgba(255,255,255,0.5)';ctx.shadowBlur=10;ctx.fillStyle='#fff';
+  // Paddle: rounded pill
+  const pr=paddle.h/2;
+  ctx.fillStyle='rgba(10,10,60,0.4)';
+  ctx.beginPath();ctx.roundRect(paddle.x,paddle.y+4*sc,paddle.w,paddle.h,pr);ctx.fill();
+  const pg=ctx.createLinearGradient(0,paddle.y,0,paddle.y+paddle.h);
+  pg.addColorStop(0,'#ffffff');pg.addColorStop(0.45,'#e0f2fe');pg.addColorStop(1,'#7dd3fc');
+  ctx.fillStyle=pg;
+  ctx.beginPath();ctx.roundRect(paddle.x,paddle.y,paddle.w,paddle.h,pr);ctx.fill();
+  ctx.fillStyle='#fb4d8a';
+  ctx.beginPath();ctx.roundRect(paddle.x+paddle.w/2-9*sc,paddle.y+paddle.h*0.3,18*sc,paddle.h*0.4,paddle.h*0.2);ctx.fill();
+  // Ball with shine
+  ctx.shadowColor='rgba(253,224,71,0.8)';ctx.shadowBlur=14*sc;
+  const bg=ctx.createRadialGradient(ball.x-ball.r*0.35,ball.y-ball.r*0.4,ball.r*0.1,ball.x,ball.y,ball.r);
+  bg.addColorStop(0,'#ffffff');bg.addColorStop(0.45,'#fef08a');bg.addColorStop(1,'#f59e0b');
+  ctx.fillStyle=bg;
   ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
 }
 
@@ -185,7 +221,7 @@ function update(){
   if(ball.y-ball.r<0){ball.dy*=-1;sfx.wall();}
   // Bottom
   if(ball.y+ball.r>H){
-    lives--;document.getElementById('lives').textContent=lives;popEl('lives');
+    lives--;showLives();popEl('lives');
     sfx.lifeLost();screenShake();navigator.vibrate?.(30);
     if(lives<=0){running=false;document.getElementById('endT').textContent='Game Over';document.getElementById('overO').hidden=false;return;}
     resetBall();
