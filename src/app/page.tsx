@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.playzogame.com" },
 };
 
-const FEATURED_SLUGS = ["ludo", "snake", "2048", "chess"];
+const FEATURED_SLUGS = ["solitaire", "sudoku", "2048", "chess"];
 
 export default function Home() {
   const featured = FEATURED_SLUGS.map((s) => games.find((g) => g.slug === s)).filter((g) => g !== undefined);
