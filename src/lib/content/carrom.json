@@ -1,0 +1,73 @@
+{
+  "desc": [
+    "Carrom is a tabletop game in which players flick a heavy disc, the striker, across a square wooden board to knock smaller coins into four corner pockets. It is sometimes called finger billiards, because angles and rebounds matter in the same way.",
+    "Our version has nine white coins, nine black coins and one red queen arranged in a circle at the centre. White shoots first from the bottom baseline, Black from the top. You can play White against the computer, or share one device in the two-player mode.",
+    "Each coin of your own colour that you pocket scores one point and lets you shoot again. Pocketing a rival coin gives the point to your opponent and ends your turn. The queen is worth three points, but only if you cover it by pocketing one of your own coins in the same shot or the next one. Pocketing the striker is a foul. The game ends when one colour has no coins left on the board, and the higher score wins.",
+    "To shoot, set the striker position with the slider, by dragging the striker, or with the left and right arrow keys. Then pull back anywhere on the board like a slingshot and release. The power bar shows shot strength. It suits players who enjoy aiming games and short tactical matches."
+  ],
+  "faq": [
+    {
+      "q": "What happens when I pocket the striker?",
+      "a": "That is a foul and your turn ends. If you have at least one point, you lose one and a coin of your colour is put back near the centre. Coins pocketed in the same shot still count. A queen pocketed on that shot, or still waiting to be covered, also returns."
+    },
+    {
+      "q": "How do I cover the queen?",
+      "a": "Pocket one of your own coins either in the same shot as the queen or in your very next shot. Pocketing the queen gives you that extra shot. If you succeed you get three points in addition to the coin. If the follow-up fails, the queen goes back to the centre."
+    },
+    {
+      "q": "What if I pocket one of my opponent's coins?",
+      "a": "The coin stays off the board and your opponent receives the point. Your turn also ends, even if you pocketed one of your own coins in the same shot. Your own coin still scores for you, so a mixed shot is neutral on points but loses the extra turn."
+    },
+    {
+      "q": "How is the winner decided?",
+      "a": "The game stops as soon as all nine coins of either colour are off the board, no matter who pocketed them. Scores are then compared and the higher total wins. Equal scores are a draw. A queen that was pocketed but not yet covered at that moment scores nothing."
+    },
+    {
+      "q": "How do I control the power and direction of a shot?",
+      "a": "Press on the board, drag away from where you want the striker to go, and release. A longer pull means a harder shot, up to the full power bar. An aim line shows the direction. A very short pull is ignored, so you can cancel by releasing early."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Use the ghost striker method",
+      "body": "Draw an imaginary line from the pocket through the centre of the coin and continue it out the back. The striker has to arrive on that line, touching the coin at the point furthest from the pocket. Slide the striker along the baseline until the path to that contact point is as straight as possible. A straight shot is far more reliable than a thin cut, where a small aiming error sends the coin into the cushion."
+    },
+    {
+      "title": "Avoid following the coin in",
+      "body": "The striker is larger and more than twice as heavy as a coin, so after a full contact it keeps rolling in the same direction. On a straight shot at a coin close to a pocket, a hard strike often drops the striker in behind it, which costs a point and returns a coin. Use about a quarter of the power bar for those shots, or hit slightly off centre so the striker turns away from the pocket."
+    },
+    {
+      "title": "Time the queen",
+      "body": "The queen only scores when covered, so the right moment is when you have a second coin sitting near a pocket. Pocket the queen first and take the easy coin with the extra shot. Do not leave it too late: the game ends when either colour is cleared, and an uncovered queen is worth nothing. With three points on offer, the queen equals a third of all your coins."
+    },
+    {
+      "title": "Play the score, not only the coins",
+      "body": "Because the game ends when either colour runs out, the number of coins left decides how much time remains. If you are ahead, pocketing your last coins quickly closes the game. If you are behind, remember that sinking the final rival coin also ends the game, with that point going to your opponent. Check both scores before any shot that could remove the last coin of a colour."
+    }
+  ],
+  "mistakes": [
+    "Shooting every shot at full power. Coins bounce out of the pocket area and the striker often falls in. Start around half power and lower it further for coins near a corner.",
+    "Breaking the centre cluster straight on. Coins of both colours scatter and rival coins may drop. Hit the edge of the cluster at an angle so your nearest coins move towards a pocket.",
+    "Leaving the striker in the middle of the baseline for every shot. Slide it until striker, coin and pocket are close to one line, which makes the shot much easier.",
+    "Pocketing the queen with no easy follow-up. If the cover shot misses, the queen returns to the centre and the turn is lost. Set up a coin beside a pocket first."
+  ],
+  "history": "Carrom is most closely associated with the Indian subcontinent, where it has been a common household and club game for generations. Its exact origin is not documented, but boards and rules of the present kind were well established in South Asia by the early twentieth century, and the game travelled with migrants to many other regions. Organised competition followed, with national federations and international tournaments using standard board sizes and a detailed foul code. Home rules are usually simpler. This version uses a simplified point system: one point per coin, three for a covered queen and a one-point penalty for pocketing the striker.",
+  "steps": [
+    "On the start screen choose VS COMPUTER or 2 PLAYERS and press PLAY. White shoots first from the bottom baseline.",
+    "Position the striker along your baseline with the slider under the board. It cannot be placed on top of a coin.",
+    "Press on the board, pull back away from your target and release. The power bar fills as you pull further.",
+    "Pocket a coin of your own colour for one point and another shot. A rival coin gives the point to your opponent.",
+    "Pocket the red queen, then one of your own coins in the same or the next shot, to score three points for it.",
+    "Pocketing the striker is a foul that costs one point. The game ends when either colour is cleared, and the higher score wins."
+  ],
+  "tips": [
+    "Watch the hint line under the board after each shot, because it tells you about fouls, extra shots and the queen.",
+    "Before releasing, check that the aim line passes through the coin you want and not through a rival coin in front of it.",
+    "In 2 PLAYERS mode Black shoots from the top baseline, so pass the device or sit on opposite sides of it."
+  ],
+  "controls": [
+    "Striker position: drag the slider under the board, drag the striker sideways, or press the left and right arrow keys.",
+    "Shooting with mouse or touch: press anywhere on the board, pull back in the opposite direction to the shot, and release.",
+    "Pull length sets the power. Releasing after a very short pull cancels the shot."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "desc": [
+    "Sliding Puzzle is the 15 puzzle: fifteen numbered tiles in a 4 by 4 frame with one empty space. The tiles start in a scrambled order, and the aim is to slide them one at a time until they read 1 to 15 from left to right and top to bottom, with the empty space in the bottom right corner.",
+    "In our version you click or tap a tile that is directly above, below, left or right of the empty space, and it slides into the gap. Tiles that are not next to the gap do not move, and only one tile moves per click. There are no keyboard controls.",
+    "Two counters record your progress. Moves counts every slide, and Time starts on your first move, not when the board appears. Faint numbers printed on the frame show which tile belongs in each position, and a tile is marked once it sits in its correct place.",
+    "Every scramble is made by performing 200 random legal slides from the solved position, so every puzzle can be solved. When the last tile is in place, the game shows your moves and time. Shuffle starts a new puzzle at any point. It suits patient players who like to refine a method and lower their move count."
+  ],
+  "faq": [
+    {
+      "q": "Is every Sliding Puzzle here solvable?",
+      "a": "Yes. The game does not place the tiles at random. It starts from the finished arrangement and makes 200 random legal slides, so there is always a route back. On a physical 15 puzzle, half of all possible arrangements cannot be solved, but those cannot occur in this version."
+    },
+    {
+      "q": "When does the timer start?",
+      "a": "The clock starts with your first slide and stops when the puzzle is complete. Time spent looking at the board before that first move is not counted, so you can study the layout and plan how to place the first tiles without any cost."
+    },
+    {
+      "q": "Can I slide several tiles in one move?",
+      "a": "No. Only a tile touching the empty space moves, and each click moves one tile by one position. To shift a row of three tiles, click each of them in turn, starting with the tile nearest the gap. That is recorded as three moves."
+    },
+    {
+      "q": "What is a good number of moves?",
+      "a": "It is known that any 15 puzzle arrangement can be solved in at most 80 single-tile moves, but finding such short solutions is very hard for a person. With the row-by-row method, a result between 100 and 200 moves is normal. Under 100 is a strong result."
+    },
+    {
+      "q": "Does the game save my best result?",
+      "a": "No. The move count and time are shown on the finishing screen and are cleared when you press Play Again or Shuffle. Each new game is a different scramble, so results vary with the difficulty of the starting position. Compare an average of several games."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Place the last two tiles of a row together",
+      "body": "Tiles 1 and 2 can be moved straight to their places, but 3 and 4 have to be placed as a pair. Put tile 4 in the position where 3 belongs, then bring 3 directly underneath it. Move the gap to the top right corner, slide 4 across into the corner and push 3 up beneath where it was. Both tiles arrive together and tiles 1 and 2 are not disturbed. Use the same routine for 7 and 8."
+    },
+    {
+      "title": "Solve the last two rows by columns",
+      "body": "Once the top two rows are complete, stop working in rows. Finish the left column of the remaining area first, which means tiles 9 and 13. Put 13 where 9 belongs, bring 9 to the square on its right, then turn the pair into place around the corner. Repeat for 10 and 14. Only tiles 11, 12 and 15 are then left, in a block of four squares."
+    },
+    {
+      "title": "Move tiles by moving the gap",
+      "body": "A tile travels only when the gap is on the side it needs to go. To move a tile one square left, bring the gap around to its left side without passing through the tile itself or through tiles already solved, then slide. Shifting a tile one square along a straight line this way costs five moves, while a diagonal step, which covers one square across and one down, costs six. A tile that needs to go both across and down should therefore travel diagonally."
+    },
+    {
+      "title": "Rotate the final three tiles",
+      "body": "The end position is a block of four squares holding tiles 11, 12 and 15 and the gap. Moving the gap around this block in a circle carries the three tiles round with it, and their order around the circle does not change. Keep circling in one direction until all three are in place, which needs at most twelve slides. Because every scramble here is solvable, this last block always works out."
+    }
+  ],
+  "mistakes": [
+    "Placing tile 3 first and then trying to push 4 in beside it. Tile 4 becomes trapped below. Take 3 out again and bring both in as a pair.",
+    "Moving tiles of a finished row to make room. From the third tile onward, work only in the unsolved area and take the gap around completed tiles.",
+    "Starting to click as soon as the board appears. The clock waits for your first move, so plan the routes for tiles 1 and 2 before you begin.",
+    "Sliding tiles back and forth without a target. Every slide is counted, so choose one tile, decide where the gap must go and then move."
+  ],
+  "history": "The 15 puzzle dates from the 1870s. It is credited to Noyes Chapman, a postmaster in the state of New York, and it became a craze in the United States and Europe in 1880. Part of its fame came from a challenge to solve it with tiles 14 and 15 swapped, which is impossible. Mathematicians had already shown in 1879 that exactly half of all starting arrangements are impossible to solve. The puzzle maker Sam Loyd later claimed to have invented it, a claim that historians reject. The puzzle is still used in computer science as a standard test for search methods.",
+  "steps": [
+    "The game loads with the fifteen tiles already scrambled, and the Moves and Time counters at zero.",
+    "Click or tap a tile directly above, below, left or right of the empty space to slide it into the gap.",
+    "The clock starts on your first slide, and each slide adds one to the Moves counter.",
+    "Keep sliding tiles until they read 1 to 15 in order, using the faint numbers on the frame as a guide.",
+    "When the last tile is in place with the gap in the bottom right corner, the Solved screen shows your moves and time.",
+    "Press Play Again on that screen, or Shuffle at any moment, to start a new scramble with both counters reset."
+  ],
+  "tips": [
+    "Work in a fixed order, starting with tile 1 in the top left corner, instead of fixing whichever tile is closest.",
+    "Ignore the clock in your first games and concentrate on finishing, since speed comes once the method is familiar.",
+    "If the board becomes a muddle, press Shuffle and begin again, as a fresh scramble is often quicker than untangling."
+  ],
+  "controls": [
+    "Mouse: click a tile next to the empty space to slide it.",
+    "Touch: tap a tile next to the empty space to slide it. Swiping is not supported.",
+    "Buttons: Shuffle starts a new puzzle, and Play Again does the same from the Solved screen. There are no keyboard controls."
+  ]
+}

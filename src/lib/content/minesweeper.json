@@ -1,0 +1,74 @@
+{
+  "desc": [
+    "Minesweeper is a logic puzzle about clearing a grid of covered squares without uncovering a mine. Each safe square you open shows a number telling you how many of its eight neighbours hold mines, and those numbers are the only information you get.",
+    "Our version uses one fixed board: 10 by 10 squares with 10 hidden mines, close to the classic beginner layout. There are no difficulty settings. Opening a square with no neighbouring mines clears the surrounding area automatically, which usually opens a large region in one move.",
+    "On a computer, left click opens a square and right click places or removes a flag. On a touch screen, tap the Flag button to switch to flag mode, tap squares to mark them, then tap the button again to return to opening squares. The Mines counter shows 10 minus the number of flags placed, and the timer starts with your first opened square.",
+    "You win when every safe square is open; flags are optional and do not need to be correct or complete. Opening a mine ends the game and reveals all ten. The result screen shows your time in seconds. The puzzle suits players who enjoy careful deduction in games of two to five minutes."
+  ],
+  "faq": [
+    {
+      "q": "Is the first click always safe?",
+      "a": "No. In this version the mines are placed before your first move, so the opening click has a one in ten chance of hitting a mine. If that happens, press New Game and start again. Nothing is lost, because the timer only begins with that first click."
+    },
+    {
+      "q": "What do the numbers mean?",
+      "a": "A number counts the mines in the up to eight squares that touch it, including diagonals. A 1 means exactly one neighbour is a mine. A blank open square means none are, which is why the game opens all of its neighbours for you automatically."
+    },
+    {
+      "q": "Do I have to flag every mine to win?",
+      "a": "No. The win check only looks at whether all 90 safe squares are open. You can win without placing a single flag. Flags are a memory aid and a safety lock: a flagged square cannot be opened until you remove the flag."
+    },
+    {
+      "q": "Why did the Mines counter go below zero?",
+      "a": "The counter is simply 10 minus the flags on the board; it does not know whether your flags are right. If it shows a negative number, you have placed more than ten flags, so at least one of them is on a safe square and should be removed."
+    },
+    {
+      "q": "How do I place flags on a phone or tablet?",
+      "a": "Tap the Flag button above the board. It turns red, and every tap on a covered square now adds or removes a flag instead of opening it. Tap the button again to switch back. Check the button colour before each tap to avoid opening a square by accident."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Start with the simple counting rule",
+      "body": "Look for a number whose count equals its remaining covered neighbours. If a 2 touches exactly two covered squares, both are mines, so flag them. Then look for numbers that are already satisfied: a 1 that touches one flag has no other mines, so every other covered neighbour is safe to open. Repeating these two checks along the edge of the opened area solves most of a 10 by 10 board without any harder reasoning."
+    },
+    {
+      "title": "Learn the 1-2-1 and 1-2-2-1 patterns",
+      "body": "When numbers sit in a straight line against a wall of covered squares, some patterns always resolve the same way. For 1-2-1, the mines are under the two 1s and the square under the 2 is safe. For 1-2-2-1, the mines are under the two 2s and the squares under the 1s are safe. Spotting these shapes saves you from working out the logic from the beginning every time."
+    },
+    {
+      "title": "Compare neighbouring numbers",
+      "body": "When single numbers are not enough, subtract one from another. Suppose a 1 and a 2 sit side by side, and the 2 touches all the covered squares the 1 touches plus one more. The 1 accounts for exactly one mine among the shared squares, so the extra square must hold the second mine. The reverse also works: if two neighbouring numbers need the same count, any square only one of them touches is safe."
+    },
+    {
+      "title": "Use the mine count for forced guesses",
+      "body": "Some positions cannot be solved by logic, such as two covered squares in a corner with one mine between them. Before guessing, check the Mines counter. With accurate flags it tells you how many mines remain, and that can settle the question: if the counter reads 0, every other covered square is safe. If a guess is still unavoidable, take it early instead of last, so a loss costs less time."
+    }
+  ],
+  "mistakes": [
+    "Clicking at random after the first open area appears. Stop and read the numbers along the border first, because nearly every board gives at least one certain move there.",
+    "Forgetting that diagonals count. A number looks at all eight surrounding squares, so check the corner neighbours before deciding that a square is safe.",
+    "Leaving flag mode switched on, or off, on a touch screen. Look at the Flag button before each tap; red means taps place flags, pale means taps open squares.",
+    "Flagging on a hunch. A wrong flag makes nearby numbers appear satisfied and leads you to open a real mine, so flag only what the numbers prove."
+  ],
+  "history": "Mine-clearing logic puzzles appeared on mainframe and home computers well before the version most people know. The game became familiar worldwide in the early 1990s, when it was bundled with a widely used desktop operating system, partly as a way to make people comfortable with left and right mouse clicks. Its beginner, intermediate and expert boards turned it into a timed pursuit, with players comparing completion times down to fractions of a second. Mathematicians have studied it too: deciding whether a given Minesweeper position is consistent has been shown to be a computationally hard problem. This version offers a single small board in the spirit of the beginner level.",
+  "steps": [
+    "The 10 by 10 board is ready as soon as the game loads; there is no start button, and the timer waits for your first move.",
+    "Click or tap any covered square to open it; the Time counter starts counting seconds from that first opened square.",
+    "Read the number on each opened square, which gives the count of mines in the eight squares around it; blank areas open automatically.",
+    "Mark squares you believe hold mines with a flag, using right click or the Flag button; the Mines counter drops by one per flag.",
+    "Open every square that has no mine to win; the card then reads You Win with your time in seconds.",
+    "Opening a mine shows all ten mines and a Game Over card; Play Again or New Game deals a fresh random board."
+  ],
+  "tips": [
+    "Begin near the middle of the board, where an opened square has eight neighbours and is more likely to trigger a large cleared area.",
+    "A flagged square cannot be opened by accident, so flag certain mines before working quickly through the squares beside them.",
+    "If the first click reveals only a single number, try another square far away from it instead of guessing next to it."
+  ],
+  "controls": [
+    "Mouse: left click opens a covered square; right click places or removes a flag on it.",
+    "Touch: tap a square to open it; tap the Flag button first to make taps place or remove flags, and tap it again to switch back.",
+    "Buttons: Flag toggles flag mode, New Game deals a new board at any time, and Play Again appears on the result card.",
+    "There are no keyboard controls in this version."
+  ]
+}

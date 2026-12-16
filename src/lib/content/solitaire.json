@@ -1,0 +1,74 @@
+{
+  "desc": [
+    "Solitaire here means Klondike, the one-player card game in which a shuffled 52-card deck has to be sorted into four suit piles running from Ace to King. Twenty-eight cards are dealt into seven columns, with only the last card of each column face up, and the other twenty-four form the stock.",
+    "Our version draws one card at a time from the stock to the waste pile. When the stock runs out, tapping the empty space turns the waste pile over, and there is no limit on how many times you may go through it.",
+    "Cards move by tapping or by dragging. A tap sends a card to a foundation if it fits, otherwise to a column that accepts it. Dragging lets you choose the destination yourself, including pulling a card back from a foundation. On a keyboard, Space draws a card and Ctrl+Z undoes a move.",
+    "There is no points score. The game counts your moves and the time since your first move, and shows both when you win. Once the stock and waste are empty and every card is face up, the remaining cards are played to the foundations automatically. It suits players who like a quiet planning puzzle with no time pressure."
+  ],
+  "faq": [
+    {
+      "q": "Does this Solitaire draw one card or three?",
+      "a": "It draws one card at a time. Each tap on the stock turns a single card onto the waste pile, and only the top waste card can be played. This is the gentler of the two common Klondike rules, because every card in the stock becomes reachable on each pass."
+    },
+    {
+      "q": "How many times can I go through the stock?",
+      "a": "As many times as you like. When the stock is empty, tap the empty space with the circular arrow and the waste pile is turned back over in the same order. Each draw and each turnover adds one to the move counter, so repeated passes raise your move total."
+    },
+    {
+      "q": "Can I take a card back from a foundation?",
+      "a": "Yes, but only by dragging. Tapping a foundation card does nothing, while dragging its top card onto a column works when the usual rule is met: one rank lower than the card it lands on and the opposite colour. This is useful for giving a stranded card somewhere to sit."
+    },
+    {
+      "q": "When does auto-complete start?",
+      "a": "It starts by itself as soon as three things are true: the stock is empty, the waste pile is empty, and no face-down cards remain in the columns. From that point the game cannot be lost, so the cards fly to the foundations and the win screen shows your moves and time."
+    },
+    {
+      "q": "Is every deal winnable?",
+      "a": "No. The deck is shuffled at random and no check is made that a solution exists, which is how Klondike is played with real cards. Some deals are blocked from the start. If undo cannot find another line and the stock offers nothing new, press New Game for a fresh deal."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Turn over the first stock card before moving anything",
+      "body": "At the start you can see seven column cards and nothing else. Drawing one card costs a single move and shows you an eighth option before you commit. If two black sevens could both take the red six in a column, the stock card may tell you which seven you will need free later. Because this version lets you cycle through the stock without limit, looking at it early never loses you a card."
+    },
+    {
+      "title": "Choose the move that flips a card",
+      "body": "A move that only rearranges face-up cards changes little, while a move that exposes a face-down card gives you new information. When a red nine can go on either of two black tens, take the nine from the column that still has hidden cards beneath it. The right-hand columns start with five and six hidden cards, so work on those early, since they take the longest to dig out."
+    },
+    {
+      "title": "Hold low cards back when they are still useful",
+      "body": "Aces and twos can go to the foundations at once because nothing is ever placed on them in the columns. From the threes upward, think first. A red five sent to its foundation can no longer hold a black four, and that four may be covering hidden cards. Keeping the four foundations within about two ranks of each other avoids this problem, and you can drag a card back down if you went too far."
+    },
+    {
+      "title": "Plan empty columns around your kings",
+      "body": "Only a king can fill an empty column, so an empty column with no king available is wasted space. Before clearing a column, check that a king is face up or on top of the waste pile. When you have two kings to choose from, look at the queens you can see: if the free queens are red, place a black king, because that run can start growing immediately and release the cards stuck under the queen."
+    }
+  ],
+  "mistakes": [
+    "Sending every card to the foundations the moment it fits. Middle ranks are often needed as landing places in the columns, so pause before moving anything above a two.",
+    "Emptying a column with no king ready to use it. The space stays unusable until a king turns up, so keep the last card in place until then.",
+    "Tapping when the card has two possible destinations. A tap picks the destination for you, so drag the card yourself when it matters which column receives it.",
+    "Giving up on a stuck board without using undo. Step back to the last real choice, such as which of two matching cards you moved, and try the other one."
+  ],
+  "history": "Single-player card games, called patience in Britain and solitaire in North America, are recorded in Europe from the late eighteenth century and spread widely during the nineteenth. Klondike is the best known of the many layouts. Its name is generally linked to the Klondike region of north-west Canada, the scene of a gold rush in the late 1890s, although who first devised the layout is not known. The game reached a much larger audience from 1990, when a computer version was bundled with a popular desktop operating system, and for many people the word solitaire now simply means Klondike. This version follows the same rules with a one-card draw.",
+  "steps": [
+    "The cards are dealt as soon as the game loads: seven columns with the last card of each face up, and a stock pile at top left.",
+    "Move face-up cards between columns in descending rank and alternating colour, for example a red 6 onto a black 7. Correctly ordered runs move together.",
+    "When a face-down card becomes the last card in its column it turns over automatically.",
+    "Tap the stock to turn one card onto the waste pile. When the stock is empty, tap its space to turn the waste pile back over.",
+    "Start each foundation with an Ace and add the same suit in ascending order up to the King. Only a King may fill an empty column.",
+    "The round is won when all 52 cards are on the foundations. A You Win box shows your moves and time, with a Play Again button."
+  ],
+  "tips": [
+    "Check all seven columns for a possible move before drawing, because every draw from the stock adds one to your move count.",
+    "Move Aces and twos to the foundations as soon as they appear, since no other card ever needs to rest on them.",
+    "If a tap sends a card somewhere you did not intend, press Undo and drag the card to the column you wanted."
+  ],
+  "controls": [
+    "Tap or click a face-up card to send it to a foundation if it fits, otherwise to a column that accepts it.",
+    "Drag a card or a run with the mouse or a finger and drop it on a column or foundation, including dragging a card back from a foundation.",
+    "Tap or click the stock to draw a card or recycle the waste pile. On a keyboard, Space does the same and Ctrl+Z or Cmd+Z undoes a move.",
+    "The Undo button takes back the last move and the New button deals a fresh game."
+  ]
+}

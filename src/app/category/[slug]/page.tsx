@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { categories, getCategoryBySlug, getGamesByCategory } from "@/lib/categories";
 import GameCard from "@/components/GameCard";
 import Link from "next/link";
+import { getExtra } from "@/lib/extra";
 
 export function generateStaticParams() {
   return categories.map((c) => ({ slug: c.slug }));
@@ -69,6 +70,31 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
             NO GAMES IN THIS CATEGORY YET.
           </p>
         )}
+      </div>
+
+      <div className="max-w-[800px] mx-auto" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px)) 48px" }}>
+        <h2 className="text-[1.3rem] font-black uppercase mb-4" style={{ letterSpacing: "0.04em" }}>
+          ABOUT {cat.name.toUpperCase()}
+        </h2>
+        {cat.intro.map((para, i) => (
+          <p key={i} className="text-[0.95rem] leading-[1.8] mb-4" style={{ color: "var(--fg-muted)" }}>
+            {para}
+          </p>
+        ))}
+        <h2 className="text-[1.1rem] font-black uppercase mt-8 mb-4" style={{ letterSpacing: "0.04em" }}>
+          {cat.name.toUpperCase()} ON PLAYZOGAME
+        </h2>
+        <ul className="list-none p-0 m-0 flex flex-col gap-3">
+          {categoryGames.map((g) => (
+            <li key={g.id} className="text-[0.92rem] leading-relaxed" style={{ color: "var(--fg-muted)" }}>
+              <Link href={`/game/${g.slug}`} className="no-underline font-extrabold uppercase" style={{ color: "var(--accent)" }}>
+                {g.name}
+              </Link>
+              {" — "}
+              {(getExtra(g.slug)?.desc ?? g.desc)[0].replace(/<[^>]*>/g, "")}
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="max-w-[1200px] mx-auto" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px)) 48px" }}>

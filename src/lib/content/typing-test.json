@@ -1,0 +1,73 @@
+{
+  "desc": [
+    "Typing Test measures how fast and how accurately you type during a fixed period of 15, 30 or 60 seconds. It reports the result in words per minute, the standard unit for typing speed, together with an accuracy percentage.",
+    "Two kinds of text are offered. Words mode shows an endless stream of common lower-case English words in random order. Sentences mode shows complete everyday sentences with capital letters, commas and full stops, which is closer to real writing and usually gives a lower figure.",
+    "The clock starts on your first keystroke, not when the page opens. Correct letters and wrong letters are coloured differently as you type, and pressing Space moves to the next word. Backspace corrects the current word and can also return to the previous word if it was typed wrongly. Pasting is disabled.",
+    "When time runs out a results panel shows net WPM, raw WPM, accuracy, the count of correct and incorrect characters, and a short rating. Your best net speed is saved on your device separately for each of the three durations. Tab or Esc restarts at any moment. It is useful for students, job applicants and anyone learning to touch type."
+  ],
+  "faq": [
+    {
+      "q": "How is WPM calculated?",
+      "a": "The test counts every correctly typed character, including the space after each finished word, divides the total by five and then by the number of minutes. Five characters is the standard length of one word. So 250 correct characters in 60 seconds gives 50 WPM, and so does 125 in 30 seconds."
+    },
+    {
+      "q": "What is the difference between net WPM and raw WPM?",
+      "a": "Raw WPM counts everything you typed, right or wrong, divided by five per minute. Net WPM, the main result, counts only characters that match the text. If the two numbers are far apart you are typing quickly but losing much of that speed to errors."
+    },
+    {
+      "q": "Does fixing a mistake with Backspace improve accuracy?",
+      "a": "It improves net WPM but not accuracy. Accuracy is the share of all your keystrokes that were correct when pressed, so a wrong key stays counted after you erase it. Correcting the letter does turn it into a correct character for the speed calculation."
+    },
+    {
+      "q": "Can I go back to a word I have already finished?",
+      "a": "Only if that word contains an error. Press Backspace at the start of the current word and the cursor returns to the end of the previous one. A word that was typed correctly is locked. Letters you skipped by pressing Space early are counted as incorrect characters."
+    },
+    {
+      "q": "Which test length should I choose?",
+      "a": "A 15-second test rewards a short burst and varies a lot between attempts. The 60-second test is the fairest measure because it includes the slowdowns and errors that appear over time. The game keeps a separate best score for each length, so they do not overwrite one another."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Find the speed at which you stop making errors",
+      "body": "Run one 60-second test slowly enough to reach 97 percent accuracy or more and note the net WPM. That figure is your real working speed. Raise it gradually by a few words per minute at a time, and drop back whenever accuracy falls below about 95 percent. Since only correct characters count towards the net result, typing faster than you can control tends to lower the score."
+    },
+    {
+      "title": "Decide in advance when to correct",
+      "body": "An error in the word you are still typing costs one or two Backspace presses, so fix it at once. An error you notice only after pressing Space costs far more: you must step back, delete and retype. In a 15-second test it is usually better to leave it and continue. In a 60-second test with a longer word, going back can be worth it because each wrong letter is lost from the net count."
+    },
+    {
+      "title": "Read one word ahead",
+      "body": "The text panel shows several lines, and the caret marks your position. Keep your eyes on the word after the one your fingers are typing, so the next movement is prepared before the current word ends. Fast typists work in whole words and common letter groups such as th, ing and tion instead of single letters. Sentences mode is good practice for this because the words follow a natural order."
+    },
+    {
+      "title": "Train punctuation and capitals separately",
+      "body": "Words mode contains only lower-case letters, so a high score there says little about Shift, commas and full stops. Switch to Sentences for part of every session. Hold Shift with the hand opposite to the letter being capitalised, and type the comma and full stop with the right hand without looking down. Expect the sentence result to be several words per minute lower at first, then compare the two over a week."
+    }
+  ],
+  "mistakes": [
+    "Looking at the keyboard between words. Each glance breaks your place in the text, so keep your eyes on the screen even if you slow down at first.",
+    "Pressing Space before a word is complete. The missing letters are all counted as incorrect, so finish the word or correct it first.",
+    "Judging progress from one 15-second run. Short tests vary widely, so take three attempts at 60 seconds and compare the middle result.",
+    "Tensing up and striking the keys hard during the final seconds. Extra force slows the fingers and causes errors, so keep a light, even rhythm to the end."
+  ],
+  "history": "Typing speed became a measured skill soon after practical typewriters went on sale in the 1870s. The QWERTY key arrangement dates from that decade and is still the usual layout for English. Typing without looking at the keys, with every finger assigned to particular keys, was promoted in the 1880s, and a public contest in Cincinnati in 1888 between a touch typist and a fast two-finger typist helped to establish the method. Typing schools and employers then needed a common unit, and words per minute, with a word fixed at five characters, became the convention that online tests still use today. This version follows that standard.",
+  "steps": [
+    "Choose a length, 15s, 30s or 60s, and a text type, Words or Sentences. There is no start button and 30s with Words is preselected.",
+    "Click or tap the text panel if it shows a prompt, then begin typing. The countdown starts with your first character.",
+    "Type each word as shown and press Space to move to the next one. Right and wrong letters are coloured as you go.",
+    "Use Backspace to correct the current word. At the start of a word it steps back into the previous word only if that word has an error.",
+    "The time, WPM and accuracy readouts update while you type, and the text scrolls up as you finish each line.",
+    "When the countdown reaches zero a results box shows net WPM, raw WPM, accuracy, correct and incorrect characters and your best. Press Try Again."
+  ],
+  "tips": [
+    "Rest your index fingers on F and J, the two keys with raised marks, and return to them after every word.",
+    "If you restart often after an early slip, finish the test anyway, because one error changes a 60-second result very little.",
+    "Take a short break between attempts, since tired hands produce more errors and a lower net figure."
+  ],
+  "controls": [
+    "Type with a physical keyboard or a phone's on-screen keyboard. Space confirms a word and Backspace deletes. Pasting is blocked.",
+    "Tab or Esc restarts the test at any time. Enter starts a new test from the results box.",
+    "Buttons: 15s, 30s and 60s set the length, Words and Sentences set the text, Restart begins again and Sound switches key sounds on or off."
+  ]
+}

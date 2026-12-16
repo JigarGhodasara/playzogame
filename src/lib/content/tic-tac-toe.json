@@ -1,0 +1,73 @@
+{
+  "desc": [
+    "Tic-tac-toe is a pencil-and-paper game for two players who take turns marking the nine squares of a 3 by 3 grid. One player uses X, the other O, and the first to line up three of their own marks in a row, column or diagonal wins.",
+    "Our version is a two-player game on one screen. There is no computer opponent, so you pass the mouse or the phone to the other person after each move. X always moves first. A status panel between the two score boxes shows whose turn it is, and on devices with a mouse a faint preview of your mark appears in the square you are pointing at.",
+    "When someone completes one of the eight possible lines, the three squares are highlighted, a line is drawn through them and that player's counter goes up by one. If all nine squares fill with no line, the round is a draw and neither counter changes. The New Game button clears the board but keeps the running tally, so you can play a series.",
+    "A round takes under a minute, which makes it suitable for young children learning to plan ahead and for adults who want a quick contest."
+  ],
+  "faq": [
+    {
+      "q": "Can I play against the computer?",
+      "a": "No. This version has no computer opponent and no difficulty levels. It is built for two people sharing one device, taking turns to click or tap. If you are alone you can still play both sides, which is a useful way to study openings and practise spotting forks."
+    },
+    {
+      "q": "Who moves first, and can we swap sides?",
+      "a": "X moves first in every round, including after you press New Game; the game does not alternate the starting side. To keep a series fair, swap who plays X after each round. Remember that the on-screen counters follow the marks, not the people, so track your own totals."
+    },
+    {
+      "q": "How does the scoreboard work?",
+      "a": "The pink box on the left counts rounds won by X and the cyan box on the right counts rounds won by O. A win adds one point, and draws are not counted anywhere. The tally survives New Game but is not saved, so reloading the page sets both to zero."
+    },
+    {
+      "q": "Can I undo a move or change a square?",
+      "a": "No. A mark is placed as soon as you click or tap an empty square, and there is no undo button. Clicking an occupied square does nothing. If a slip decides the round, the only remedy is to agree with your opponent to press New Game and replay it."
+    },
+    {
+      "q": "Why do most of our games end in a draw?",
+      "a": "Tic-tac-toe is a solved game: if neither player makes a mistake, the board always fills without a line. Once both of you know to answer a corner opening with the centre and to block every pair, draws become normal. Wins then come only from an opponent's oversight."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Open in a corner to set traps",
+      "body": "Opening in the centre is sound, but a corner gives the second player more ways to go wrong. After a corner opening, the only reply that holds the draw is the centre. Suppose X takes the top-left corner and O answers in the top-middle square. X takes the centre, O must block in the bottom-right corner, and X then plays bottom-left, which threatens both the left column and the rising diagonal. O can block only one of them."
+    },
+    {
+      "title": "Build forks, not single threats",
+      "body": "A fork is a position where you have two separate lines that each need one more mark. Your opponent gets one move and can close only one, so you win on the next turn. Forks usually come from holding two corners plus the centre, or three corners. Before each move, check whether any empty square would give you two open pairs at once. If one exists and you have nothing to block, play it."
+    },
+    {
+      "title": "Defend correctly as O",
+      "body": "If X opens in the centre, reply in a corner, because an edge reply loses against accurate play. If X opens in a corner, take the centre. The dangerous case is X holding two opposite corners with your O in the middle: now play an edge square, not a corner. The edge creates a pair that X is forced to block, which breaks the fork. Taking a third corner instead lets X take the last one and threaten two lines."
+    },
+    {
+      "title": "Use a fixed order of priorities",
+      "body": "When you are unsure, run through a fixed order. First, complete your own line if you have two marks with the third square empty. Second, block an opposing pair. Third, create a fork. Fourth, stop the opponent's fork, preferably by making a pair that forces a block elsewhere. Otherwise take the centre, then the corner opposite your opponent's corner, then any corner, and an edge last. A player who follows this order cannot be beaten."
+    }
+  ],
+  "mistakes": [
+    "Blocking when you could win. If you already have two in a line with the third square free, take it; a block only delays a round you could end at once.",
+    "Answering a corner opening with an edge square. That reply loses by force against a careful opponent. Take the centre instead and the game stays level.",
+    "Looking only at your own marks. Before every move, scan all eight lines for an opposing pair, including the two diagonals, which are the easiest to overlook.",
+    "Playing edge squares early. An edge belongs to only two lines, a corner to three and the centre to four, so edges give you the fewest chances."
+  ],
+  "history": "Three-in-a-row games are very old. Boards scratched into stone survive from the Roman world, where a related game is usually called terni lapilli. The modern form with X and O is known as noughts and crosses in Britain and tic-tac-toe in North America. Because the full game tree is small, it has long been used to teach game theory and programming. One of the earliest computer games with a graphical display, OXO, was a noughts and crosses program written by A. S. Douglas in 1952 for the EDSAC computer at Cambridge. Mathematically the game is solved, and correct play always gives a draw.",
+  "steps": [
+    "The board is ready as soon as the game loads; there is no start button, and the status panel reads X's turn.",
+    "The first player clicks or taps any empty square to place an X. The mark is final and cannot be moved.",
+    "The status panel switches to O's turn, and the second player places an O in any remaining empty square.",
+    "Keep alternating. The first player to fill a row, a column or a diagonal with three of their marks wins the round.",
+    "The winning line is highlighted and the winner's counter rises by one. If all nine squares fill first, the round is a draw.",
+    "Press New Game to clear the board for another round. The counters are kept, and X starts again."
+  ],
+  "tips": [
+    "Count how many lines pass through a square before taking it: the centre has four, each corner three, each edge two.",
+    "When your opponent has two marks in a line with the third square empty, block it before doing anything else.",
+    "Take turns playing X across a series, because the side that moves first has the easier game."
+  ],
+  "controls": [
+    "Mouse: click an empty square to place the current player's mark; click New Game to reset the board.",
+    "Touch: tap an empty square to place a mark; tap New Game to reset the board.",
+    "There are no keyboard shortcuts in this version."
+  ]
+}

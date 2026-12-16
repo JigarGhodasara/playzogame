@@ -1,0 +1,73 @@
+{
+  "desc": [
+    "Mahjong on PlayzoGame is mahjong solitaire, a one-player puzzle in which tiles are stacked in layers and removed two at a time. It borrows the tiles of the four-player game but none of its rules: there are no hands, discards or opponents.",
+    "A tile can be taken only when it is free, meaning no tile rests on top of it and its left or right side is open. Tap one free tile, then a second with the same face, and both disappear. Blocked tiles are shown dimmed and shake if you tap them.",
+    "There are three layouts. Easy has 72 tiles, Medium has 108 and Hard has 144 in a turtle-style pile five layers high. Every face appears exactly four times, so each one forms two pairs. On a tall phone screen the layout is turned to fit.",
+    "The board shows the tiles left, the number of matches currently available and a timer that starts with your first tap. Hint flashes a valid pair but adds ten seconds. Shuffle rearranges the faces on the remaining tiles and can be used three times per game. Undo restores the last removed pair and is free. Your fastest clear on each layout is saved on your device. It suits patient players who enjoy careful observation."
+  ],
+  "faq": [
+    {
+      "q": "When exactly is a tile free?",
+      "a": "Two conditions must both hold. Nothing may lie on top of the tile, even partly, and either its left edge or its right edge must have no neighbour on the same layer. Tiles above and below it in the same layer do not matter. Free tiles are bright and blocked ones are dimmed."
+    },
+    {
+      "q": "What does the hint cost?",
+      "a": "Each hint adds ten seconds to your timer and flashes one pair that can be removed right now. It does not remove the pair for you, and it does not judge whether that pair is the wisest one to take. The penalty counts towards your saved best time."
+    },
+    {
+      "q": "What happens when no moves are left?",
+      "a": "A No More Moves box appears. It offers Shuffle if you still have one of your three shuffles, Undo if you have removed pairs since the last shuffle, and New Game. The game never ends by itself as a loss, so you can keep going while one of those options remains."
+    },
+    {
+      "q": "Is every deal really solvable?",
+      "a": "Yes at the start. The game first works out an order in which the whole layout can be cleared, then places matching faces along that order, so at least one full solution exists. You can still block yourself by pairing tiles in an order that leaves the last two copies stacked or side by side."
+    },
+    {
+      "q": "How do the three layouts differ?",
+      "a": "Easy uses 72 tiles with 18 different faces, Medium uses 108 tiles with 27 faces and Hard uses 144 tiles with all 36 faces. Easy and Medium are four layers high and Hard is five, topped by a single tile. Each layout keeps its own best time."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Count the four copies before you pair",
+      "body": "Each face exists four times. If all four copies are free, remove both pairs at once, because nothing can go wrong. If only two are free and you cannot see the other two, they are buried, and it matters little which you take. The risky case is three free copies: the pair you choose decides which single tile is left waiting, so keep back the one that blocks the least and can wait longest."
+    },
+    {
+      "title": "Judge a pair by what it uncovers",
+      "body": "The Moves counter shows how many matches are available. Before taking a pair, look at what sits beneath and beside each tile and prefer the pair that frees new tiles. Removing two tiles from the ends of different rows opens two new edges, while removing two loose tiles from the outer rim often opens nothing. If the counter drops to one or two, use undo and look for a more productive order."
+    },
+    {
+      "title": "Take the peak and the long rows early",
+      "body": "On Hard the single top tile covers four tiles at once, and the layers under it cover most of the middle. The wide bottom rows of twelve can only be opened from their two ends, one tile at a time. These are the slowest parts of the layout, so spend your early matches there. Pairs lying on the outside edge stay available for a long time and can be saved for later."
+    },
+    {
+      "title": "Use undo freely and shuffle sparingly",
+      "body": "Undo costs no time and can step back through every pair, so use it to test an idea: take a pair, see what it reveals, and take it back if nothing opens. Shuffle is different. You get three per game and each one clears the undo history, so nothing before it can be taken back. Shuffle only when the No More Moves box appears and undoing a few pairs does not help."
+    }
+  ],
+  "mistakes": [
+    "Removing the first pair you notice. Easy pairs on the rim rarely unblock anything, so check the stack and the long rows for a more useful match first.",
+    "Mixing up the two solid diamond tiles. They have the same shape in different colours and do not match each other, and the outlined diamond is a third face.",
+    "Pressing Hint as soon as the search slows down. Every use adds ten seconds, so scan the bright tiles row by row before paying for one.",
+    "Shuffling while matches are still available. A shuffle is limited to three and wipes the undo history, so keep it for a board with zero moves."
+  ],
+  "history": "Mahjong itself is a four-player game that developed in China in the nineteenth century and is played with tiles marked with three suits, winds and dragons. Mahjong solitaire is a much younger and separate idea. It uses the same tiles as playing pieces for a one-person matching puzzle, and it began as a computer game in the early 1980s. A commercial release in 1986 made the format popular on home computers, and the classic layout of 144 tiles, often called the turtle, became its standard shape. This version redraws the faces with large numbers and symbols so that they stay readable on small screens.",
+  "steps": [
+    "On the start screen choose EASY 72, MEDIUM 108 or HARD 144, then press Play to deal the layout.",
+    "Look for bright tiles. A tile is free when nothing lies on top of it and its left or right side is open.",
+    "Tap a free tile to select it, then tap another free tile with the same face. Both are removed and the timer starts on your first tap.",
+    "Watch the Tiles and Moves boxes: Tiles shows how many remain and Moves shows how many matching pairs are available now.",
+    "If Moves reaches zero, a No More Moves box offers Shuffle while shuffles remain, Undo, or New Game.",
+    "Clear every tile to win. The You Win box shows your time and your best time for that layout."
+  ],
+  "tips": [
+    "Tap a selected tile again to deselect it, or simply tap a different free tile to move the selection there.",
+    "Compare the small suit mark as well as the large number, because the same number appears in three different suits.",
+    "Start on EASY 72 to learn which tiles count as free before trying the five-layer HARD 144 layout."
+  ],
+  "controls": [
+    "Tap or click a free tile to select it, then tap or click its match. There are no keyboard controls.",
+    "Hint flashes one available pair and adds ten seconds. Shuffle rearranges the remaining faces and can be used three times.",
+    "Undo puts back the last removed pair. New Game returns to the layout screen."
+  ]
+}

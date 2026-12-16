@@ -1,0 +1,73 @@
+{
+  "desc": [
+    "Wordle is a word guessing game in which you have six attempts to find a hidden five-letter English word. After each guess the letters are coloured to show how close you are, and you use that feedback to choose the next guess.",
+    "In our version, a green tile means the letter is in the word and in the right position. A yellow tile means the letter is in the word but in a different position. A grey tile means the letter is not in the word, or that you have used it more times than it appears. The on-screen keyboard takes the same colours, so you can see which letters are still untested.",
+    "The answer is picked at random from a built-in list of 75 common words each time you start, so there is no daily limit: when a round ends, press New Word to play again. If you use all six rows without success, the answer is shown. The game does not keep statistics or streaks.",
+    "Type with a physical keyboard, pressing Enter to submit and Backspace to delete, or tap the on-screen keys. A guess must have five letters, but it is not checked against a dictionary. The game suits anyone who likes vocabulary and deduction in rounds of a few minutes."
+  ],
+  "faq": [
+    {
+      "q": "What do the green, yellow and grey tiles mean?",
+      "a": "Green marks a letter that is correct and in the correct position. Yellow marks a letter that belongs to the word but sits somewhere else. Grey marks a letter that is not in the word, or an extra copy of a letter that the answer contains fewer times than your guess does."
+    },
+    {
+      "q": "How are repeated letters handled?",
+      "a": "Each letter in the answer can be matched only once. Exact position matches are marked green first, then any remaining copies are matched as yellow from left to right. If you guess a word with two Es and the answer has one, only one E is coloured and the other turns grey."
+    },
+    {
+      "q": "Does my guess have to be a real word?",
+      "a": "No. This version accepts any five letters, so a guess such as AEIOU or a string of untested consonants is allowed. Only guesses shorter than five letters are refused, with a message saying there are not enough letters. Refused guesses do not use up a row."
+    },
+    {
+      "q": "Is there one puzzle per day?",
+      "a": "No. A new answer is drawn at random from the word list every time you load the game or press New Word, and you can play as many rounds as you like. Because the draw is random, the same word can occasionally come up again."
+    },
+    {
+      "q": "What kind of words can be the answer?",
+      "a": "The list holds 75 five-letter words, mostly everyday nouns and adjectives such as ocean, tiger and lemon, with a few less common ones such as epoch, nymph and umbra. Every answer is a single word of exactly five letters, and some contain a repeated letter."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Open with common letters",
+      "body": "A good first guess tests letters that appear in many English words. E, A, R, O, T, L, I, S and N are the most useful. Words such as CRANE, STONE or LATER cover five of them with no repeats. The purpose of the first row is information, not a lucky hit: even five grey tiles are valuable, because they remove five frequent letters and point you toward words built on the remaining vowels."
+    },
+    {
+      "title": "Use a second word with all new letters",
+      "body": "Unless the first guess gave you three or more coloured tiles, follow it with a word that shares no letters with it. CRANE followed by MOIST, for example, tests ten different letters, including four of the five vowels. After two rows you normally know most of the vowels and several consonants, and the remaining four guesses are enough to arrange them, where reusing known letters early tends to leave gaps."
+    },
+    {
+      "title": "Treat yellow tiles as position clues",
+      "body": "A yellow letter tells you two things: the letter is present, and it is not in that square. Players often remember the first and forget the second. If R was yellow in second position, your next guess should place R in a different square, so that the result either turns it green or rules out another position. Moving every yellow letter each turn is the quickest way to pin down the pattern."
+    },
+    {
+      "title": "Break ties with a test guess",
+      "body": "Sometimes four letters are fixed and several words fit, such as _OUND fitting FOUND, MOUND, ROUND and SOUND. Guessing them one by one can use up every row. Because this version accepts any five letters, you can enter a guess that packs the competing first letters together, for example FORMS, which tests F, R, M and S at once. The colours show which one is present, and your next guess is certain."
+    }
+  ],
+  "mistakes": [
+    "Reusing letters that are already grey. Check the on-screen keyboard before submitting; every grey letter in a guess is a wasted square that could have tested something new.",
+    "Putting a yellow letter back in the same position. It cannot be there, so move it to a square that has not been tried yet.",
+    "Forgetting that letters can repeat. Words such as KAYAK, VIVID and EAGLE contain doubles, so a green letter may still appear a second time elsewhere in the word.",
+    "Trying to win on the second row with a hunch. With little information, a guess aimed at testing new letters is worth more than a hopeful stab at the answer."
+  ],
+  "history": "Guessing a hidden word from feedback on each attempt is an old idea. Pencil and paper games in which one player picks a secret word and reports how many letters of each guess match were played long before computers, and a television game show in the 1980s used a five-letter format with letters marked as correct or misplaced. The code-breaking board game with coloured pegs works on the same principle. The current form, with six rows, five letters and green and yellow tiles, spread widely online in the early 2020s and prompted many variants in other languages and subjects. This version uses its own word list and unlimited rounds.",
+  "steps": [
+    "The game starts with a hidden word as soon as it loads; there is no start button, and the first row is ready for typing.",
+    "Type five letters, using Backspace or the on-screen delete key to correct them, then press Enter to submit the guess.",
+    "If the row has fewer than five letters, it shakes and the message Not enough letters appears; the guess is not used up.",
+    "The tiles turn green, yellow or grey, and the on-screen keyboard keys take the same colours for every letter you have tried.",
+    "Keep guessing on the next row; finding the word within six rows shows the message You got it.",
+    "After a sixth wrong guess the answer is revealed; in both cases the New Word button appears and starts another round."
+  ],
+  "tips": [
+    "Avoid repeated letters in your first guess, so that all five tiles give you information about five different letters.",
+    "Before submitting, read your guess against every earlier row to confirm it respects each green and yellow clue so far.",
+    "When stuck, try each untested vowel in the open squares; most five-letter English words contain at least one of A, E, I, O or U."
+  ],
+  "controls": [
+    "Keyboard: letter keys A to Z type a letter, Backspace deletes the last letter, and Enter submits the guess.",
+    "Mouse or touch: tap the letters on the on-screen keyboard, the Enter key to submit and the delete key to remove a letter.",
+    "Button: New Word appears when a round ends and starts a new round with another random word."
+  ]
+}

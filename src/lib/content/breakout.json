@@ -1,0 +1,74 @@
+{
+  "desc": [
+    "Breakout is a single-screen arcade game in which you slide a paddle along the bottom of the playfield to bounce a ball into a wall of bricks. Our version has one wall of 40 bricks, arranged in 5 coloured rows of 8, and the round ends when the wall is gone or your lives run out.",
+    "Every brick breaks on the first hit and is worth exactly one point, whatever its row or colour, so a perfect game ends on a score of 40. You start with three lives, shown as hearts. A life is lost each time the ball drops past the paddle, and the ball then relaunches from the centre straight away.",
+    "The paddle follows the mouse pointer while it is over the playfield, or your finger when you drag on a touch screen. The left and right arrow keys also work, moving the paddle a fixed step per press. Where the ball lands on the paddle matters: the further from the middle, the more sideways speed it picks up.",
+    "There are no power-ups, extra levels or speed increases, which makes this a short test of aim and reflexes that takes a few minutes. It suits players who want a quick, traditional brick-breaker without anything to learn first."
+  ],
+  "faq": [
+    {
+      "q": "How is the score calculated in Breakout?",
+      "a": "Each brick you destroy adds one point, and all five rows are worth the same. There are 40 bricks, so 40 is the highest possible score and also the moment the win screen appears. The score carries on when you lose a life and only resets when you start a new game."
+    },
+    {
+      "q": "How many lives do I get, and what happens when I lose one?",
+      "a": "You begin with three lives. When the ball falls below the paddle you lose one, the paddle returns to the centre and a new ball launches upward immediately, heading left or right at random. Bricks already broken stay broken. Losing the third life ends the game."
+    },
+    {
+      "q": "Can I control the direction of the ball?",
+      "a": "Yes. A hit in the exact middle of the paddle leaves the sideways speed unchanged. A hit left of centre pushes the ball leftward and a hit right of centre pushes it rightward, and the effect grows toward the ends of the paddle. The effect also adds up from one bounce to the next."
+    },
+    {
+      "q": "Does the ball get faster as the game goes on?",
+      "a": "Its vertical speed never changes, so the ball always takes the same time to climb and fall. Only the sideways speed changes, through the paddle hits described above. Several off-centre hits in the same direction produce a fast, shallow ball that is harder to follow."
+    },
+    {
+      "q": "Is there more than one level?",
+      "a": "No. This version has a single wall of 40 bricks. Clearing it shows the win message with a button to play again, which rebuilds the same layout and restores three lives. The challenge is to clear the wall while losing as few lives as possible."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Manage the sideways speed",
+      "body": "Because paddle hits add to the sideways speed instead of replacing it, three catches on the right half in a row send the ball across the field at a shallow, quick angle. When that happens, meet the next bounce with the left half of the paddle to cancel part of the drift. Treat the two halves as a brake and an accelerator, and try to keep the ball at a moderate slant that you can still follow comfortably."
+    },
+    {
+      "title": "Open a channel at the side",
+      "body": "Aim repeated shots at one of the outer columns until all five of its bricks are gone. Once a gap exists, a ball that passes through it reaches the space between the top row and the ceiling, where it rebounds back and forth and removes several bricks without coming down to you. This is the safest way to score, because every brick taken from above is one you did not have to return the ball for."
+    },
+    {
+      "title": "Position early using the walls",
+      "body": "The ball keeps a constant vertical speed, so its landing point is predictable. As soon as it starts to fall, follow the line it is travelling on and remember that a side wall simply mirrors its path. Move the paddle to the expected landing spot while the ball is still high, then make only a small correction at the end to choose which part of the paddle it touches."
+    },
+    {
+      "title": "Finish the last bricks with flat angles",
+      "body": "The final three or four bricks usually cause the most lost lives, because a steep ball keeps travelling through the same empty lanes. Use a hit near the end of the paddle to flatten the angle, so the ball sweeps across more columns on each trip. If one brick is left in a corner, send the ball into the nearer side wall first and let the rebound carry it up into that corner."
+    }
+  ],
+  "mistakes": [
+    "Chasing the ball at the last moment. Read its path while it is still above the halfway line and move the paddle to the landing point before it arrives.",
+    "Letting the mouse pointer leave the playfield. The paddle only follows the pointer while it is over the game area, so keep the cursor inside it.",
+    "Relaxing after losing a life. The new ball launches at once from the centre with no countdown, so keep your hand on the controls and watch for its direction.",
+    "Relying on the arrow keys for fast saves. Each press moves the paddle a fixed step, which is slower than a mouse or finger when the ball is travelling sideways quickly."
+  ],
+  "history": "Brick-breaking games appeared in arcades in 1976 as a single-player development of the earlier bat-and-ball video games, which needed two people. Replacing the opponent with a wall of bricks gave one player a clear goal, and the idea spread quickly to early home consoles and home computers. In the mid-1980s a second wave of arcade titles added falling power-ups, enemy objects and many different brick layouts, and most later games in the genre follow that model. This version goes back to the original form: one wall, one ball, a paddle and a small stock of lives.",
+  "steps": [
+    "Press the Play button on the opening screen. The ball launches upward from the centre of the paddle straight away.",
+    "Move the paddle left and right along the bottom so that the falling ball lands on it and bounces back up.",
+    "Each brick the ball touches breaks at once and adds one point to the score shown above the playfield.",
+    "If the ball drops past the paddle you lose one of your three lives, and a new ball launches from the centre.",
+    "Break all 40 bricks to see the You Win message, or lose the third life to see Game Over.",
+    "Press Play Again on either end screen to rebuild the wall and restart with a score of zero and three lives."
+  ],
+  "tips": [
+    "Keep your eyes on the ball, not the paddle, and let your hand follow where the ball is heading.",
+    "Return to the middle of the playfield after each hit so that neither side wall is far away.",
+    "On a phone, drag your finger across the lower part of the playfield so it does not cover the ball."
+  ],
+  "controls": [
+    "Mouse: move the pointer over the playfield and the paddle follows it.",
+    "Touch: drag a finger across the playfield to move the paddle.",
+    "Keyboard: the left and right arrow keys move the paddle one step per press.",
+    "Buttons: Play starts the game and Play Again restarts it after a win or a loss."
+  ]
+}

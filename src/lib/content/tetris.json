@@ -1,0 +1,74 @@
+{
+  "desc": [
+    "Tetris is a falling-block puzzle in which seven different shapes, each made of four squares, drop one at a time into a well. Filling a horizontal row completely removes it, and the game ends when the stack reaches the top.",
+    "Our version uses the standard well, 10 columns wide and 20 rows high. Pieces are chosen at random, and a Next box shows the one that follows. A dashed outline, the ghost piece, marks where the current piece will land. Rotation is clockwise only, and a piece pressed against a wall or the stack shifts one column sideways if that lets it turn.",
+    "Scoring rewards clearing several rows together: 100 points for one row, 400 for two, 900 for three and 1,600 for four. Dropping pieces earns nothing. The level rises by one for every ten rows cleared, and each level shortens the fall interval by 50 milliseconds, from 550 at level 1 to a minimum of 100 at level 10.",
+    "On a keyboard, the arrow keys move, rotate and soft drop, and Space drops the piece instantly. On touch screens you tap the well to rotate and swipe or use the buttons to move. It suits players who enjoy spatial planning under time pressure."
+  ],
+  "faq": [
+    {
+      "q": "How many points is each line clear worth?",
+      "a": "A clear is worth the number of rows squared, times 100: 100, 400, 900 or 1,600 points. Four single clears therefore give 400 points, while one four-row clear gives 1,600. The level does not multiply the score, and neither soft drops nor hard drops add points."
+    },
+    {
+      "q": "How quickly does the game speed up?",
+      "a": "At level 1 a piece falls one row every 550 milliseconds. Every ten cleared rows add a level and remove 50 milliseconds, so level 5 falls every 350 milliseconds. Level 10, reached at 90 rows, hits the 100 millisecond minimum, and higher levels are no faster."
+    },
+    {
+      "q": "Is there a hold piece or counterclockwise rotation?",
+      "a": "No. This version has no hold slot, and the Up arrow or rotate button always turns the piece a quarter turn clockwise. To get the effect of a counterclockwise turn, rotate three times. Only one upcoming piece is shown, so plan around the Next box."
+    },
+    {
+      "q": "How do the touch controls work?",
+      "a": "Tap the well to rotate. Swipe left or right to move one column per swipe, and swipe down to lower the piece one row. The four buttons below the well do the same: left, down, right and rotate. The instant hard drop is available only through the Space key on a keyboard."
+    },
+    {
+      "q": "When exactly does the game end?",
+      "a": "The game ends when a new piece cannot enter the well because the middle columns, where pieces appear, are stacked to the top row. Tall stacks at the sides are survivable, but a tall stack in the centre is not. The final score is shown with a Play Again button."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Keep one edge column open",
+      "body": "Because a four-row clear pays 1,600 points and four singles pay 400, the efficient plan is to stack nine columns solid and leave one edge column empty as a well. When the stack is at least four rows high, drop the long I-piece upright into the well. Choose the left or right edge, not a middle column, so the remaining nine columns form one continuous surface that can accept every piece shape."
+    },
+    {
+      "title": "Do not wait too long for the long piece",
+      "body": "Pieces here are drawn fully at random, with no guarantee that all seven shapes appear within a cycle. You may see three S-pieces in a row or wait twenty pieces for an I-piece. Do not let the stack climb above the halfway line while waiting. If the long piece has not arrived, clear two or three rows with whatever fits, lower the stack, and rebuild. A 900-point triple taken safely beats a 1,600 that never comes."
+    },
+    {
+      "title": "Shape the surface for awkward pieces",
+      "body": "S and Z pieces cause most holes, because they only sit cleanly on a step that is exactly one square high. Keep at least one such step somewhere on the surface at all times. The O-piece needs a flat stretch two columns wide, and an upright L or J fills a pit two squares deep. A good surface has gentle height differences of one square and no pits deeper than two, apart from your chosen well."
+    },
+    {
+      "title": "Use the pause before a piece locks",
+      "body": "A piece does not lock the moment it touches the stack. It locks on the next gravity step or the next downward press. At slow levels that leaves time to slide it sideways under an overhang or rotate it into a notch, which is how holes get repaired. At level 8 and above the window is under a quarter of a second, so decide position and rotation from the Next box while the previous piece is still falling, and use Space to place without delay."
+    }
+  ],
+  "mistakes": [
+    "Covering a hole and continuing to build on it. Every row above a hole must be cleared before it can be filled, so repair gaps while they are near the surface.",
+    "Leaving the well in a middle column. That splits the stack into two halves that are harder to keep level. Keep the empty column at the left or right edge.",
+    "Pressing Space before checking the ghost outline. A hard drop locks at once and cannot be adjusted. Confirm the dashed outline sits where you intend, then drop.",
+    "Stacking high in the centre while waiting for a long piece. New pieces enter through the middle columns, so height there ends the game first. Clear smaller sets of rows instead."
+  ],
+  "history": "Tetris was created in 1984 by Alexey Pajitnov, a programmer working at a computing centre of the Soviet Academy of Sciences in Moscow. He adapted the idea from pentomino puzzles, reducing the pieces to four squares each, and the name combines the Greek prefix tetra with tennis. The game spread through Eastern Europe on personal computers and then worldwide, most famously as a handheld console title in 1989. It has since appeared on nearly every computing platform. This version follows the classic rules but uses its own scoring table and a simple clockwise rotation.",
+  "steps": [
+    "Press Play on the start panel. The first piece enters at the top centre of the well and the Next box shows the following one.",
+    "Move the falling piece left or right and rotate it clockwise so that it fits the shape of the stack below.",
+    "Watch the dashed ghost outline, which shows where the piece will come to rest in its current column and rotation.",
+    "Lower the piece one row at a time with the Down arrow, or press Space to drop and lock it immediately.",
+    "Each completely filled row disappears and scores points. Every ten cleared rows raise the Level and speed up the fall.",
+    "The game ends when a new piece has no room to enter. The panel shows your score, and Play Again restarts."
+  ],
+  "tips": [
+    "Look at the Next box before placing the current piece, so that the following shape already has a place to go.",
+    "Lay long pieces flat while you are learning; a level stack is easier to manage than a tall one with points to chase.",
+    "Rotate a piece while it is still high in the well, where there is free space on both sides for it to turn."
+  ],
+  "controls": [
+    "Keyboard: Left and Right arrows move the piece, Up arrow rotates it clockwise, Down arrow lowers it one row, Space drops it instantly.",
+    "Touch on the well: tap to rotate, swipe left or right to move one column, swipe down to lower one row.",
+    "Touch buttons, shown below the well on touch devices only: left, down, right and rotate.",
+    "Mouse or tap: the Play and Play Again buttons. There is no pause key and no hold key."
+  ]
+}

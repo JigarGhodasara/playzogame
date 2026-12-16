@@ -1,0 +1,73 @@
+{
+  "desc": [
+    "Rock Paper Scissors is the classic hand game for two, played here against the computer. Each side picks one of three shapes at the same moment: rock beats scissors, scissors beats paper and paper beats rock. Two identical shapes make a draw.",
+    "This version is organised as a match of up to five rounds. A round win is worth one point, and the match stops as soon as either side has three points or the fifth round has been played. Draws score nothing but still use up a round, so a match can finish level and is then declared a tie.",
+    "After you choose, a 3, 2, 1, GO countdown runs and both hands are revealed together. The computer picks its shape completely at random after the countdown, with an equal chance for each of the three, and it does not look at your choice or at earlier rounds.",
+    "Click or tap one of the three hand buttons to play, or press 1 for rock, 2 for paper and 3 for scissors on a keyboard. A scoreboard shows your points, the round number and the computer's points. A whole match takes about half a minute, which makes it handy for settling small decisions or teaching children the rules."
+  ],
+  "faq": [
+    {
+      "q": "How many rounds are in a match?",
+      "a": "A match has at most five rounds. It ends early if you or the computer reaches three round wins, which can happen as soon as round three. If nobody has three wins after round five, the side with more points wins the match, so a 2 to 1 score is enough."
+    },
+    {
+      "q": "What happens when a round is a draw?",
+      "a": "Neither side scores, but the round counter still moves on. Draws are not replayed. Because of this, a match with several draws can end with a low score such as 1 to 0, and a match with equal points after five rounds is announced as a tie."
+    },
+    {
+      "q": "Does the computer cheat or learn my habits?",
+      "a": "No. The computer's shape is drawn at random only after the countdown finishes, using an equal one in three chance for rock, paper and scissors. The code does not read your selection or keep any history, so it can neither react to your pick nor adapt to your patterns."
+    },
+    {
+      "q": "Can I change my choice during the countdown?",
+      "a": "No. Your shape is locked the moment you click a button or press a number key, and the three buttons are disabled until the round has been scored. The countdown is there for suspense and to mimic the rhythm of the hand game, not as a time to reconsider."
+    },
+    {
+      "q": "What are my real chances of winning a match?",
+      "a": "Each round is an even split: one third win, one third loss, one third draw. Over the five-round format that works out to roughly a 40 percent chance of winning the match, 40 percent of losing it and about 20 percent of a tie, whatever you choose."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Accept that the computer cannot be read",
+      "body": "Against a truly random opponent every shape has the same expected result, so no sequence of picks is better than another. This is the central idea of the game in mathematics: playing each shape one third of the time, unpredictably, cannot be exploited by anyone. The practical lesson is to avoid inventing patterns. If the computer has shown rock three times, rock is still exactly as likely next round as paper or scissors."
+    },
+    {
+      "title": "Use the match score, not the last round",
+      "body": "What changes during a match is how much each remaining round matters. At 2 to 2 going into round five, one round decides everything. At 2 to 0 after three rounds with a draw, you need only one win from two rounds, or two draws. Keeping track of these situations will not change the odds, but it helps you understand why a five-round match feels closer than a single throw and why ties are common."
+    },
+    {
+      "title": "Practise randomness for human opponents",
+      "body": "People are poor at being random: they avoid repeating a shape and tend to cycle through all three. Use matches here to practise breaking those habits. Before each round, decide your shape from something unrelated, such as the last digit of the seconds on a clock, with 1 to 3 meaning rock, 4 to 6 paper and 7 to 9 scissors. A player who can stay unpredictable gives a human opponent nothing to exploit."
+    },
+    {
+      "title": "Know the common human tendencies",
+      "body": "When you play friends, patterns do exist. Inexperienced players often open with rock, so paper is a reasonable first throw. Many players who win a round repeat the winning shape, while players who lose tend to switch to the shape that would have beaten what just beat them. If your opponent lost with scissors against your rock, expect paper next and answer with scissors. None of this works on the computer, which has no tendencies."
+    }
+  ],
+  "mistakes": [
+    "Believing a shape is due because it has not appeared for a while. Each computer pick is independent, so past rounds give no information about the next one.",
+    "Forgetting that draws consume rounds. After two draws only three rounds remain, so a single loss is much harder to recover from; watch the round counter.",
+    "Clicking again during the countdown to change shape. The first choice is final and extra clicks are ignored, so decide before you press.",
+    "Carrying computer habits into games with people. Random picking is safe but passive; against a predictable friend you gain more by watching what they repeat."
+  ],
+  "history": "Hand games of this kind are generally traced to China, and they later became very popular in Japan, where several three-way gesture games were played. The version with rock, paper and scissors, known in Japan as janken, developed there and spread to the rest of the world during the twentieth century. It is widely used as a fair way to choose between two people, in the same role as tossing a coin. The game is also a standard example in game theory, because it has no single best move, and organised tournaments have been held in several countries.",
+  "steps": [
+    "The game opens ready to play at round 1 of 5, with both scores at 0. There is no start button.",
+    "Choose a shape by clicking the rock, paper or scissors button, or by pressing 1, 2 or 3 on the keyboard.",
+    "A 3, 2, 1, GO countdown runs, then your hand and the computer's hand are revealed at the same time.",
+    "Rock beats scissors, scissors beats paper and paper beats rock. The winner of the round gets 1 point; a draw scores nothing.",
+    "The round counter moves on and the buttons unlock for your next choice. Draws count as played rounds.",
+    "The match ends when one side has 3 points or after round 5. A panel shows the result and final score, with a Play Again button."
+  ],
+  "tips": [
+    "Learn the three hand buttons by position: rock is on the left, paper in the middle and scissors on the right.",
+    "Check the message under the two hands after each reveal if you are unsure which shape won the round.",
+    "When teaching a child, say the rule aloud after every round, for example paper covers rock, to help it stick."
+  ],
+  "controls": [
+    "Mouse or touch: click or tap the rock, paper or scissors button to choose.",
+    "Keyboard: press 1 for rock, 2 for paper or 3 for scissors.",
+    "Play Again on the result panel is pressed with a click or a tap."
+  ]
+}

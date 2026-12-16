@@ -1,0 +1,73 @@
+{
+  "desc": [
+    "Sudoku is a number placement puzzle on a 9 by 9 grid divided into nine 3 by 3 boxes. The goal is to fill every empty cell so that each row, each column and each box contains the digits 1 to 9 exactly once. No arithmetic is involved.",
+    "Our version generates a fresh puzzle each time, and every puzzle has exactly one solution. Three difficulty levels control how many digits are given at the start: about 40 on Easy, 32 on Medium and 26 on Hard. Switching level starts a new puzzle.",
+    "Each digit you enter is checked against the solution straight away. A correct digit locks in place; a wrong one turns red and counts as a mistake, and three mistakes end the game. You also get three hints per puzzle, each of which fills one cell correctly. Notes mode lets you pencil small candidate digits into a cell, and the game removes a candidate from the same row, column and box when you place that digit.",
+    "Select a cell by tapping it or with the arrow keys, then use the on-screen pad or keys 1 to 9. Backspace, Delete or 0 erases, and N toggles notes. A timer runs from your first entry, and the best time for each level is stored in your browser."
+  ],
+  "faq": [
+    {
+      "q": "What is the difference between Easy, Medium and Hard?",
+      "a": "The levels differ in the number of starting digits. Easy aims for 40 given cells out of 81, Medium for 32 and Hard for 26. Fewer givens mean fewer obvious placements and more need for notes. The mistake limit and the three hints are the same on every level."
+    },
+    {
+      "q": "What counts as a mistake?",
+      "a": "Any digit entered in normal mode that does not match the solution for that cell adds one to the Mistakes counter, even if it does not clash with a visible digit. Pencil marks made in Notes mode are never checked, and pressing the same wrong digit again in the same cell is not counted twice."
+    },
+    {
+      "q": "How do hints work?",
+      "a": "You have three hints per puzzle. If you have selected an empty or wrong cell, the hint fills that cell with its correct digit. If nothing suitable is selected, it fills a random unsolved cell. Hints do not add to your mistake count, but the clock keeps running."
+    },
+    {
+      "q": "How does Notes mode work?",
+      "a": "Press the Notes button or the N key, then enter digits to toggle small candidates in the selected cell. Notes carry no penalty. When you later place a correct digit, that digit disappears from the notes of every cell in the same row, column and box."
+    },
+    {
+      "q": "How is my best time recorded?",
+      "a": "When you solve a puzzle, your time is compared with the stored best for that difficulty and replaces it if it is faster. Each level has its own record. The record is kept in your browser's local storage, so it stays on that device and browser only."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Scan boxes digit by digit",
+      "body": "Pick one digit and check where it can go in each box. Tap any cell that already holds that digit and the game highlights every matching digit on the board, which makes the blocked rows and columns easy to see. If a 7 appears in two of the three rows crossing a box, the 7 for that box must sit in the third row; a column or two usually reduces it to one cell."
+    },
+    {
+      "title": "Look for cells with one possible digit",
+      "body": "Select an empty cell and the game shades its row, column and box. Count which digits already appear in the shaded area. If eight different digits are present, the missing one is the answer. This works best in crowded areas, so begin with the rows, columns and boxes that have the most filled cells. The number pad also dims a digit once all nine copies are placed, which narrows the options further."
+    },
+    {
+      "title": "Use notes for pairs",
+      "body": "On Hard, write the candidates into the cells of a box when direct scanning stops working. If two cells in the same row, column or box contain the same two candidates and nothing else, such as 3 and 8, those two digits must occupy those two cells. You can then remove 3 and 8 from the notes of every other cell in that unit, which often leaves a single candidate somewhere nearby."
+    },
+    {
+      "title": "Spend hints and mistakes deliberately",
+      "body": "With only three mistakes allowed, a guess is expensive, while a hint is free of penalty. When you are stuck, select the cell whose answer would unlock the most, for example one that sits in a nearly empty box or shares a pair of candidates with another cell, and use the hint there instead of letting the game pick a random cell. Save at least one hint for the final third of a Hard puzzle."
+    }
+  ],
+  "mistakes": [
+    "Entering a guess in normal mode to see whether it turns red. That costs one of three mistakes; switch to Notes mode and record the possibility as a candidate instead.",
+    "Checking only the row and column and forgetting the 3 by 3 box. Use the shading the game shows for the selected cell, which covers all three units together.",
+    "Leaving Notes mode on by accident and wondering why digits appear small. Check whether the Notes button is highlighted before entering a digit you are sure of.",
+    "Pressing Hint with no cell selected. The hint then lands on a random cell, which may be one you could have solved easily; choose the hardest cell first."
+  ],
+  "history": "Sudoku belongs to the family of Latin square puzzles, in which each symbol appears once in every row and column; such squares were studied by mathematicians in the eighteenth century. The modern form, with the added 3 by 3 box rule, was first published in an American puzzle magazine in the late 1970s under the name Number Place. It became very popular in Japan in the 1980s, where it received the name Sudoku, a shortening of a Japanese phrase meaning roughly that the digits must remain single. Newspapers around the world adopted it in the mid 2000s, and it has been a standard daily puzzle ever since.",
+  "steps": [
+    "A puzzle on Easy is generated when the game loads; press Easy, Medium or Hard above the board to start a new puzzle at that level.",
+    "Tap or click an empty cell to select it; its row, column and box are shaded and matching digits are highlighted.",
+    "Enter a digit from the number pad or keys 1 to 9; the timer starts with your first entry or hint.",
+    "A correct digit locks in place, while a wrong digit turns red and raises the Mistakes counter, which allows three.",
+    "Use Notes for pencil marks, Erase to clear a wrong digit or notes, and Hint to fill a cell correctly, up to three times.",
+    "Filling all 81 cells correctly shows Solved with your time and best time; a third mistake shows Game Over, and New Game deals another puzzle."
+  ],
+  "tips": [
+    "Start on Easy until rows, columns and boxes become automatic to check, then move up one level at a time.",
+    "Work first on the digit that already appears most often on the board, since its remaining places are the most restricted.",
+    "A red digit stays in the cell until you replace or erase it, so clear it before it misleads your scanning."
+  ],
+  "controls": [
+    "Mouse or touch: click or tap a cell to select it, then tap a digit on the number pad below the board.",
+    "Keyboard: arrow keys move the selection and wrap around the edges; keys 1 to 9 enter a digit; Backspace, Delete or 0 erases; N toggles Notes mode.",
+    "Buttons: Easy, Medium and Hard start a new puzzle at that level; Erase, Notes, Hint and New Game sit under the board."
+  ]
+}

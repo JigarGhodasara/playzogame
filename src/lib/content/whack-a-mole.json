@@ -1,0 +1,73 @@
+{
+  "desc": [
+    "Whack-a-Mole is a reaction game played on a three by three grid of holes. Moles rise out of the holes at random and you hit them by clicking or tapping before they sink back down. One round lasts exactly 30 seconds, shown by a bar that shrinks across the top of the screen.",
+    "Each mole you hit is worth 1 point. All moles are the same: there are no bonus moles, no decoys and nothing that costs points. Hitting an empty hole is ignored, so a mistimed tap has no penalty.",
+    "The pace follows your score. At the start a mole stays up for 1.5 seconds and a new one appears roughly every second. Every hit shortens both figures, until moles stay up for only 0.6 seconds and arrive about every half second. A combo counter tracks consecutive hits and resets when a mole escapes; your best combo is shown with the final score.",
+    "The game is played entirely with the mouse or a finger, and on a touchscreen it accepts several fingers at once. With one rule and a fixed half-minute length, it suits children, quick breaks and anyone who wants to test their reaction time against a friend by taking turns."
+  ],
+  "faq": [
+    {
+      "q": "How long does a round of Whack-a-Mole last?",
+      "a": "Every round runs for 30 seconds from the moment you press Play. The bar at the top empties as time passes, and when it is gone all moles drop and the final score appears. The clock cannot be extended or paused, so the first second matters as much as the last."
+    },
+    {
+      "q": "Does the combo counter give extra points?",
+      "a": "No. Every hit is worth exactly 1 point whatever the combo says. The counter only records how many moles you have hit in a row without letting one escape, and the longest chain is reported on the results screen as a second way to compare rounds."
+    },
+    {
+      "q": "What breaks a combo?",
+      "a": "A combo ends only when a mole goes back into its hole without being hit. Tapping an empty hole does not break it, and neither does a pause between moles. To keep a long chain alive you must deal with every mole that appears, including two at once."
+    },
+    {
+      "q": "Why do the moles speed up during the round?",
+      "a": "Speed is linked to your score, not the clock. Each point takes 20 milliseconds off the time a mole stays up and 15 milliseconds off the wait before the next one. The wait stops shrinking at 34 points and the stay time at 45 points."
+    },
+    {
+      "q": "Can more than one mole be up at the same time?",
+      "a": "Yes. New moles appear on their own schedule, whether or not you have hit the previous one, and always choose a hole that is currently empty. Once the pace rises, two or three moles are often visible together, each with its own countdown before it escapes."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Score early to unlock the fast pace",
+      "body": "Because moles arrive faster only as your score rises, a slow start limits the whole round. In the first seconds only about one mole per second appears, and each one you miss both loses a point and delays the speed-up. Be fully ready when you press Play and hit the first ten moles the instant they move. Those quick early points bring more moles into the remaining time, which is where high scores come from."
+    },
+    {
+      "title": "Hit the oldest mole first",
+      "body": "When two moles are up, each has its own timer, and the one that appeared first will leave first. Train yourself to notice the order in which they rose and clear them in that order, even if the newer one is closer to your cursor. Late in a good round a mole stays for only 0.6 seconds, so taking the nearer, newer mole first usually means the older one escapes and the combo resets."
+    },
+    {
+      "title": "Use two hands on a touchscreen",
+      "body": "The board registers a hit the moment a finger touches a hole, and it accepts touches from several fingers. Hold the device flat or prop it up and hover both thumbs or index fingers over the grid, splitting it into a left and right half. Travel time between holes drops to almost nothing, which matters once moles overlap. With a mouse, rest the cursor on the centre hole so every other hole is one short move away."
+    },
+    {
+      "title": "Watch for motion, not for moles",
+      "body": "Fix your gaze on the centre hole and let peripheral vision cover the rest. The eye picks up movement at the edge of vision faster than it can shift focus and identify a shape. Since every rising object in this version is a valid target, you never need to confirm what it is. React to any upward movement immediately, and bring your gaze back to the centre after each hit instead of following your hand."
+    }
+  ],
+  "mistakes": [
+    "Waiting to see the whole mole before hitting. A mole counts as hittable as soon as it starts to rise, so strike at the first sign of movement.",
+    "Staring at the hole you just hit. The next mole can come up in any of the nine holes, so return your eyes to the centre straight away.",
+    "Tapping carefully to avoid empty holes. Wrong taps cost nothing here, so when unsure, tap anyway; hesitation loses more points than a miss does.",
+    "Judging a round by the combo alone. Only the score counts points, and a long early combo at slow pace is worth less than a fast, slightly messy finish."
+  ],
+  "history": "Whack-a-Mole began as a coin-operated mechanical arcade game created in Japan in the mid-1970s, where it was known as Mogura Taiji. Players held a soft mallet and struck plastic moles that popped up through holes in a cabinet. The machine spread to arcades, fairgrounds and amusement parks around the world and became one of the best-known redemption games. Its name also entered everyday English as a description of a problem that keeps reappearing somewhere else each time it is dealt with. Digital versions replace the mallet with a click or tap; this version keeps the classic nine-hole layout and a timed round.",
+  "steps": [
+    "Press Play. The 30 second timer bar at the top starts to shrink and the nine holes are empty.",
+    "After about half a second the first mole rises from a random hole. Click or tap it before it sinks.",
+    "Each mole you hit adds 1 point to the score shown at the top left. Empty holes do nothing when tapped.",
+    "Hit moles one after another without letting any escape to build the combo counter, which appears from the second hit.",
+    "As your score grows, moles stay up for less time and new ones arrive sooner, often two or three together.",
+    "When the timer bar is empty the round stops. The Time's Up panel shows your score and best combo, with a Play Again button."
+  ],
+  "tips": [
+    "Play a first round only to learn the rhythm, without worrying about the score, then try to beat that number.",
+    "Turn the sound on if you can; the short tone on every hit confirms a point without looking at the score.",
+    "On a small phone screen, turn the device so the whole grid is comfortably within reach of your fingers."
+  ],
+  "controls": [
+    "Mouse: click a hole while its mole is up to hit it.",
+    "Touch: tap a hole while its mole is up; several fingers can be used at the same time.",
+    "There are no keyboard controls. Play and Play Again are pressed with a click or a tap."
+  ]
+}

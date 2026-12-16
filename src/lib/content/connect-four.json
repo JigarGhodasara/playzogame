@@ -1,0 +1,73 @@
+{
+  "desc": [
+    "Connect Four is a two-player strategy game played on an upright grid with 7 columns and 6 rows. Players take turns dropping discs into a column, and each disc falls to the lowest empty slot. The first player to line up four of their own discs wins.",
+    "Our version is for two people sharing one screen. Player 1 has the red discs and always moves first, and Player 2 has the yellow discs. There is no computer opponent, so you need a second person, or you can play both sides yourself to practise.",
+    "To move, click or tap anywhere in a column. On a computer, a preview disc in the current player's colour appears above the column you are pointing at. A full column accepts no more discs. The bar above the board shows whose turn it is.",
+    "A line of four can run horizontally, vertically or along either diagonal, and the four winning discs are highlighted when it happens. If all 42 slots fill with no line, the game is declared a draw. The New Game button clears the board at any time. A game seldom lasts more than a few minutes, and it suits anyone who enjoys short tactical contests."
+  ],
+  "faq": [
+    {
+      "q": "Who moves first in Connect Four?",
+      "a": "Player 1, with the red discs, starts every game in this version, and the New Game button does not switch the order. Moving first is a real advantage, so if you play several games against a friend, swap seats between games so each of you takes a turn as Player 1."
+    },
+    {
+      "q": "Can I play against the computer?",
+      "a": "No. This version is a pass-and-play game for two people on the same device, and both players use the same mouse or touch screen. The turn indicator above the board changes colour and text after each disc, so it is always clear who should move next."
+    },
+    {
+      "q": "What happens when the board is full?",
+      "a": "If the last of the 42 slots is filled and neither player has four in a row, the game shows a draw message and no further discs can be dropped. Draws are fairly rare between beginners, but they become more common when both players defend carefully."
+    },
+    {
+      "q": "Do diagonal lines count?",
+      "a": "Yes. Four discs of one colour in a straight line win in any of four directions: across a row, up a column, or along a rising or falling diagonal. Diagonals are the lines most often overlooked, because they depend on discs of both colours underneath to form their steps."
+    },
+    {
+      "q": "Is there a score or a way to undo a move?",
+      "a": "Neither. The game announces the winner of each round but keeps no running tally, so track a match score yourselves if you want one. A dropped disc cannot be taken back, and tapping a column commits the move at once, so decide before you touch the board."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Count the lines through each slot",
+      "body": "The board contains 69 possible lines of four, and they are not shared equally between slots. A disc in the middle column can take part in lines running in every direction, while a disc in an edge column can only extend one way horizontally. In the opening, prefer the middle column and the two next to it. An early disc at the edge has little influence on the rest of the game."
+    },
+    {
+      "title": "Check the slot above your move",
+      "body": "Every disc you drop makes the slot directly above it playable. Before moving, ask what your opponent could do with that new slot. If it would complete their line, your move hands them the game. The same idea works in attack: when you have a winning slot that cannot be reached yet, avoid playing beneath it yourself and wait until your opponent has no other safe column and must fill the supporting slot for you."
+    },
+    {
+      "title": "Build two threats at once",
+      "body": "A single open three is simply blocked. Games are usually won by a move that creates two winning slots at the same time, since only one can be covered. A common pattern is a three in a row on the bottom row with both ends empty. Another is a pair of winning slots stacked one directly above the other in the same column: when the opponent blocks the lower one, their disc gives you the upper one."
+    },
+    {
+      "title": "Use row parity in long games",
+      "body": "When the board fills without an early win, the result often depends on who is forced to play under a threat. If the columns fill in turn, Player 1 tends to end up with the slots in the first, third and fifth rows counted from the bottom, and Player 2 with the second, fourth and sixth. As red, try to create your unreachable threats on odd rows. As yellow, aim for even rows."
+    }
+  ],
+  "mistakes": [
+    "Looking only at your own lines. Before each move, check every column for a slot that would give the opponent four, and block it first.",
+    "Blocking a three without looking above the block. Your disc may make the next slot up playable, and that slot may be the one your opponent needed.",
+    "Filling the edge columns early. Discs there join few lines, so use the first moves to take central slots and leave the edges for later.",
+    "Checking rows and columns but not diagonals. Trace both diagonal directions from the slot you plan to use, and from the slot above it."
+  ],
+  "history": "Dropping pieces into a vertical frame to make a line is an old idea, and several similar games existed before the modern one. The version with a 7 by 6 grid became widely known after it went on sale as a boxed game in 1974, and it has been a common family game since. It has also been studied closely by mathematicians and programmers. In 1988 the game was solved by computer analysis, carried out independently by James Allen and Victor Allis. Their work showed that the first player can always force a win with perfect play by starting in the middle column.",
+  "steps": [
+    "The board is ready as soon as the game loads. Player 1 has the red discs and takes the first turn.",
+    "Click or tap any column that is not full. Your disc falls to the lowest empty slot in that column.",
+    "The turn bar above the board switches to Player 2, who drops a yellow disc in the same way.",
+    "Keep taking turns. A column that already holds six discs is full and ignores further clicks.",
+    "The first player with four discs in a row, column or diagonal wins, and those four discs are highlighted.",
+    "If all 42 slots fill with no line of four, the game is a draw. Press New Game to clear the board."
+  ],
+  "tips": [
+    "Before every move, look for three of the opponent's discs in a line with an empty, reachable slot beside them.",
+    "Agree before you start who is Player 1, and swap after each game, because red always moves first.",
+    "Say your intended column aloud before tapping, since a dropped disc cannot be taken back in this version."
+  ],
+  "controls": [
+    "Mouse: click anywhere in a column to drop a disc. Hovering shows a preview disc above that column.",
+    "Touch: tap a column to drop a disc.",
+    "Button: New Game clears the board at any time and gives the first turn to Player 1."
+  ]
+}

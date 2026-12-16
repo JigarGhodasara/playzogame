@@ -1,0 +1,73 @@
+{
+  "desc": [
+    "Pong is a two-paddle ball game modelled on table tennis and one of the earliest video game designs. In this version you control the left paddle and the computer controls the right. The ball bounces off the top and bottom walls, and a point is scored whenever it gets past a paddle and leaves the court.",
+    "A match is played to 5 points. After each point the ball restarts from the centre at its slowest speed and travels toward the player who just scored, at a random angle. The very first serve goes toward the computer.",
+    "Every paddle hit makes the ball about 5 percent faster, up to a fixed top speed, so long rallies become steadily harder. Where the ball meets the paddle matters: a hit above centre pushes the ball upward, a hit below centre pushes it downward, and a hit in the middle leaves its angle unchanged.",
+    "Move the paddle with the up and down arrow keys or W and S, or drag a finger up and down on the court. There is one difficulty setting and no two-player mode. The computer follows the ball at a limited speed, so it can be beaten with well-placed angled shots, which makes the game a good first lesson in timing and positioning."
+  ],
+  "faq": [
+    {
+      "q": "How many points do I need to win at Pong?",
+      "a": "The first side to reach 5 points wins the match, and there is no need to win by two. Scores are shown above the court and in large figures on the court itself. When the match ends, press Play Again to reset both scores to zero."
+    },
+    {
+      "q": "Who gets the serve after a point?",
+      "a": "The ball always restarts in the centre and moves toward the side that just scored, so the scorer must make the next return. The serve is slow and its vertical angle is random, which gives the receiver time to get in position before the rally speeds up."
+    },
+    {
+      "q": "Why does the ball keep getting faster?",
+      "a": "Each contact with either paddle multiplies the ball's horizontal speed by 1.05. After ten hits it is moving about 60 percent faster than at the serve. Total speed is capped at about three times the serve speed, and it returns to the slowest setting after every point."
+    },
+    {
+      "q": "How do I change the angle of my shot?",
+      "a": "The angle depends on where the ball strikes your paddle. Contact near the top edge adds upward movement and contact near the bottom edge adds downward movement, with a stronger effect the farther from centre you hit. Moving the paddle at the moment of contact adds no spin."
+    },
+    {
+      "q": "How does the computer opponent play?",
+      "a": "The computer moves its paddle toward the ball's current height at a fixed speed and does not predict bounces. It returns flat, slow shots reliably. It loses points when the ball is moving up or down faster than its paddle can travel, which happens on steep angled shots."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Build a steep angle over two or three hits",
+      "body": "The computer's paddle has a fixed top speed, and one edge hit rarely makes the ball steep enough to outrun it. The effect adds up, though. If the ball arrives travelling downward, meet it with the lower part of your paddle to add more downward speed; if it arrives travelling upward, use the upper part. Two or three returns that each strengthen the existing direction usually produce a shot the computer cannot reach."
+    },
+    {
+      "title": "Use the walls to hide the landing point",
+      "body": "A steep shot that bounces off the top or bottom wall near the computer's end reverses its vertical direction late. Because the computer chases the ball's present position instead of its future one, it is still moving the wrong way when the bounce happens and must turn back. Aim angled shots so the wall bounce comes in the last third of the court, leaving the computer the least possible time to recover."
+    },
+    {
+      "title": "Flatten the ball when you are in trouble",
+      "body": "Angles work against you as well. When the computer returns a steep ball, hitting it off centre in the same direction makes the next exchange even wilder. To calm a rally, strike with the opposite half of the paddle: meet a ball that is travelling upward with the lower half. This reduces its vertical speed and gives you a flatter, more predictable return while you reset your position near the middle."
+    },
+    {
+      "title": "Position early from the first bounce",
+      "body": "At top speed the ball crosses the court in well under a second, so reacting late is not an option on a keyboard, where the paddle moves at a fixed rate. Read the angle as soon as the ball leaves the computer's paddle, note whether it will hit a wall first, and start moving at once. Touch control has no speed limit, so on a phone you can correct later, but early movement still gives cleaner edge hits."
+    }
+  ],
+  "mistakes": [
+    "Returning every ball with the centre of the paddle. Flat shots are exactly what the computer handles best; use the outer thirds of the paddle to create angles.",
+    "Staying at the top or bottom after a save. The next ball may go to the far side, so move back toward the middle while the ball travels away.",
+    "Relaxing after scoring. The serve comes straight back to the scorer, so be ready for it immediately, although it is the slowest ball of the rally.",
+    "Following the ball with your eyes only as it nears your paddle. Judge the path when it leaves the far side, including any wall bounce, and move before it crosses the centre line."
+  ],
+  "history": "Electronic tennis games date back to 1958, when the physicist William Higinbotham built Tennis for Two, shown on an oscilloscope at a research laboratory open day. In 1972 a table tennis game was included with the first home video game console, and in the same year Pong appeared as a coin-operated arcade machine. Pong became the first video game to achieve wide commercial success, and it led to a wave of home versions and imitations during the 1970s. Its design of two paddles, one ball and a score to reach remains a standard first project for people learning to program games; this version adds touch control and a computer opponent.",
+  "steps": [
+    "Press Play. Your paddle is on the left, the computer's is on the right, and both scores start at 0.",
+    "The first ball leaves the centre toward the computer. Move your paddle up or down to meet each ball that comes back.",
+    "The ball bounces off the top and bottom walls and gets slightly faster with every paddle hit.",
+    "You score 1 point when the ball passes the computer's paddle and leaves the court; the computer scores when it passes yours.",
+    "After each point the ball restarts slowly from the centre and travels toward whoever just scored.",
+    "The first side to reach 5 points wins. A panel shows You Win or CPU Wins, with a Play Again button."
+  ],
+  "tips": [
+    "Make small paddle movements in your first matches; large swings often carry the paddle past the ball.",
+    "Listen for the higher tone of a paddle hit and the lower tone of a wall bounce to follow fast rallies.",
+    "Count the score as you play, because one point at 4 to 4 decides the whole match."
+  ],
+  "controls": [
+    "Keyboard: up and down arrow keys, or W and S, move your paddle while held.",
+    "Touch: drag a finger up or down on the court and the paddle moves the same distance.",
+    "Play and Play Again are pressed with a click or a tap; the paddle cannot be moved with the mouse."
+  ]
+}

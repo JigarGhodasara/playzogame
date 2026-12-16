@@ -4,6 +4,7 @@ import { games, getGameBySlug } from "@/lib/games";
 import GameContent from "@/components/GameContent";
 import { getGuide } from "@/lib/guides";
 import { getCategoriesForGame, getRelatedGames } from "@/lib/categories";
+import { getExtra } from "@/lib/extra";
 
 export function generateStaticParams() {
   return games.map((g) => ({ slug: g.slug }));
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const game = getGameBySlug(slug);
   if (!game) return { title: "PlayzoGame" };
-  const desc = game.desc[0].replace(/<[^>]*>/g, "");
+  const desc = (getExtra(slug)?.desc ?? game.desc)[0].replace(/<[^>]*>/g, "");
   return {
     title: `Play ${game.name} Online Free - No Download`,
     description: `${game.name} game online free on PlayzoGame — play instantly with no download and no login. ${desc} Works in your browser on PC and mobile!`,
@@ -49,8 +50,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function GamePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const game = getGameBySlug(slug);
-  if (!game) notFound();
+  const base = getGameBySlug(slug);
+  if (!base) notFound();
+  const extra = getExtra(slug);
+  const game = extra ? { ...base, desc: extra.desc } : base;
 
   const related = getRelatedGames(game.id, game.tags);
   const guide = getGuide(game.slug);
@@ -64,6 +67,7 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
       guide={guide ? { steps: guide.steps, controls: guide.controls } : undefined}
       categories={gameCategories}
       allSlugs={games.map((g) => g.slug)}
+      faq={extra?.faq}
     />
   );
 }

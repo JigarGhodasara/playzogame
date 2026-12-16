@@ -1,0 +1,73 @@
+{
+  "desc": [
+    "Ludo is a race board game for two to four players in which each side moves four tokens around a cross-shaped track and into a home column, with every move decided by a single die. The first player to bring all four tokens home wins.",
+    "In our version you always play Blue against computer opponents. The four-player board adds Red, Green and Yellow; the two-player board puts you against Green, which starts on the opposite side of the track. You roll first in every game.",
+    "A token needs a six to leave the yard, then needs 56 more steps to finish: a lap of the track, five squares up its home column and a final step into the centre, which requires an exact roll. Landing on a single rival token sends it back to its yard, except on the eight star squares, which are safe for everybody. Rolling a six, capturing a token or bringing a token home each earn another roll, but a third six in a row cancels the turn.",
+    "Press ROLL, click the die, or use Space or Enter, then tap one of the highlighted tokens. When only one move is possible it is played automatically. The game suits families and anyone who likes a mix of luck and simple planning."
+  ],
+  "faq": [
+    {
+      "q": "What happens if I roll three sixes in a row?",
+      "a": "The third six is not played and your turn ends at once, passing the die to the next player. The first two sixes still count, and you move for each of them as normal. The count of sixes starts again from zero on your next turn."
+    },
+    {
+      "q": "Which squares are safe from capture?",
+      "a": "Eight squares marked with a star: the coloured starting square in front of each yard and one further star on each arm of the board, eight squares past each start. Tokens of different colours can share a star square. Your home column is also safe, since rivals cannot enter it."
+    },
+    {
+      "q": "Can two tokens on the same square be captured?",
+      "a": "No. A capture only happens when exactly one rival token stands on an unstarred square. If two or more rival tokens are there, your token simply lands beside them and nobody is sent back. Unlike some house rules, a pair does not block other tokens from passing."
+    },
+    {
+      "q": "Do I need an exact roll to get a token home?",
+      "a": "Yes. A token that is three steps from the centre can only move with a 1, 2 or 3. If the roll is higher, that token cannot move and you must move another one. If no token can use the roll, the turn passes, unless you rolled a six."
+    },
+    {
+      "q": "How does the computer choose its moves?",
+      "a": "It scores every legal move and takes the best. Capturing comes first, then bringing a token home, then leaving the yard. It also prefers to move a token that a rival could reach with one roll, likes star squares, and avoids stopping within six squares in front of a rival."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Count the six squares behind you",
+      "body": "A token is in danger only when a rival stands one to six squares behind it on the track. Before you choose a move, look at where each option would stop and count back six squares. A square with no rival in that range is safe for at least one round, even without a star. The computer applies exactly this test, so it will usually take any capture you leave open."
+    },
+    {
+      "title": "Spend extra rolls wisely",
+      "body": "A capture or a token reaching home gives another roll, just like a six. This makes a capture worth more than the distance the rival loses: you also move again immediately. When you have the choice between capturing with a token and advancing a different token further, the capture is almost always right. A token that needs an exact 2 to reach home is also a likely source of a bonus roll later."
+    },
+    {
+      "title": "Know when to use a six on the track",
+      "body": "A six does not have to release a new token. With two tokens already out and one of them threatened, moving it six squares to safety can be better than starting a third. As a rough guide, bring a new token out when none of your tokens is threatened and you have fewer than two on the track. Your own start square has a star, so a new token is safe there."
+    },
+    {
+      "title": "Adjust to the board size",
+      "body": "On the two-player board Green starts 26 squares away, exactly half the track. Your tokens meet Green's twice per lap, near its start and near yours, so the middle stretches are quiet and you can advance quickly there. With four players there is a rival start square every 13 squares, and fresh tokens can appear behind you whenever someone rolls a six. Stop on stars more often in that mode."
+    }
+  ],
+  "mistakes": [
+    "Running a single token round the board while three stay in the yard. One capture then leaves you with nothing to move. Use early sixes to keep at least two tokens out.",
+    "Stopping one to six squares in front of a rival when another move was available. Count back from the landing square first and choose the spot no rival can reach in one roll.",
+    "Forgetting the exact-roll rule near the centre. A token parked one step from home needs a 1. Keep another token on the track so higher rolls are not wasted.",
+    "Leaving a star square just to gain a few squares. If a rival sits close behind, wait on the star and move a different token until the danger has passed."
+  ],
+  "history": "Ludo descends from pachisi, a cross-and-circle race game that has been played in India for many centuries, traditionally on a cloth board with cowrie shells thrown in place of dice. A simplified form using a single cubic die and a square board was patented in England in 1896 under the name Ludo, from the Latin for \"I play\". Closely related games spread to many countries under other names, each with small rule differences about blocks, safe squares and bonus throws. This version uses a common modern rule set: a six to start, eight safe squares, an exact roll to finish and a bonus roll for captures.",
+  "steps": [
+    "On the start screen choose 2 PLAYERS or 4 PLAYERS and press PLAY. You are Blue and the other colours are played by the computer.",
+    "You roll first. Press ROLL or tap the die. A six is needed to move a token from your yard to your start square.",
+    "If more than one token can move, tap one of the glowing tokens. A single possible move is played for you.",
+    "Landing on a lone rival token on a square without a star sends it back to its yard. Star squares are safe.",
+    "A six, a capture or a token reaching home gives you another roll. Three sixes in a row end the turn.",
+    "Tokens enter the centre only with an exact roll. The first player with all four tokens home wins, then PLAY AGAIN appears."
+  ],
+  "tips": [
+    "Read the message bar above the board after each roll, because it explains skipped turns, captures and lost turns in plain words.",
+    "When you are unsure which token to move, prefer the one that ends its move on a square marked with a star.",
+    "Try the 2 PLAYERS board first, where there is only one opponent to watch and the turns come round much faster."
+  ],
+  "controls": [
+    "Mouse or touch: click or tap the ROLL button, or the die itself, to roll.",
+    "Mouse or touch: click or tap a glowing token on the board to move it by the rolled number.",
+    "Keyboard: Space or Enter rolls the die on your turn. Tokens are chosen with the mouse or by touch only."
+  ]
+}

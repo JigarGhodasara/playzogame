@@ -24,9 +24,10 @@ interface Props {
   guide?: { steps: string[]; controls: string[] };
   categories: { name: string; slug: string }[];
   allSlugs: string[];
+  faq?: { q: string; a: string }[];
 }
 
-export default function GameContent({ game, relatedGames, otherGames, guide, categories, allSlugs }: Props) {
+export default function GameContent({ game, relatedGames, otherGames, guide, categories, allSlugs, faq = [] }: Props) {
   const [playing, setPlaying] = useState(false);
   const [best, setBest] = useState(0);
   const [newBest, setNewBest] = useState(false);
@@ -281,45 +282,41 @@ export default function GameContent({ game, relatedGames, otherGames, guide, cat
         </div>
 
         {/* FAQ Section */}
-        <div className="mb-10">
-          <h2 className="text-[1.3rem] font-black uppercase mb-5" style={{ letterSpacing: "0.04em" }}>
-            FREQUENTLY ASKED QUESTIONS
-          </h2>
-          {[
-            { q: `HOW TO PLAY ${game.name.toUpperCase()} ONLINE FOR FREE?`, a: `You can play ${game.name} online for free on PlayzoGame. Simply click the "Start Game" button above — no download or signup required. The game runs directly in your browser on any device.` },
-            { q: `IS ${game.name.toUpperCase()} FREE TO PLAY?`, a: `Yes! ${game.name} is completely free to play on PlayzoGame. There are no hidden charges, no in-app purchases, and no subscriptions. Just visit our website and start playing instantly.` },
-            { q: `CAN I PLAY ${game.name.toUpperCase()} ON MY PHONE?`, a: `Absolutely! ${game.name} on PlayzoGame is fully responsive and works on all devices — smartphones, tablets, laptops, and desktops. No app download needed.` },
-            { q: `DO I NEED TO DOWNLOAD ${game.name.toUpperCase()}?`, a: `No download is needed. ${game.name} is an HTML5 browser game that runs directly in your web browser. Just open the page and play instantly.` },
-          ].map((faq, i) => (
-            <div
-              key={i}
-              className="rounded-lg p-4 mb-3"
-              style={{ background: "var(--card)", border: "1px solid var(--border)" }}
-            >
-              <h3 className="text-[0.85rem] font-bold uppercase mb-2" style={{ color: "var(--fg)", letterSpacing: "0.03em" }}>
-                {faq.q}
-              </h3>
-              <p className="text-[0.85rem] leading-relaxed" style={{ color: "var(--fg-muted)" }}>
-                {faq.a}
-              </p>
-            </div>
-          ))}
-        </div>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: [
-                { "@type": "Question", name: `How to play ${game.name} online for free?`, acceptedAnswer: { "@type": "Answer", text: `You can play ${game.name} online for free on PlayzoGame. Simply click the "Start Game" button — no download or signup required. The game runs directly in your browser on any device.` } },
-                { "@type": "Question", name: `Is ${game.name} free to play?`, acceptedAnswer: { "@type": "Answer", text: `Yes! ${game.name} is completely free to play on PlayzoGame. There are no hidden charges, no in-app purchases, and no subscriptions.` } },
-                { "@type": "Question", name: `Can I play ${game.name} on my phone?`, acceptedAnswer: { "@type": "Answer", text: `Absolutely! ${game.name} on PlayzoGame is fully responsive and works on all devices — smartphones, tablets, laptops, and desktops. No app download needed.` } },
-                { "@type": "Question", name: `Do I need to download ${game.name}?`, acceptedAnswer: { "@type": "Answer", text: `No download is needed. ${game.name} is an HTML5 browser game that runs directly in your web browser. Just open the page and play instantly.` } },
-              ],
-            }),
-          }}
-        />
+        {faq.length > 0 && (
+          <div className="mb-10">
+            <h2 className="text-[1.3rem] font-black uppercase mb-5" style={{ letterSpacing: "0.04em" }}>
+              {game.name.toUpperCase()} — QUESTIONS & ANSWERS
+            </h2>
+            {faq.map((f, i) => (
+              <div
+                key={i}
+                className="rounded-lg p-4 mb-3"
+                style={{ background: "var(--card)", border: "1px solid var(--border)" }}
+              >
+                <h3 className="text-[0.85rem] font-bold uppercase mb-2" style={{ color: "var(--fg)", letterSpacing: "0.03em" }}>
+                  {f.q}
+                </h3>
+                <p className="text-[0.9rem] leading-relaxed" style={{ color: "var(--fg-muted)" }}>
+                  {f.a}
+                </p>
+              </div>
+            ))}
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: faq.map((f) => ({
+                    "@type": "Question",
+                    name: f.q,
+                    acceptedAnswer: { "@type": "Answer", text: f.a },
+                  })),
+                }),
+              }}
+            />
+          </div>
+        )}
       </div>
 
       {/* How to Play & Blog CTAs */}

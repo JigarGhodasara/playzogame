@@ -1,0 +1,73 @@
+{
+  "desc": [
+    "Color Match is a concentration game built on a well-known psychology test. A colour name appears in the middle of the screen, printed in a different colour from the one it spells, and you must pick the colour of the ink and ignore the word. If the word BLUE is shown in green, the correct answer is green.",
+    "Six colours are used: red, blue, green, yellow, purple and pink. All six appear as labelled buttons below the word and are shuffled into new positions every round. The word and its ink never match, so the word itself is always a wrong answer.",
+    "You have 6 seconds for each word, shown by a line running around the word box that turns pink for the final 3 seconds. A correct answer scores 1 point, or 2 points if given in under 1.5 seconds, or 3 points in under 1 second. One wrong answer or one timeout ends the game.",
+    "Play is by mouse click or tap only. The game keeps a streak count and the best score of your current session. It suits players who enjoy short mental challenges, and it is a practical way to exercise selective attention for a few minutes."
+  ],
+  "faq": [
+    {
+      "q": "Do I choose the word or the colour it is printed in?",
+      "a": "Always choose the colour the letters are printed in. The meaning of the word is a deliberate distraction. For example, if you see the word PINK drawn in yellow letters, press the yellow button. Pressing the pink button would end the game immediately."
+    },
+    {
+      "q": "How do the speed bonuses work in Color Match?",
+      "a": "Every correct answer earns 1 point. If you answer within 1.5 seconds of the word appearing you receive 2 points, shown as QUICK, and within 1 second you receive 3 points, shown as FAST. The bonus depends only on your reaction time, not on your streak."
+    },
+    {
+      "q": "Does the time limit get shorter as I score more?",
+      "a": "No. Each round always allows the full 6 seconds, whatever your score. The difficulty comes from keeping your concentration over a long run, and from the temptation to answer faster for bonus points, which raises the chance of reading the word by mistake."
+    },
+    {
+      "q": "What happens if I make one mistake?",
+      "a": "The game ends at once. There are no lives and no second chances: a wrong button or a timer that runs out both stop the run and show your final score and streak. Press Play Again to start a new run from zero points."
+    },
+    {
+      "q": "Why is this harder than it sounds?",
+      "a": "Reading is automatic for a fluent reader, so the brain processes the word before it finishes naming the ink colour. The two answers compete, and suppressing the word takes effort and time. Psychologists call this interference the Stroop effect, and the game is built to trigger it."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Stop the word from being read",
+      "body": "The interference is weaker when the letters are harder to read. Relax your focus slightly so the word becomes a soft patch of colour, or look at the lower edge of the box instead of the centre of the word. Some players watch only the first letter. Each method gives your eyes the colour without handing your reading system a clean word to process, and with practice it becomes your default way of looking at the screen."
+    },
+    {
+      "title": "Match colour to colour, not name to name",
+      "body": "Each button is filled with its own colour as well as labelled with its name. If you name the ink in your head and then search the labels, you add two reading steps where errors can enter. Instead, hold the ink colour visually and look for the button with the same fill. The buttons move every round, so memorising positions does not work; a fast visual sweep of the six fills does."
+    },
+    {
+      "title": "Decide how much speed is worth the risk",
+      "body": "A sub-second answer is worth three ordinary ones, but an error wipes out the whole run. Work out your own break-even point: if rushing makes you fail roughly one round in twenty, a steady pace of about 1.2 seconds, which still earns 2 points each time, will usually produce a higher total. Aim for the QUICK bonus as your standard rhythm and treat FAST as a bonus that comes naturally when the button happens to be near."
+    },
+    {
+      "title": "Slow down for similar shades",
+      "body": "Most errors that are not caused by the word come from colours that sit close together. Purple and pink are the nearest pair in this palette, and red and pink can also blur at a glance, especially on a dim screen. When the ink is one of these, spend an extra half second comparing it with the two candidate buttons. You have 6 seconds, and losing a bonus point costs far less than ending the run."
+    }
+  ],
+  "mistakes": [
+    "Reading the word aloud in your head. Once you have said it, the wrong answer is primed; name only the ink colour, or do not name anything.",
+    "Expecting buttons to stay in place. They are reshuffled every round, so a finger hovering over the last correct position will often press a wrong colour.",
+    "Speeding up as the streak grows. The timer never shortens, so the pressure is self-made; keep the same pace at 40 points as at 4.",
+    "Treating the pink timer as an emergency. It changes colour with 3 full seconds remaining, which is still plenty of time for a careful answer."
+  ],
+  "history": "The game is based on the Stroop effect, named after the American psychologist John Ridley Stroop, who published his experiments on it in 1935. He showed that people take longer to name the ink colour of a word when the word spells a different colour than when the two agree. The Stroop test became one of the most widely used tasks in experimental psychology and is still used to study attention and processing speed. In the 2000s, brain training video games brought timed colour and word tasks to a general audience, and they have been a common casual game format ever since.",
+  "steps": [
+    "Press Play on the start screen. A colour name appears in the box, printed in a different colour.",
+    "Look at the colour of the letters, not at what the word says, and find that colour among the six buttons.",
+    "Click or tap the matching button within 6 seconds. The line around the box shows the time left and turns pink at 3 seconds.",
+    "A correct answer scores 1 point, 2 points if given within 1.5 seconds, or 3 points within 1 second.",
+    "A new word appears immediately after each correct answer and the six buttons are shuffled into new positions.",
+    "The game ends on the first wrong button or when the timer runs out. The Game Over panel shows your score and a Play Again button."
+  ],
+  "tips": [
+    "Read the instruction line under the box before your first run; it reminds you that the displayed colour is the answer.",
+    "Raise your screen brightness a little, because the six colours are much easier to tell apart on a bright display.",
+    "Take a short pause between runs. Concentration fades quickly in this task and fresh attention prevents careless errors."
+  ],
+  "controls": [
+    "Mouse: click one of the six colour buttons to answer.",
+    "Touch: tap one of the six colour buttons to answer.",
+    "There are no keyboard controls. Play and Play Again are pressed with a click or a tap."
+  ]
+}

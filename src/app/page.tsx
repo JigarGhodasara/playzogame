@@ -128,6 +128,21 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      <div className="max-w-[800px] mx-auto" style={{ padding: "0 max(16px, env(safe-area-inset-left, 0px)) 56px" }}>
+        <h2 className="text-[1.1rem] font-black uppercase mb-4" style={{ letterSpacing: "0.06em" }}>
+          ABOUT PLAYZOGAME
+        </h2>
+        <p className="text-[0.95rem] leading-[1.8] mb-4" style={{ color: "var(--fg-muted)" }}>
+          PlayzoGame is a small collection of {games.length} browser games that we build and maintain ourselves. Every game on this page was written for the site, opens in a few seconds and plays the same way on a phone, a tablet or a computer. There is nothing to install and no account to create.
+        </p>
+        <p className="text-[0.95rem] leading-[1.8] mb-4" style={{ color: "var(--fg-muted)" }}>
+          The collection covers four broad kinds of game. Board games such as Chess, Checkers, Ludo and Carrom can be played against the computer or with a friend on the same device. Puzzles such as Sudoku, 2048, Mahjong and Word Search come with several difficulty levels. Arcade games such as Snake, Tetris and Breakout keep your best score in the browser. Quick games such as Whack-a-Mole and Color Match fit into a two-minute break.
+        </p>
+        <p className="text-[0.95rem] leading-[1.8]" style={{ color: "var(--fg-muted)" }}>
+          Each game has its own <Link href="/how-to-play" style={{ color: "var(--accent)", fontWeight: 700 }}>how-to-play guide</Link> with the rules of our version, the controls, strategy and common mistakes. The Daily Challenge at the top of this page picks a different game every day and counts your streak, and the <Link href="/blog" style={{ color: "var(--accent)", fontWeight: 700 }}>blog</Link> has longer articles with tips for individual games.
+        </p>
+      </div>
     </>
   );
 }

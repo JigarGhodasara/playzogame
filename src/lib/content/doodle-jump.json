@@ -1,0 +1,74 @@
+{
+  "desc": [
+    "Doodle Jump is an endless vertical platform game. A small frog bounces automatically every time it lands on a platform, and your only job is to steer it left or right so that the next landing is always on something solid.",
+    "In our version the score is your height: one point for roughly every ten pixels climbed, plus 10 points for each gold star you touch. Stars hover above about a quarter of the solid platforms. A flash and a short jingle mark every 100 points.",
+    "There are two platform types. White platforms are solid and always give a full bounce. Peach platforms with cracks appear after the first screen, at a rate of about one in seven, and they crumble when you land on them without giving any bounce. The run ends when the frog drops below the bottom edge of the screen.",
+    "On a keyboard you steer with the left and right arrow keys or A and D. On a phone you can hold the two on-screen arrow buttons or tilt the device. The side walls are open, so leaving one edge brings you back on the other. Runs are short, which suits quick breaks and players who like chasing their own best score."
+  ],
+  "faq": [
+    {
+      "q": "How is the score calculated in Doodle Jump?",
+      "a": "Height is the main source of points: the counter rises by one for about every ten pixels the camera climbs, and it never goes down when you fall back a little. Each gold star adds a flat 10 points on top, which equals roughly 100 pixels of climbing."
+    },
+    {
+      "q": "What happens when I land on a cracked platform?",
+      "a": "It breaks into pieces and you keep falling as if nothing was there. Cracked platforms never give a bounce, not even once. You can pass up through them safely from below, so they only matter on the way down. They never carry a star."
+    },
+    {
+      "q": "Does the game get harder the higher I climb?",
+      "a": "Not in the way most jumping games do. The vertical distance between platforms stays in the same range for the whole run, and there are no enemies or moving platforms. The only change after the first screen is that cracked platforms start to appear among the solid ones."
+    },
+    {
+      "q": "Can I go off the side of the screen?",
+      "a": "Yes, and it is safe. The left and right edges are connected, so a frog that leaves on the right reappears on the left at the same height and speed. Only the bottom edge ends the run. Wrapping is often the shortest route to a platform near the opposite wall."
+    },
+    {
+      "q": "Is my best score saved between visits?",
+      "a": "The Best counter keeps the highest score of your current session and updates when a run ends with a new record. It is held in the page only, so reloading or closing the tab resets it to zero. Write it down if you want to compare over several days."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Steer during the fall, not the rise",
+      "body": "A bounce lasts just under a second, and the frog can only land while it is moving downwards. Use the first half of the jump to look at the next two platforms and the second half to line up. Sideways speed stops quickly when you release the key, so short taps near the top of the arc give small corrections, while holding the key crosses the whole screen in about one jump."
+    },
+    {
+      "title": "Use the wrap-around as a shortcut",
+      "body": "The playing field is only about five platforms wide, so a target near the opposite wall is usually closer through the edge than across the middle. If you are at the far right and the next platform sits at the far left, keep moving right. This also saves you from reversing direction in mid-air, which costs time because the frog first has to lose its sideways speed before it turns."
+    },
+    {
+      "title": "Read cracked platforms as gaps",
+      "body": "A peach platform does not hold you, so count it as empty space. The real question is whether the next white platform above it is within a single jump from where you stand, which is about a quarter of the screen height. If it looks too far, wait one bounce on your current platform and check whether a better angle or a lower white platform is available before committing."
+    },
+    {
+      "title": "Decide which stars are worth it",
+      "body": "A star is worth 10 points, the same as climbing about 100 pixels, so it roughly doubles the value of one jump. Stars sit just above solid platforms, slightly off centre, so you normally collect them on the way to a landing you wanted anyway. Skip a star that forces you to cross the screen and land on a platform you cannot see clearly."
+    }
+  ],
+  "mistakes": [
+    "Holding a direction key for the whole jump. The frog overshoots the platform and wraps to the other side. Tap briefly and release so the sideways speed fades before landing.",
+    "Aiming for a cracked peach platform because it is the closest one. It gives no bounce at all. Always pick the nearest white platform, even if it is further to the side.",
+    "Watching the frog instead of the platforms above it. Look one or two platforms ahead while rising, then glance back at the frog only for the final alignment before landing.",
+    "Dropping back down to collect a missed star. The screen never scrolls downwards, so platforms below the bottom edge are gone. Leave the star and keep climbing instead."
+  ],
+  "history": "Platform games built around climbing date back to the arcade machines of the early 1980s, where players jumped between ledges and ladders on a single screen. The endless vertical jumper is a later branch of that family. It became widely known in the late 2000s on smartphones, where tilting the handset was a natural way to steer and a short run fitted a spare minute. The genre keeps a simple formula: automatic bouncing, a screen that only scrolls upward, and a score based on height. This version follows that formula with a frog, solid and cracked platforms, and stars to collect.",
+  "steps": [
+    "Press Play on the start screen. The frog begins bouncing immediately and jumps again by itself every time it lands.",
+    "Steer left or right so that each fall ends on a white platform. White platforms always give a full bounce.",
+    "Avoid landing on peach platforms with cracks. They crumble under the frog and give no bounce, so you keep falling.",
+    "Touch the gold stars above some platforms. Each star adds 10 points to the score earned from the height you have climbed.",
+    "Use the open side walls when it helps. Leaving the screen on one side brings the frog back on the other side.",
+    "The run ends when the frog falls below the bottom of the screen. Press Play Again to start from zero."
+  ],
+  "tips": [
+    "Release the direction key a moment before landing, because the frog keeps drifting sideways for a short time after you let go.",
+    "On a phone, choose either tilting or the arrow buttons and stay with it, since mixing both makes steering harder to judge.",
+    "Land near the middle of a platform when you can, which leaves room for error on both sides at the next bounce."
+  ],
+  "controls": [
+    "Keyboard: hold the left or right arrow key, or A or D, to move the frog sideways.",
+    "Touch: hold the on-screen left or right arrow button below the playfield, shown on touch devices.",
+    "Tilt: lean a phone or tablet left or right by more than a few degrees to steer.",
+    "Jumping is automatic and there is no jump or pause key."
+  ]
+}

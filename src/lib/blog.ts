@@ -50,7 +50,7 @@ export const blogPosts: BlogPost[] = [
       "At PlayzoGame, we're proud to offer a growing collection of HTML5 games that showcase the best of what browser gaming has to offer. From classic arcade titles to modern puzzle games, every game on our platform is built with HTML5 for the best possible experience.",
       "The future of casual gaming is in the browser, and it's already here.",
     ],
-    date: "2026-11-28",
+    date: "2026-12-08",
     tags: ["HTML5", "TECHNOLOGY", "GAMING TRENDS"],
   },
   {
@@ -74,7 +74,7 @@ export const blogPosts: BlogPost[] = [
       "Research suggests that regularly engaging with puzzle games can help maintain cognitive function. While they're not a cure-all, puzzle games provide enjoyable mental exercise that keeps your brain active and engaged.",
       "Ready to give your brain a workout? All five games are free to play on PlayzoGame — no downloads or sign-ups required!",
     ],
-    date: "2026-11-25",
+    date: "2026-12-07",
     tags: ["PUZZLE GAMES", "BRAIN GAMES", "TIPS"],
   },
   {
@@ -97,7 +97,7 @@ export const blogPosts: BlogPost[] = [
       "The beauty of classic arcade games is their timeless gameplay. The core mechanics that made Pong fun in 1972 still make it fun in 2026. That's why we've brought these classics to PlayzoGame — reimagined with modern visuals while keeping the gameplay that made them legendary.",
       "Play these timeless classics for free on PlayzoGame and experience the games that started it all!",
     ],
-    date: "2026-11-20",
+    date: "2026-12-05",
     tags: ["GAMING HISTORY", "ARCADE GAMES", "CLASSIC GAMES"],
   },
   {
@@ -122,7 +122,7 @@ export const blogPosts: BlogPost[] = [
       "Try fullscreen mode — Most browser games look and play better in fullscreen. Press F11 or use the game's fullscreen button for an immersive experience.",
       "PlayzoGame offers 30 free games that you can play instantly. Visit www.playzogame.com and start playing now!",
     ],
-    date: "2026-11-15",
+    date: "2026-12-03",
     tags: ["HOW TO", "FREE GAMES", "TIPS"],
   },
   {
@@ -163,7 +163,7 @@ export const blogPosts: BlogPost[] = [
       "<strong>7. Snake</strong> — Guide your snake, eat food, and grow longer without crashing. It's endlessly replayable and each run is a fresh challenge.",
       "Head over to PlayzoGame and play any of these games instantly — no sign-up required!",
     ],
-    date: "2026-11-30",
+    date: "2026-12-09",
     tags: ["CASUAL GAMES", "QUICK GAMES", "TIPS"],
   },
   {
@@ -183,7 +183,7 @@ export const blogPosts: BlogPost[] = [
       "What makes these games special is that they teach chess-like thinking — anticipating your opponent's moves, controlling key positions, and planning several steps ahead — without the steep learning curve of chess.",
       "Play all these strategy games for free on PlayzoGame. No downloads, no sign-ups — just pure strategic fun!",
     ],
-    date: "2026-11-22",
+    date: "2026-12-06",
     tags: ["STRATEGY GAMES", "BOARD GAMES", "FREE GAMES"],
   },
   {
@@ -204,7 +204,7 @@ export const blogPosts: BlogPost[] = [
       "Play for 15-20 minutes daily for best improvement. Warm up with slower games before moving to fast-paced ones. Track your high scores to measure progress over time.",
       "Start training your reflexes today on PlayzoGame — all games are free and work on any device!",
     ],
-    date: "2026-11-18",
+    date: "2026-12-04",
     tags: ["REFLEXES", "BRAIN GAMES", "TIPS"],
   },
   {

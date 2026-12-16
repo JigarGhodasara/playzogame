@@ -1,0 +1,74 @@
+{
+  "desc": [
+    "Space Invaders is a fixed-screen shooting game in which a formation of aliens marches from side to side and steps closer to your ship each time it reaches a wall. You slide along the bottom of the screen and shoot upward to clear the formation before it arrives.",
+    "Our version uses 40 aliens per wave, in five rows of eight. Rows are worth more the higher they are: 10 points for the bottom row, then 20, 30, 40 and 50 for the top row, so a full wave is worth 1,200 points. You start with three lives and there is no way to earn more.",
+    "Three shields stand between you and the aliens. Every shield block absorbs three hits before it disappears, and it takes damage from your own shots as well as from enemy fire. The shields are rebuilt at the start of each wave. The game ends when you lose your last life or when any alien descends to the height of your ship.",
+    "On a keyboard, move with the arrow keys or A and D and fire with Space. On a touch screen, use the left, right and fire buttons, or drag on the playfield to move and tap it to shoot. It suits players who enjoy pattern reading and steady aim more than fast reflexes alone."
+  ],
+  "faq": [
+    {
+      "q": "How many points is each alien worth?",
+      "a": "It depends on the row. Aliens in the top row score 50 points, the second row 40, the third 30, the fourth 20 and the bottom row 10. The value does not change with the wave number, so every completely cleared wave adds exactly 1,200 points to your total."
+    },
+    {
+      "q": "Why can I not fire more quickly?",
+      "a": "Only three of your shots can be on screen at the same time. A new shot becomes available as soon as an earlier one hits an alien, hits a shield or leaves the top of the screen. Shots at nearby targets therefore reload faster than shots at the far top row."
+    },
+    {
+      "q": "What changes from one wave to the next?",
+      "a": "The formation starts each new wave marching faster, down to a minimum step time reached around wave eight, and the aliens shoot more often with every wave without a limit. Your score and remaining lives carry over, lives are not refilled, and all three shields return at full strength."
+    },
+    {
+      "q": "Why do the aliens speed up during a wave?",
+      "a": "The time between steps shrinks slightly each time an alien is destroyed, so the last few survivors move several times faster than the full formation did. The formation also drops half a row every time an alien at the edge touches a side wall, and then reverses direction."
+    },
+    {
+      "q": "What does the warning before every third wave mean?",
+      "a": "Waves 3, 6, 9 and so on are announced with a warning sign and an alarm sound. The formation is the same five rows of eight, with no boss. The warning is a reminder that speed and enemy fire have increased again since the previous marked wave."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Clear columns from the outside in",
+      "body": "The formation only drops when a living alien touches a side wall. If you remove the entire left and right columns, the remaining block has further to travel before it reaches a wall, so it drops less often. Removing two columns from each side of the eight roughly halves the width of the block. Shoot a full column from bottom to top before starting the next one, because a half-cleared column still triggers the drop."
+    },
+    {
+      "title": "Manage your three shots",
+      "body": "A miss at long range keeps one of your three shots busy until it leaves the screen. Early in a wave, fire single aimed shots at the top rows and keep two in reserve. When the formation is low, the travel distance is short and you can fire almost continuously. Because the aliens move in steps, aim at where a column will be after its next step, not where it is now."
+    },
+    {
+      "title": "Use shields without destroying them",
+      "body": "Your own shots chip the shields from below, three hits per block. Do not fire from directly under a shield unless you are deliberately cutting a narrow slot to shoot through. A better habit is to wait beside a shield, step out to fire two or three shots, and step back. Enemy shots can come from any alien, not just the lowest row, so cover is useful under the whole formation."
+    },
+    {
+      "title": "Plan the end of each wave",
+      "body": "The last aliens are the dangerous ones because they move fastest and each wall touch brings them half a row lower. Try to leave survivors in the upper rows, which have further to descend and are worth more. During the wave banner the game is paused, so use that moment to move your thumb or fingers back to a comfortable position and to check how many lives remain."
+    }
+  ],
+  "mistakes": [
+    "Firing three quick shots at the top row from the start. All three stay in flight and you cannot answer a nearby threat. Fire one at a time until the aliens come closer.",
+    "Hiding under one shield for the whole wave. Your own missed shots and enemy fire wear it out within seconds. Move between shields and shoot from the open gaps beside them.",
+    "Ignoring the bottom row because it is only worth 10 points. That row decides when the game ends. Thin it out first whenever the formation gets close to the shields.",
+    "Chasing the last alien from behind as it moves away. Stop, let it reverse at the wall, and shoot as it steps back towards your position."
+  ],
+  "history": "Space Invaders appeared in Japanese arcades in 1978 and was designed by Tomohiro Nishikado. It was one of the first games in which the targets shot back and in which play continued without a time limit until the player was defeated. The gradual speed-up as aliens are destroyed came from the original hardware, which could draw fewer aliens faster, and it was kept as a feature. The game helped establish the fixed shooter genre and the idea of playing for a high score. This version keeps the marching formation, the destructible shields and the three-life structure of that design.",
+  "steps": [
+    "Press Play on the start screen. Wave 1 begins with 40 aliens in five rows, three shields and three lives.",
+    "Move your ship along the bottom of the screen and fire upward. Only three of your shots can be in flight at once.",
+    "Destroy aliens for 10 to 50 points each, depending on the row. The top row is worth the most.",
+    "Dodge the pink enemy shots or shelter behind a shield. Each hit on your ship removes one life.",
+    "Clear all 40 aliens to start the next wave, which marches faster and fires more often. The shields are rebuilt.",
+    "The game ends when your lives reach zero or an alien descends to your ship. Press Play Again to restart."
+  ],
+  "tips": [
+    "Keep moving in small steps instead of standing still, because enemy shots fall straight down from wherever an alien happens to be.",
+    "Check the Lives counter after every hit, since lives are never refilled and three is all you get for the whole game.",
+    "Shoot the bottom alien of a column first, so that the aliens behind it become open targets for your next shots."
+  ],
+  "controls": [
+    "Keyboard: left and right arrow keys, or A and D, move the ship. Space fires.",
+    "Mouse: click on the playfield to fire.",
+    "Touch: tap the playfield to fire and drag a finger across it to slide the ship.",
+    "On-screen buttons on touch devices: left arrow, right arrow and a fire button below the playfield."
+  ]
+}

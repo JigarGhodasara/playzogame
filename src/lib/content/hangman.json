@@ -1,0 +1,73 @@
+{
+  "desc": [
+    "Hangman is a word guessing game in which a hidden word is shown as a row of blanks and the player names letters one at a time. A correct letter is written into every place where it occurs, and a wrong letter adds one part to a drawing.",
+    "Our version gives six lives, so the sixth wrong letter ends the round and reveals the answer. The words come from six categories, Animals, Fruits, Countries, Sports, Movies and Food, with a little over forty entries each. Random picks a category for every round and still tells you which one it chose.",
+    "Some answers have two or more words, such as a country or a film title. Spaces and hyphens are shown from the start, so the shape of the phrase is visible. Letters are entered with the on-screen keyboard or a physical one, and used keys turn green or red.",
+    "There is no timer and no points total. The game counts a streak of rounds won in a row and saves your best streak on your device. A Hint button reveals one missing letter in exchange for a life. Within a category, no word repeats until the whole list has been used. It works well for young spellers and for quick rounds between other tasks."
+  ],
+  "faq": [
+    {
+      "q": "How many wrong guesses do I get?",
+      "a": "Six. The lives counter starts at 6/6 and drops by one with each letter that is not in the answer, while the drawing gains a part. At zero the round is lost and the missing letters are filled in so you can see what the word was."
+    },
+    {
+      "q": "What does the hint cost, and when is it unavailable?",
+      "a": "A hint reveals one randomly chosen missing letter, in every position where it occurs, and takes one life. The button is disabled when you have only one life left, so a hint can never lose the round for you. With six lives you can use at most five hints."
+    },
+    {
+      "q": "How does the win streak work?",
+      "a": "Each solved word adds one to the streak and a lost round sets it back to zero. Asking for a new word or changing category after you have already guessed a letter also resets it. Your highest streak is stored in the browser and shown as Best."
+    },
+    {
+      "q": "Do I lose a life for pressing a letter twice?",
+      "a": "No. Once a letter has been guessed its key is switched off, green if it was in the answer and red if it was not. Typing it again on a physical keyboard is ignored as well, so a repeated guess never costs a life."
+    },
+    {
+      "q": "What kind of answers are in the Movies category?",
+      "a": "The Movies list is made up of well-known family and animated films, many with titles of two to four words. Because spaces are shown, the word lengths are a strong clue: a three-letter first word in a long title is very often THE, which gives you three letters to try."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Let the first results choose the next letter",
+      "body": "Opening with E and A is reasonable, but change course once you see the result. If neither appears in a five-letter word, the vowels are probably I, O or U, so try those before spending lives on consonants. If E appears as the last letter, consonants such as L and S become more likely just before it, as in EAGLE, APPLE or MOUSE. Every guess should respond to the pattern already on screen."
+    },
+    {
+      "title": "Use the category as a word list",
+      "body": "Each category holds a fixed list of roughly forty answers, so think of candidates instead of single letters. In Fruits, an answer of nine or ten letters is often a berry or a melon, which makes R and Y strong guesses. In Countries, a long final word may end in LAND or IA. Once you have two or three letters, name real members of the category that fit and guess the letter they share."
+    },
+    {
+      "title": "Read the shape of multi-word answers",
+      "body": "Spaces and hyphens are given away, and short words have few possibilities. In Movies a three-letter opening word is usually THE, and a three-letter word in the middle may be AND. In Sports and Food, two-word answers frequently contain a common word such as ICE, HOT, JUMP or RICE. Solving the short word first costs little and usually supplies letters that appear in the longer word too."
+    },
+    {
+      "title": "Treat the hint as a calculated trade",
+      "body": "A hint always succeeds but always costs a life, while a guess is free when it is right. Use the hint when you have several lives and no real idea, because a revealed letter in a long answer often fills two or three blanks. Avoid it when only one or two letters are missing and you can list the possible words. With two lives left, a hint leaves you one mistake from losing."
+    }
+  ],
+  "mistakes": [
+    "Guessing rare letters such as Q, X or Z early. They appear in very few answers, so leave them until the pattern clearly calls for one.",
+    "Ignoring the category shown above the word. Knowing the answer is a sport or a country removes most possibilities before you press a single key.",
+    "Pressing New Word in the middle of a hard round. After your first guess this resets the streak, so it is better to finish the round.",
+    "Using a hint with two lives left out of habit. It leaves one life and disables further hints, so try a likely vowel first."
+  ],
+  "history": "Hangman is a paper-and-pencil game whose origin is not clearly documented. It appears to have been played in Britain in the Victorian period, and a guessing game of this kind is described under the name Birds, Beasts and Fishes in a collection of traditional children's games published in the 1890s. In that form players guessed the letters of an animal's name, which is close to the category play used here. The drawing that grows with each wrong guess gave the game its modern name. It has long been used in classrooms to practise spelling, and it was an early favourite for simple computer programs.",
+  "steps": [
+    "On the start screen choose a category, Animals, Fruits, Countries, Sports, Movies, Food or Random, then press Play.",
+    "The answer appears as empty slots with the category shown as a clue. Spaces and hyphens are already filled in.",
+    "Tap a letter on the on-screen keyboard or type it. A correct letter appears in every slot where it belongs and its key turns green.",
+    "A wrong letter turns its key red, removes one of your six lives and adds a part to the drawing.",
+    "Fill every slot to win. The You Got It box shows your win streak, and Next Word starts another round.",
+    "After six wrong letters the Out of Lives box reveals the answer and your streak returns to zero. Press Try Again to continue."
+  ],
+  "tips": [
+    "Count the slots before your first guess, since the length alone rules out many members of the chosen category.",
+    "When a letter appears twice in the answer, look for common doubles such as OO, EE or LL around it.",
+    "Play one category for a while, because its words do not repeat until the whole list has been used."
+  ],
+  "controls": [
+    "Tap or click the letters on the on-screen keyboard, or press the letter keys A to Z on a physical keyboard.",
+    "Hint (-1 life) reveals one missing letter, New Word starts another round, and Category reopens the category screen.",
+    "Enter presses the main button on the start, win and lose boxes."
+  ]
+}

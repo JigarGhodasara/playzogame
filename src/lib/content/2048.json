@@ -1,0 +1,74 @@
+{
+  "desc": [
+    "2048 is a sliding-tile number puzzle played on a 4 by 4 grid. Every move slides all tiles as far as they can go in one direction, and two tiles of equal value that meet merge into one tile worth their sum.",
+    "Our version starts with two tiles. After each move that changes the board, one new tile appears in a random empty cell: a 2 nine times out of ten, otherwise a 4. A move that would shift nothing is ignored and adds no tile. Each merge adds the value of the new tile to your score, so making a 16 is worth 16 points.",
+    "Building the 2048 tile triggers a confetti burst, but play does not stop, and you can continue toward 4096 and beyond. The game ends when the grid is full and no two neighbouring tiles match. Your best score is stored in the browser and shown beside the current score.",
+    "Use the arrow keys on a keyboard, or swipe on the grid or tap the arrow pad on a touch screen. There is no timer, so it suits players who prefer careful planning to quick reflexes."
+  ],
+  "faq": [
+    {
+      "q": "How is the score calculated?",
+      "a": "Points come only from merges. Each merge adds the value of the tile it produces: joining two 8s gives 16 points, and two 512s give 1024. Sliding without merging scores nothing. As a guide, a game that reaches the 2048 tile usually finishes with a score of about 20,000 or more."
+    },
+    {
+      "q": "What happens when I make the 2048 tile?",
+      "a": "The game marks it with confetti and a short tune, once per game, and then carries on. There is no win screen. You can keep merging to build 4096 and larger tiles, and your score keeps counting until the board locks up with no moves left."
+    },
+    {
+      "q": "What happens with three or four equal tiles in a row?",
+      "a": "Each tile can merge only once per move, and merging starts from the side you are sliding toward. A row of 2, 2, 2 moved left becomes 4, 2. A row of 2, 2, 2, 2 becomes 4, 4, not 8. A second move is needed to combine the results."
+    },
+    {
+      "q": "Where do new tiles appear, and what value are they?",
+      "a": "One tile is added after every move that changes the board. It lands in an empty cell chosen at random, and it is a 2 with 90 percent probability and a 4 with 10 percent. You cannot predict the cell, which is why leaving few gaps near your big tiles matters."
+    },
+    {
+      "q": "Can I undo a move, and is my progress saved?",
+      "a": "There is no undo, so each slide is final. The best score is written to your browser's local storage and returns on your next visit with the same device and browser. The board itself is not saved: reloading the page starts a new game with two fresh tiles."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Play with two main directions",
+      "body": "Pick a corner, for example bottom-left, and play almost entirely with two directions, down and left. Those moves can never pull the largest tile out of its corner. Use right as an occasional third direction, and treat up as an emergency move only: it lifts the whole bottom row and lets a new 2 appear underneath your biggest tiles. If you are forced to move up, move down again at once before doing anything else."
+    },
+    {
+      "title": "Arrange tiles as a snake",
+      "body": "Lay the tiles out in a winding chain. The bottom row descends from the corner, for example 512, 256, 128, 64, and the second row runs back the other way, with 32 above the 64, then 16, 8 and 4. When a new 4 joins the end of the chain, each tile finds its equal next to it and the whole line collapses toward the corner in a few moves. A chain in which every tile is half of its neighbour is the fastest route to 2048."
+    },
+    {
+      "title": "Check the anchor row before moving sideways",
+      "body": "With your largest tile in the bottom-left corner, a move to the right is safe only while the bottom row is full, since a full row with no equal neighbours stays where it is. Before sliding right, count the bottom row. If it has an empty cell, the big tile will leave its corner and a new tile may appear there. Fill the gap first by sliding down, or merge within the row, and only then use the third direction."
+    },
+    {
+      "title": "Keep small tiles under control",
+      "body": "Most games are lost to clutter, not to a shortage of big merges. A 2 trapped between a 64 and a 128 blocks both of them. Keep small tiles on the open side of the board, away from the corner, and merge them as soon as they pair up. When you can choose between a merge that makes a 256 and a move that clears two pairs of small tiles, the second often leaves more empty cells and more freedom for the moves that follow."
+    }
+  ],
+  "mistakes": [
+    "Swiping in all four directions as tiles appear. This scatters high values across the grid. Limit yourself to two main directions so that large tiles collect on one side.",
+    "Moving the largest tile out of its corner to grab one merge. A new tile often appears in the vacated corner and is very hard to remove. Choose a different merge.",
+    "Chasing the biggest merge every turn. Points arrive either way, but board space does not. Prefer the move that leaves the most empty cells and keeps the chain in order.",
+    "Swiping quickly when the board is nearly full. With two or three empty cells left, any move can end the game, so check all four directions before sliding."
+  ],
+  "history": "2048 was created by the Italian web developer Gabriele Cirulli and published as a free, open-source browser game in March 2014. He described it as a weekend project, and it drew on earlier sliding-number puzzles, in particular Threes, released a month before, and a similar game called 1024. Because the source code was public, a large number of variants appeared within weeks, changing the grid size, the tile values or the theme. The core idea, doubling tiles on a small grid until space runs out, has since become a standard puzzle format on phones and the web.",
+  "steps": [
+    "The game begins as soon as it loads, with two tiles on the 4 by 4 grid; there is no start button.",
+    "Press an arrow key or swipe on the grid. Every tile slides as far as it can in that direction.",
+    "Two tiles of the same value that meet merge into one tile of double the value, and that value is added to your score.",
+    "After each move that changes the board, a new 2 or, less often, a 4 appears in a random empty cell.",
+    "Making the 2048 tile sets off confetti, and play continues so you can aim for larger tiles and a higher score.",
+    "The game ends when the grid is full and no neighbouring tiles match. Press Try Again to start over."
+  ],
+  "tips": [
+    "Look at where tiles will end up before you move, because every tile on the board slides, not only the pair you are watching.",
+    "Count the empty cells from time to time; when fewer than four remain, make room before attempting any large merge.",
+    "If a direction does nothing, the game ignores it and adds no tile, so testing a blocked direction costs nothing."
+  ],
+  "controls": [
+    "Keyboard: the four arrow keys slide the tiles up, down, left or right. W, A, S and D are not used.",
+    "Touch: swipe on the grid in the direction you want; very short swipes under about 20 pixels are ignored.",
+    "Touch: tap the four on-screen arrow buttons, which are shown below the grid on touch devices only.",
+    "Mouse or tap: the Try Again button on the game-over panel."
+  ]
+}

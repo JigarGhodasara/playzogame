@@ -1,0 +1,73 @@
+{
+  "desc": [
+    "Bubble Pop is a timed reaction game in which coloured bubbles rise from the bottom of the playing area and you pop them by clicking or tapping before they float off the top. A game lasts exactly 60 seconds.",
+    "In our version bubbles come in a continuous range of sizes, and size decides value: the smallest are worth 11 points and the largest only 1. Small bubbles also tend to rise faster, so the valuable targets are the hardest to hit. Bubbles drift from side to side as they climb. Colour is decoration only and has no effect on scoring.",
+    "Popping bubbles in quick succession builds a combo. Each pop within about three quarters of a second of the previous one raises the multiplier by one, up to a maximum of ten times the bubble's value. The combo resets if you pause too long or if any bubble escapes off the top. More bubbles appear during the final 30 seconds.",
+    "There are no lives and no penalty for tapping empty space, so the only way to lose points is to lose your multiplier. The end screen shows your score and longest combo. It suits players who want a short test of speed and aim. It works with a mouse or with several fingers on a touch screen."
+  ],
+  "faq": [
+    {
+      "q": "How is the score calculated?",
+      "a": "Each pop scores the bubble's base value multiplied by the current combo multiplier. Base value depends on size, from 11 points for the smallest bubbles down to 1 point for the largest. The multiplier starts at 1 and rises to 10, so a single pop can be worth up to 110 points."
+    },
+    {
+      "q": "How does the combo multiplier work?",
+      "a": "Every pop adds one to your combo and restarts a short countdown of roughly 0.75 seconds. Pop another bubble before it runs out and the multiplier goes up by one, to a maximum of ten. If the countdown expires, the combo returns to zero and you start building again."
+    },
+    {
+      "q": "What happens when a bubble escapes?",
+      "a": "When a bubble rises completely past the top edge, the top of the screen flashes red and your combo resets to x1. You do not lose points or time, and there are no lives, but a reset at a high multiplier is the most costly event in the game."
+    },
+    {
+      "q": "Is there a penalty for missing a tap?",
+      "a": "No. A click or tap that lands on empty space does nothing: it does not reduce your score and does not break the combo by itself. The only cost is the time used, since the combo countdown keeps running until your next successful pop."
+    },
+    {
+      "q": "Does the game get harder over time?",
+      "a": "Yes. New bubbles arrive about every 0.6 seconds throughout, sometimes two at once. Once fewer than 30 seconds remain, there is an added chance of an extra bubble with each wave, so the second half is busier, with more to score from and more that can escape."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Protect the multiplier above all",
+      "body": "At x10, even a large 1-point bubble pays 10, and a small one pays 110. At x1 the same small bubble pays 11. Most of a strong score therefore comes from time spent at the maximum multiplier, not from any single pop. Reaching x10 takes ten consecutive pops, so one reset costs you that whole climb again. Judge every decision by whether it keeps the chain alive, and treat the points on the bubble itself as secondary."
+    },
+    {
+      "title": "Use big bubbles to keep the chain going",
+      "body": "Large bubbles are worth little, but they are slow and easy to hit, which makes them ideal links in a chain. When no small bubble is within easy reach, pop the nearest large one to restart the combo countdown instead of chasing a distant target and missing it. Think of large bubbles as a way to hold the multiplier and small ones as the moments when you collect on it."
+    },
+    {
+      "title": "Clear from the top down",
+      "body": "Any bubble that leaves the top edge resets the combo, however small or slow it is. Keep part of your attention on the upper third of the area and pop whatever is highest first, then work downward. Small bubbles need watching most, because they rise quickly and can cross the whole area in a few seconds. Letting a 2-point bubble escape while you aim at an 11-point one is a poor trade at any multiplier above x2."
+    },
+    {
+      "title": "Prepare for the last 30 seconds",
+      "body": "The spawn rate rises in the second half, so that is when the most points are available and when escapes are most likely. Try to reach the halfway mark already holding a high multiplier, so the busier period is played at x10. On a touch screen, use two or three fingers, since each touch can pop a separate bubble. With a mouse, keep the pointer near the centre so no bubble is far away."
+    }
+  ],
+  "mistakes": [
+    "Aiming only at small bubbles for their higher value. Missing them repeatedly lets the combo countdown expire; mix in easy large bubbles so the multiplier keeps climbing.",
+    "Ignoring bubbles near the top because they are almost gone. An escape resets the combo to x1, so those are the ones to pop first.",
+    "Stopping to look at the score or the timer number. The combo lasts under a second between pops; use the timer bar at the bottom of the playing area instead.",
+    "Tapping where a bubble was a moment ago. Bubbles sway sideways as they rise, so aim slightly above the bubble and toward the side it is drifting to."
+  ],
+  "history": "Popping things against a clock is one of the simplest forms of reaction game. Its physical ancestors are fairground and arcade machines in which targets appear briefly and must be hit before they vanish. When touch screens became common on phones and tablets, tapping replaced the mallet and the light gun, and bubble and balloon popping games became a staple of casual play, partly because the action needs no explanation and is easy for young children. Combo multipliers, which reward unbroken runs of hits, come from arcade scoring traditions in shooting and rhythm games. This version combines those two ideas in a fixed one-minute round.",
+  "steps": [
+    "Press Play on the start card; the 60-second timer begins and bubbles start rising from the bottom of the playing area.",
+    "Click or tap a bubble to pop it; the points go to the Score counter, with smaller bubbles worth more.",
+    "Pop the next bubble quickly to raise the Combo counter, which multiplies each pop by up to ten.",
+    "Do not let bubbles drift off the top edge; each escape flashes red and returns the combo to x1.",
+    "The timer bar turns red under 30 percent, a tick sounds in each of the last ten seconds, and more bubbles appear in the second half.",
+    "At zero the card reads Time's Up with your final score and longest combo; Play Again starts a new 60-second game."
+  ],
+  "tips": [
+    "Tap the centre of a bubble, because only touches inside its circle count and the edges of small bubbles are easy to miss.",
+    "Where two bubbles overlap, a tap pops only the one drawn in front, so tap a clear part of the bubble you want.",
+    "Play the first few games for accuracy and ignore the score; a steady rhythm matters more than speed while you learn."
+  ],
+  "controls": [
+    "Mouse: click a bubble to pop it; click Play to start and Play Again to restart.",
+    "Touch: tap bubbles with one or several fingers; each finger that lands on a bubble pops it.",
+    "There are no keyboard controls and no pause button; a game always runs for the full 60 seconds."
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "desc": [
+    "Snake is an arcade game in which you steer a constantly moving snake around a grid, eating food to grow longer while avoiding a collision with your own body.",
+    "Our version uses a field of 20 by 20 squares. The snake starts three segments long, heading right, and one apple is on the board at any time. Each apple adds one point and one segment. The edges are not walls: a snake that leaves one side re-enters from the opposite side on the same row or column. The only way to lose is to run the head into the body.",
+    "Speed is tied to a level counter. You begin at level 1 with one step every 200 milliseconds, and every five apples raise the level and shorten the step by 15 milliseconds, down to a floor of 70 milliseconds at level 10, which is reached at 45 points. A Best box keeps your top score for the current visit.",
+    "Steer with the arrow keys or W, A, S and D. On touch screens, swipe on the board or use the on-screen arrow pad. It suits players who like short reflex games with an element of route planning."
+  ],
+  "faq": [
+    {
+      "q": "What happens when the snake reaches the edge of the board?",
+      "a": "Nothing harmful. The board wraps, so the head leaves through one edge and appears on the opposite edge in the same row or column, still travelling the same way. Apples near a border can therefore be reached from either side, and the edge is often the shortest route."
+    },
+    {
+      "q": "How fast does the snake get?",
+      "a": "The snake takes one step every 200 milliseconds at level 1. Each new level, earned every five apples, removes 15 milliseconds. Level 9 runs at 80 milliseconds and level 10, reached at 45 apples, at the 70 millisecond minimum. After that the level number keeps rising but the speed stays the same."
+    },
+    {
+      "q": "How is the score calculated?",
+      "a": "One apple is one point, with no bonuses for speed or level. Because the snake starts with three segments and grows by one per apple, its length is always your score plus three. The game-over panel shows the final score, and the Best box updates if you beat your earlier result."
+    },
+    {
+      "q": "Is my best score saved?",
+      "a": "Only for the current visit. The Best value is held in memory while the page stays open, so it survives any number of Play Again rounds but returns to zero when you reload or close the page. Write your record down if you want to compare it another day."
+    },
+    {
+      "q": "Why did the snake ignore my turn?",
+      "a": "The snake cannot turn back on itself, so pressing the key opposite to its current heading is ignored. Also, only the last valid direction entered before each step is used. To make a U-turn, press the two keys one after the other and let the snake advance one square between them."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Use the wrap as a shortcut",
+      "body": "On a wrapping board an apple is never more than ten squares away along either axis. If the apple is in column 18 and your head is in column 2 of the same row, going left through the edge takes four steps instead of sixteen. Before each apple, compare the direct route with the route through the edge. Your body wraps as well, so check the far side of the board for your own segments before crossing."
+    },
+    {
+      "title": "Sweep in lanes once the snake is long",
+      "body": "When the snake has grown past about 30 segments, free movement creates pockets you cannot escape from. Switch to a sweep pattern: travel along a full row, drop down one row at the end, and come back the other way, like mowing a lawn. Your body then lies in tidy parallel lines and the open area stays in one piece. Leave the sweep only for apples that are a short detour from your current lane."
+    },
+    {
+      "title": "Follow your tail out of trouble",
+      "body": "The square your tail occupies will be empty by the time your head reaches it, as long as you have not just eaten. That makes the tail the safest thing to chase. When you are boxed in and cannot see a route to the apple, steer toward the tail end and follow it around. The body ahead of you keeps unwinding and space opens up. The apple never expires, so ignore it until a clear path appears."
+    },
+    {
+      "title": "Plan around the speed changes",
+      "body": "The step time drops right after the fifth, tenth and fifteenth apple and so on, marked by a white flash on the board. Avoid taking those apples in tight spaces, because the first few steps at the new speed are where most players mistime a turn. Line up a long straight run before eating a level-up apple. From 45 points the speed no longer changes, so later progress depends on route planning, not on faster reactions."
+    }
+  ],
+  "mistakes": [
+    "Treating the edges as walls. Turning away from a border wastes steps and often coils the snake. Pass straight through and continue on the other side.",
+    "Pressing two direction keys too quickly. Only the last valid press before each step is used, so a rushed U-turn can fail. Press, wait one square, then press again.",
+    "Heading straight for every apple. A direct line can seal the head inside a loop of your own body, so check that an exit exists beyond the apple before committing.",
+    "Zigzagging across the middle of the field. Scattered body segments split the board into small pockets. Keep the body in long parallel lines and the free space in one block."
+  ],
+  "history": "The snake genre grew out of Blockade, a two-player arcade game released by Gremlin in 1976, in which each player left a growing trail and tried to make the other crash. Home computer versions through the late 1970s and 1980s turned the idea into a single-player game with food to collect, under many different names. The game reached a far larger audience from 1997, when a version came preinstalled on Nokia mobile phones. Its rules have stayed almost unchanged since, though variants differ on whether the edges are solid or, as in this version, wrap around.",
+  "steps": [
+    "Press Play on the start panel. On the game page the snake may already be moving when the game finishes loading.",
+    "The snake starts in the middle of the field, three segments long and heading right, and it never stops moving.",
+    "Steer the head onto the apple. Each apple scores one point, adds one segment and places a new apple on a free square.",
+    "Crossing any edge is safe: the snake reappears on the opposite side of the field and keeps going in the same direction.",
+    "Every five apples the Level counter goes up by one and the snake moves faster, until the speed limit at level 10.",
+    "The round ends when the head runs into the body. The panel shows your score, and Play Again starts a new round."
+  ],
+  "tips": [
+    "Use the first few apples at the slowest speed to get used to how far in advance you need to press a key.",
+    "Make wide turns and leave at least one empty row between sections of your body so the head always has an exit.",
+    "On a phone, the arrow pad gives more exact turns than swiping once the snake is moving quickly."
+  ],
+  "controls": [
+    "Keyboard: arrow keys or W, A, S and D to turn up, left, down or right.",
+    "Touch: swipe on the board in the direction you want to turn.",
+    "Touch: tap the four on-screen arrow buttons, which are shown below the board on touch devices only.",
+    "Mouse or tap: the Play and Play Again buttons. There is no pause key."
+  ]
+}

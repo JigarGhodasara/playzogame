@@ -1,0 +1,74 @@
+{
+  "desc": [
+    "Fruit Catch is a single-player arcade game in which fruit drops from the top of a tall, narrow playfield and you slide a basket along the bottom to collect it. Bombs fall among the fruit, and each bomb you catch removes one of your three lives.",
+    "Every item has a fixed value. Apples and strawberries score 1 point, oranges and bananas 2, grapes 3 and the small pulsing star 5. About 15 percent of all drops are bombs. Fruit that reaches the floor is simply lost: there is no penalty for a miss, and a bomb that lands outside the basket is harmless.",
+    "There are no levels. Difficulty is tied directly to your score: the fall speed rises with every point, and the gap between drops shrinks from about one item per second at the start to roughly three per second once you pass 40 points. The round ends when the third bomb lands in the basket.",
+    "On a keyboard the basket moves with the left and right arrow keys or A and D. On a touchscreen you can drag a finger across the playfield or hold the two arrow buttons underneath it. Rounds are short, so the game suits quick breaks and younger players who are learning to track moving objects."
+  ],
+  "faq": [
+    {
+      "q": "How many points is each fruit worth in Fruit Catch?",
+      "a": "Apples and strawberries are worth 1 point, oranges and bananas 2 points, grapes 3 points and stars 5 points. The four groups appear equally often, so an average catch is worth just under 3 points. A small number floats up from the basket to confirm each value."
+    },
+    {
+      "q": "Do I lose a life when a fruit hits the ground?",
+      "a": "No. Missed fruit disappears without any penalty, and your lives are not affected. The only way to lose a life is to let a bomb touch the basket. This means you can always leave a fruit alone when reaching for it would put you under a bomb."
+    },
+    {
+      "q": "Why does the game get faster the longer I play?",
+      "a": "Speed depends on your score, not on time. Each point adds a little to the fall speed of new items, and each point also shortens the wait before the next drop until the wait reaches its minimum at 40 points. Fall speed keeps climbing after that."
+    },
+    {
+      "q": "Is the best score saved between visits?",
+      "a": "The Best counter keeps the highest score of your current session and updates on the game over screen. It is held in memory only, so reloading or closing the page sets it back to zero. Write down a score you are proud of before you leave."
+    },
+    {
+      "q": "How wide is the catching area of the basket?",
+      "a": "The basket catches anything whose edge overlaps its rim, so an item only needs to clip the side to count. That generosity works both ways: a bomb falling just beside the basket can still be caught, so leave a clear gap of about half a basket."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Read the top third of the screen",
+      "body": "Items keep the speed they were given when they appeared, with a random variation of about 20 percent either way. A fast item released later can overtake a slow one released earlier. Watch new drops as they enter rather than staring at the basket, and judge arrival order by speed, not by height. Your basket position can be handled by peripheral vision, because it only moves when you tell it to."
+    },
+    {
+      "title": "Treat bombs as the only real threat",
+      "body": "Since missed fruit costs nothing, the whole game is about three bombs. Before moving toward any fruit, check whether a bomb will reach basket height at the same time and within one basket width of it. If so, skip the fruit. Giving up a 2 point orange is cheap; a life is worth far more, because a longer run means dozens of extra catches at the dense late-game drop rate."
+    },
+    {
+      "title": "Rank targets by value when two fall apart",
+      "body": "When two fruits are due to land at the same moment on opposite sides, you can only reach one. Go for grapes or a star over an apple: a star equals five apples. Stars are the smallest item, so line up the centre of the basket under them instead of relying on an edge catch. When values are equal, choose the fruit nearer the middle so the next move is shorter."
+    },
+    {
+      "title": "Adjust your control method to the speed",
+      "body": "Arrow keys move the basket at a fixed rate, which is comfortable early but can feel slow past 60 or 70 points, when items cross the screen quickly. Dragging on a touchscreen moves the basket exactly as far as your finger travels, so it has no speed limit. On a phone, prefer dragging to the arrow buttons for long crossings and keep your finger low so it does not hide the falling items."
+    }
+  ],
+  "mistakes": [
+    "Chasing every fruit as if a miss were punished. Dropped fruit costs nothing in this version, so let awkward ones go and keep the basket in a safe place.",
+    "Parking the basket in a corner after a catch. From the edge, the far side is a full screen away; drift back toward the middle whenever nothing is about to land.",
+    "Catching a bomb with the basket edge while collecting the fruit next to it. The catch zone is wider than it looks, so approach that fruit from the side away from the bomb.",
+    "Holding a direction key too long and overshooting. Use short taps for small corrections, because the basket moves a fixed step on every frame while the key is down."
+  ],
+  "history": "Catching games are among the oldest arcade formats. Early home consoles and pocket electronic games of the late 1970s and early 1980s had very little processing power, and a paddle moving along one edge to intercept falling objects was simple to program and easy to understand. Several well-known titles of that period asked players to catch falling bombs, eggs or other objects with a bucket or a pair of hands, speeding up as the score grew. The format later became a staple of educational software and mobile games. This version follows the same pattern, with scored fruit types and bombs as the hazard.",
+  "steps": [
+    "Press Play on the start screen. You begin with a score of 0 and three lives, shown as hearts above the playfield.",
+    "Fruit, stars and bombs fall from the top. Slide the basket along the bottom so that fruit lands in it.",
+    "Each catch adds points: apples and strawberries 1, oranges and bananas 2, grapes 3 and stars 5.",
+    "Keep the basket away from bombs. Every bomb you catch removes one heart, while fruit that hits the floor costs nothing.",
+    "Items fall faster and appear more often as your score rises, so expect the pace to build steadily.",
+    "The round ends when the third bomb is caught. Your final score is shown, and Play Again starts a new round."
+  ],
+  "tips": [
+    "Spend your first few rounds learning the four point values, so that you can recognise a 5 point star without thinking.",
+    "If a bomb and a fruit are falling side by side, wait for the bomb to pass the basket before moving in.",
+    "Glance at the hearts after every bomb hit, and play more cautiously once only one life is left."
+  ],
+  "controls": [
+    "Keyboard: left and right arrow keys, or A and D, move the basket while held.",
+    "Touch: drag a finger left or right on the playfield and the basket moves the same distance.",
+    "Touch: hold the left or right arrow button below the playfield to move the basket.",
+    "Play and Play Again are pressed with a click or a tap; the basket itself cannot be moved with the mouse."
+  ]
+}

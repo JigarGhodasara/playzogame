@@ -1,4 +1,5 @@
 import { games } from "./games";
+import { getExtra } from "./extra";
 
 export interface Guide {
   slug: string;
@@ -166,7 +167,16 @@ export function getGuide(gameSlug: string): Guide | undefined {
   const game = games.find((g) => g.slug === gameSlug);
   const data = guideData[gameSlug];
   if (!game || !data) return undefined;
-  return { slug: gameSlug, gameName: game.name, gameSlug: game.slug, ...data };
+  // Text written from each game's real rules (src/lib/content) replaces the older generic entry.
+  const extra = getExtra(gameSlug);
+  return {
+    slug: gameSlug,
+    gameName: game.name,
+    gameSlug: game.slug,
+    steps: extra?.steps ?? data.steps,
+    tips: extra?.tips ?? data.tips,
+    controls: extra?.controls ?? data.controls,
+  };
 }
 
 export function getAllGuides(): Guide[] {

@@ -1,0 +1,74 @@
+{
+  "desc": [
+    "Flappy Bird is a one-button side-scrolling game. A bird flies to the right at a fixed speed and falls under gravity. Each press makes it flap upward, and the aim is to pass through the gaps in a series of pipes without touching anything.",
+    "In our version the bird hovers until your first flap, so you choose when the run begins. Pipes then arrive at regular intervals, each with a gap of the same height placed at a random level. Passing a pipe scores one point. Touching a pipe, the ground or the top of the screen ends the run at once, and there are no lives.",
+    "Difficulty does not increase. Scroll speed, gap size and pipe spacing stay constant, so the hundredth pipe is physically the same as the first, and a high score is a matter of rhythm and concentration. The game-over panel shows your score and your best result for the current visit.",
+    "Flap with Space, the Up arrow, a mouse click or a tap on the play area. Runs often last only seconds, which suits players who like short, repeatable tests of timing."
+  ],
+  "faq": [
+    {
+      "q": "Does the game get faster as my score rises?",
+      "a": "No. The pipes move at one constant speed, the gap is always the same height and the pipes are always the same distance apart. The only thing that changes is the vertical position of each gap, which is random. Long runs are hard because of concentration, not rising difficulty."
+    },
+    {
+      "q": "What happens if the bird flies off the top of the screen?",
+      "a": "Flying off the top is not allowed. If the bird touches the top edge of the play area the run ends, exactly as it does on the ground or on a pipe. You cannot fly over the pipes, so keep your flaps measured when the gap is high."
+    },
+    {
+      "q": "When exactly is a point counted?",
+      "a": "A point is added once the right-hand edge of a pipe has moved past the centre of the bird. If you clip the pipe before that moment, the pipe does not count. The score appears both in the box above the game and as a large number inside it."
+    },
+    {
+      "q": "Does tapping faster make the bird climb faster?",
+      "a": "Not in the way you might expect. Every flap sets the bird's upward speed to the same fixed value instead of adding to it, so two quick taps do not give a double jump. Rapid tapping makes the bird climb steadily, while spaced taps let it sink between flaps."
+    },
+    {
+      "q": "Is my best score kept?",
+      "a": "The Best figure is kept only while the page is open. It carries over between runs when you press Play Again, and the end panel tells you when you set a new best, but reloading or closing the page resets it to zero."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Know the size of one flap",
+      "body": "One flap lifts the bird about 50 pixels before it starts to fall again. The gap is 120 pixels tall and the bird is 28 across, which leaves roughly 90 pixels of spare room. A flap made in the lower third of the gap peaks safely below the upper pipe. A flap made in the upper half risks a hit, so when you enter a gap high, let the bird fall instead of tapping."
+    },
+    {
+      "title": "Time one flap to carry you through",
+      "body": "Clearing a pipe takes nearly as long as one full flap arc, so you usually need a flap while inside the gap. The cleanest pass is to arrive in the lower part of the opening and flap just as the beak reaches the pipe. The bird rises, peaks near the middle of the pipe and is back close to its starting height as it exits. Arriving high with a flap still due is the most common way to hit the upper pipe."
+    },
+    {
+      "title": "Decide early whether to climb or fall",
+      "body": "Read the next gap as soon as it appears at the right edge. When it is lower than the one you just passed, stop tapping once you are clear and let gravity do the work, because a fall covers height much faster than a climb. When it is higher, start climbing immediately with evenly spaced taps. Deciding at the first sight of the pipe gives you the full distance to adjust, instead of a rushed correction at the last moment."
+    },
+    {
+      "title": "Hold height with a steady beat",
+      "body": "To fly level, tap in an even rhythm and let the bird drop back to where the last flap began before pressing again. On a typical display that is about two taps per second. Count it like a beat. Many crashes in long runs come from breaking the rhythm after a difficult gap. After any correction, return to the same tempo straight away instead of adding extra panic taps."
+    }
+  ],
+  "mistakes": [
+    "Tapping in bursts when the bird drops. Each flap restarts the climb, so several fast taps carry the bird far above the gap. Use one tap and wait for the result.",
+    "Forgetting the ceiling. Climbing hard toward a high gap can carry the bird into the top edge of the screen, which ends the run just as a pipe does.",
+    "Starting before you are ready. The bird hovers safely until the first press, and the first pipe appears only then, so take a moment to settle before beginning.",
+    "Relaxing right after a pipe. The next gap may be much higher or lower and arrives about a second later, so read the next opening immediately."
+  ],
+  "history": "Flappy Bird was made by the Vietnamese developer Dong Nguyen and released for mobile phones in 2013. It attracted little attention at first, then became one of the most downloaded mobile games in the world in early 2014, known for its simple graphics and very high difficulty. In February 2014 its creator withdrew it from the app stores, saying its popularity had become a burden to him. By then the one-tap format had inspired a large number of similar games, and the style remains a common exercise for people learning game programming. This version keeps the pipe gaps and speed constant throughout.",
+  "steps": [
+    "Press Play on the start panel. The bird hovers in place and nothing moves until you make the first flap.",
+    "Tap, click or press Space to flap. The first flap starts the run and sends the first pipe in from the right.",
+    "After every flap the bird rises briefly and then falls, so keep flapping at intervals to hold your height.",
+    "Steer through the opening between each upper and lower pipe. Every pipe you pass adds one point to the score.",
+    "The run ends the moment the bird touches a pipe, the ground or the top edge of the play area.",
+    "The end panel shows your score and best score. Press Play Again to return to the hovering start position."
+  ],
+  "tips": [
+    "Spend your first few runs only learning how high a single flap carries the bird, without worrying about the score.",
+    "Keep your finger resting lightly on the key or screen so that each press is short and evenly timed.",
+    "Stop for a moment after a crash; the bird waits for your first flap, so there is no need to restart in a hurry."
+  ],
+  "controls": [
+    "Keyboard: Space or the Up arrow to flap.",
+    "Mouse: click anywhere on the play area to flap.",
+    "Touch: tap anywhere on the play area to flap.",
+    "Mouse or tap: the Play and Play Again buttons. One input does everything else; there is no pause."
+  ]
+}

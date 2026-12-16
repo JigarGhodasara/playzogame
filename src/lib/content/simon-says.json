@@ -1,0 +1,73 @@
+{
+  "desc": [
+    "Simon Says is a memory game played on four coloured pads: green, red, blue and yellow. The game lights the pads in a sequence, and you repeat that sequence from memory by pressing the same pads in the same order.",
+    "In our version every round adds one randomly chosen pad to the end of the existing sequence, so round 1 has one step, round 7 has seven, and the whole chain is replayed from the start each time. Each pad also plays its own musical tone, which gives you a second way to remember the pattern.",
+    "The playback gets faster as you progress. A pad stays lit for a little under 0.4 seconds in the first round and the flash shortens every round until it reaches 0.2 seconds at round 14, where it stays. There is no clock on your own turn, so you can answer as slowly as you like. One wrong press ends the game.",
+    "The screen shows the current round and your best round. The game is played with single clicks or taps and there are no settings or difficulty levels to choose. It suits anyone who wants a short concentration exercise, and a full attempt rarely lasts more than a few minutes."
+  ],
+  "faq": [
+    {
+      "q": "How is the round number counted?",
+      "a": "The round number equals the length of the sequence you are currently being asked to repeat. If the game ends while you are answering round 9, the result screen reports that you reached round 9, even though the last sequence you completed in full had eight steps."
+    },
+    {
+      "q": "Is there a time limit for repeating the sequence?",
+      "a": "No. Once the status label changes to say it is your turn, the game waits for as long as you need. Only the order of your presses is checked. Taking a breath and replaying the pattern in your head before the first press costs you nothing."
+    },
+    {
+      "q": "Does the game speed up?",
+      "a": "Yes, but only the playback. Each flash is 15 milliseconds shorter than in the previous round, starting just under 0.4 seconds and stopping at a minimum of 0.2 seconds from round 14 onwards. After that point the difficulty comes only from the growing length of the sequence."
+    },
+    {
+      "q": "Can the same colour appear twice in a row?",
+      "a": "Yes. Each new step is picked at random from all four pads with no regard for what came before, so runs such as red, red, red do happen. The pad goes dark briefly between flashes, so count the separate flashes and tones instead of assuming one long light."
+    },
+    {
+      "q": "Is my best round saved?",
+      "a": "The best round is kept only while the game stays open. It updates when a game ends with a higher round than before, and it survives pressing Try Again, but it returns to zero if you reload or leave the page, so note down a result you are proud of."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Use the tones as a melody",
+      "body": "The four pads play rising notes: green is the lowest, then red, then blue, and yellow is the highest. Together they form a simple chord, so any sequence is also a short tune. Many players find a tune of twelve notes easier to hold than twelve colour names. Hum the melody during playback, then press the pads that reproduce it. If a press sounds wrong against the tune in your head, you will often notice before the next press."
+    },
+    {
+      "title": "Chunk the sequence in fixed groups",
+      "body": "Short-term memory holds a handful of items, not twenty. Split the chain into groups of four from the start and never move the boundaries: steps 1 to 4 are always the first group, steps 5 to 8 the second. Because the old part of the sequence never changes, each group becomes familiar after a few rounds, and you only need active effort for the last, incomplete group that is still growing."
+    },
+    {
+      "title": "Rehearse before the first press",
+      "body": "Because your turn is untimed, treat the end of playback as a pause, not a starting gun. Run through the whole sequence once in your head, paying attention to the final two steps, which are the newest and weakest. Then press at a steady, even rhythm. Rushing the early steps because you know them well is how fingers slip onto a neighbouring pad, and one slip ends the run."
+    },
+    {
+      "title": "Map pads to positions, not colours",
+      "body": "The layout never changes: green is top left, red top right, yellow bottom left and blue bottom right. Remembering a path across four corners, such as top left, top left, bottom right, uses spatial memory and avoids the small delay of translating a colour name into a location. Some players combine this with the melody, using position for the fast late rounds when flashes last only 0.2 seconds."
+    }
+  ],
+  "mistakes": [
+    "Pressing pads while the sequence is still playing. Input is ignored during playback and the pads are dimmed, so wait for the status label to announce your turn before touching anything.",
+    "Watching only the new step and trusting the rest to habit. Follow the full replay every round, because it is free rehearsal and it reinforces the early steps you will need later.",
+    "Answering as fast as the game shows the pattern. There is no reward for speed, so press at your own even pace and keep accuracy as the only goal.",
+    "Looking away between rounds. The next playback begins about a second after your last correct press, and a missed first flash leaves you guessing the whole chain."
+  ],
+  "history": "The verbal children's game called Simon Says, in which players obey only commands that begin with those words, is far older than any electronic toy. The electronic memory game that borrowed its name appeared in the late 1970s as a round unit with four coloured, illuminated buttons, each tied to a musical tone. It became one of the best known electronic toys of its era, and the same idea of a growing light and sound sequence has since been reused in countless toys, video game mini-games and memory training exercises. This version follows the same four-pad layout and adds a faster playback as rounds advance.",
+  "steps": [
+    "Press the Play button on the start card; round 1 begins at once with a single pad lighting up.",
+    "While the status label reads Watch, the pads are dimmed and locked, and the game flashes the full sequence with a tone for each pad.",
+    "When the label changes to Your turn, press the pads in the same order as they were shown, taking as long as you need.",
+    "After the last correct press the game plays a short jingle, adds one random pad to the sequence and replays it from the beginning.",
+    "The Round counter and the number in the centre of the board show how long the current sequence is.",
+    "A single wrong press ends the game; the result card shows the round you reached, and Try Again starts over from round 1."
+  ],
+  "tips": [
+    "Keep the sound on, because each pad has its own tone and hearing the pattern makes it easier to recall than colour alone.",
+    "Keep your eyes on the centre of the board during playback so all four pads stay in view without moving your gaze.",
+    "Say each colour quietly as it lights, then repeat the same words while pressing; speaking keeps the order fixed in your mind."
+  ],
+  "controls": [
+    "Mouse: click a coloured pad to press it; click Play to start and Try Again to restart.",
+    "Touch: tap a pad with a finger; taps register on contact, and the device vibrates briefly where supported.",
+    "There are no keyboard controls; the four pads and the two buttons are the only inputs."
+  ]
+}

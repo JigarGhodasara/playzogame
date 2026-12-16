@@ -1,0 +1,74 @@
+{
+  "desc": [
+    "Chess is a two-player strategy board game played on 64 squares, in which each side commands sixteen pieces and tries to trap the opposing king so that it cannot escape capture. That final position is called checkmate.",
+    "Our version offers two modes. Against the computer you play White and choose Easy, Medium or Hard before the game starts. In the two-player mode both sides are moved on the same device, and the FLIP BOARD button turns the board for whoever is sitting opposite.",
+    "All standard rules are applied: castling on either side, en passant captures, and promotion with a choice of queen, rook, bishop or knight. The game recognises checkmate and four kinds of draw: stalemate, the same position occurring three times, fifty moves by each side without a capture or pawn move, and too little material to mate. There is no clock, so you can think for as long as you like.",
+    "Tap a piece to see its legal moves as markers, then tap a square, or drag the piece there. The last move and a king in check are highlighted, and captured pieces are listed beside the board with the material lead shown as a number. UNDO takes moves back without limit. It suits beginners learning the rules and casual players who want an unhurried game."
+  ],
+  "faq": [
+    {
+      "q": "What is the difference between Easy, Medium and Hard?",
+      "a": "The levels differ in how far the computer looks ahead. Easy judges only the position after its own move and adds some randomness. Medium also considers your best reply. Hard looks three moves deep and then follows capture sequences a few moves further, so it rarely loses pieces to simple exchanges."
+    },
+    {
+      "q": "How does the UNDO button work?",
+      "a": "Against the computer, one press removes both the computer's reply and your last move, so it is your turn again. In two-player mode it takes back a single move. You can press it repeatedly, all the way back to the starting position if you wish, and there is no limit on how often it is used."
+    },
+    {
+      "q": "Which draws does the game detect?",
+      "a": "Four kinds, all declared automatically. Stalemate, when the side to move has no legal move and is not in check. Threefold repetition of a position. The fifty-move rule. And insufficient material, such as king against king, king and one bishop or knight against king, or bishops all on one colour."
+    },
+    {
+      "q": "What does the number next to the captured pieces mean?",
+      "a": "It shows which side is ahead in material and by how much, counted in pawns: a pawn is 1, a knight or bishop about 3, a rook 5 and a queen 9. A figure of +2 beside your captures means your remaining army is worth two pawns more."
+    },
+    {
+      "q": "Can I promote a pawn to something other than a queen?",
+      "a": "Yes. When your pawn reaches the last rank, a panel offers a queen, rook, bishop or knight. A queen is nearly always best. A knight is occasionally right when it gives check at once, and a rook can avoid stalemating a king that has no moves."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Beat each level in a different way",
+      "body": "On Easy the computer does not check your reply, so it often leaves pieces undefended or steps into a simple capture. Look for loose pieces every move. On Medium it sees one-move threats but not two-move ideas, so forks and pins that win material a move later work well. On Hard those tricks are usually spotted. Aim for quiet advantages instead: better pawn structure, a safer king and well-placed pieces in an endgame."
+    },
+    {
+      "title": "Use the double attack",
+      "body": "Most games between casual players are decided by one piece attacking two targets at once. A knight on a central square that checks the king and hits a rook wins the rook. A queen check that also attacks an undefended bishop wins the bishop. Before each move, list the opponent's pieces that have no defender and ask whether a single move of yours can attack two of them, or one of them with check."
+    },
+    {
+      "title": "Trade when ahead, and watch the counter",
+      "body": "The material figure beside the board tells you when to simplify. If you are ahead by three or more, exchange pieces of equal value, but keep your pawns: a lead of one knight is modest with queens on the board and usually decisive in an endgame. If you are behind, do the reverse. Keep pieces on, avoid exchanges and create threats against the king, where a single mistake can cancel the deficit."
+    },
+    {
+      "title": "Finish won games cleanly",
+      "body": "Many won positions end as draws by stalemate. With king and queen against a lone king, push the king to the edge using the queen a knight's move away from it, then bring your own king up before giving the final check. Before every move in such an ending, confirm that the opposing king still has a legal square, or that you are giving check. Repeating checks carelessly can also trigger the threefold repetition draw."
+    }
+  ],
+  "mistakes": [
+    "Moving the same piece several times in the opening. Bring out both knights and both bishops and castle first, so that all your pieces take part before any attack starts.",
+    "Bringing the queen out in the first few moves. Minor pieces attack it and gain time while it retreats. Develop knights and bishops first and place the queen once the position is clear.",
+    "Capturing a piece without counting attackers and defenders. If the square is defended more times than you attack it, the exchange loses material. Count both sides before taking.",
+    "Using UNDO only to cancel a blunder. Take the move back, then work out what the reply threatened and why you missed it, so that the same pattern is recognised next time."
+  ],
+  "history": "Chess developed from chaturanga, a game played in India around the sixth century, and passed through Persia and the Arab world before reaching Europe in the Middle Ages. The rules changed on the way. The powerful modern queen and the long-range bishop date from the late fifteenth century, and castling and en passant were standardised later. The first official world championship match was held in 1886. In 1997 a computer defeated the reigning world champion in a match for the first time, and today's programs are far stronger than any human player. This version applies the standard modern rules.",
+  "steps": [
+    "On the start screen choose VS COMPUTER or 2 PLAYERS. Against the computer also pick EASY, MEDIUM or HARD, then press Play.",
+    "White moves first, and you are White against the computer. Tap one of your pieces to see its legal moves marked.",
+    "Tap a marked square to move there, or drag the piece to it. Moving onto a rival piece captures it.",
+    "When a pawn reaches the last rank, pick a queen, rook, bishop or knight from the Promote pawn panel.",
+    "If your king is in check, its square is highlighted and only moves that end the check are allowed.",
+    "The game ends with checkmate or with a draw, which is declared automatically. Press Play Again for a new game with the same settings."
+  ],
+  "tips": [
+    "Tap each of your pieces in turn when you are stuck, since the markers show every legal move it has.",
+    "Look at the highlighted squares of the last move before replying, to see what the piece that just moved now attacks.",
+    "Start on EASY to learn how the pieces move, and change the level later with NEW GAME, which reopens the start screen."
+  ],
+  "controls": [
+    "Mouse or touch: click or tap a piece, then a marked square. Tapping the selected piece again deselects it.",
+    "Drag and drop: hold a piece, drag it to a legal square and release.",
+    "Buttons: UNDO takes back a move, or your move and the computer's reply. FLIP BOARD turns the board. NEW GAME returns to the start screen.",
+    "There are no keyboard controls."
+  ]
+}

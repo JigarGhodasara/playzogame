@@ -1,0 +1,73 @@
+{
+  "desc": [
+    "Memory Match is a card-pairing game, also known as Concentration or Pairs. Sixteen cards lie face down in a 4 by 4 grid, hiding eight pairs of pictures. You turn over two cards at a time and try to remember where each picture is, until every pair has been found.",
+    "In our version the pictures are eight emoji: a dog, a cat, a fox, a frog, an octopus, a butterfly, a turtle and a pumpkin. Click or tap a card to turn it over. If the second card shows the same picture, both stay face up. If not, both remain visible for about a second and then turn back.",
+    "Two counters sit above the board. Moves goes up by one each time you turn over a second card, whether or not the two match. Pairs shows how many of the eight pairs you have found. There is no clock and no limit on moves, so you can take as long as you like over each choice.",
+    "The game ends when all eight pairs are face up, and the final screen reports your move count. Eight moves is the lowest possible result and needs luck as well as memory. It is a solo game suited to children and to adults who want a short memory exercise."
+  ],
+  "faq": [
+    {
+      "q": "How are moves counted in Memory Match?",
+      "a": "One move is one attempt, meaning two cards turned over. The counter rises when the second card is revealed, for a match and a miss alike. Turning over a single card does not count until you choose its partner. A whole game therefore takes at least eight moves."
+    },
+    {
+      "q": "What counts as a good result?",
+      "a": "Eight moves is a perfect game, but it requires every first guess to be right, which is very unlikely. Finishing in about 12 to 16 moves shows that you remembered most of what you saw. Results above 20 usually mean cards were revealed more than once before being paired."
+    },
+    {
+      "q": "How long do I get to look at two cards that do not match?",
+      "a": "Roughly one second. The cards stay face up briefly, shake to signal the miss and then turn back. During that time the board is locked and further clicks are ignored, so use the pause to note both pictures and their positions instead of hurrying to the next card."
+    },
+    {
+      "q": "Is there a timer or a best score?",
+      "a": "No. This version records only the number of moves and the pairs found in the current game. Nothing is stored between games, so write your result down if you want to beat it later. Play Again deals a new, freshly shuffled layout of the same eight pictures."
+    },
+    {
+      "q": "Can I turn a card back or change my first choice?",
+      "a": "No. Once a card is face up it stays up until you choose a second one. Clicking the same card again does nothing, and matched cards cannot be selected. If you turn over a first card by accident, you can still limit the damage by choosing a useful second card."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Always start a move with a new card",
+      "body": "Begin each move with a card you have not yet seen, unless you already know where both halves of a pair are. If the new card matches a picture you remember, turn over its partner and take the pair. If it matches nothing, you have still learned one position. Starting with a card you already know only wins a pair when your second choice is a lucky guess."
+    },
+    {
+      "title": "Choose the second card with care",
+      "body": "When the first card of a move has no known partner, the second card should also be an unseen one. It has a small chance of being the match, and if it is not, you now know two more positions for the price of one move. Turning over a card you have already seen as the second choice tells you nothing new, so do it only when you are unsure of that card and want to check it."
+    },
+    {
+      "title": "Give every card a name and a place",
+      "body": "Pictures are forgotten faster than words. As each card appears, say a short phrase to yourself that joins the picture to its position, such as fox top left or turtle third row second card. With only sixteen positions, you can label the rows one to four and the columns one to four. A fixed labelling system also stops you from confusing two neighbouring cards a few moves later."
+    },
+    {
+      "title": "Take known pairs before you forget them",
+      "body": "As soon as you have seen both cards of a pair, turn them over on your next move. Waiting gains nothing, since the pair costs one move whenever you take it, and each new card you look at in the meantime makes the older positions harder to recall. Clearing a pair also removes two cards from the grid, which leaves fewer positions to hold in your head."
+    }
+  ],
+  "mistakes": [
+    "Turning cards over at random across the grid. Work through the unseen cards in a fixed order, such as row by row, so their positions are easier to recall.",
+    "Clicking again while a failed pair is still showing. The board ignores input for about a second, so use that time to memorise both pictures.",
+    "Looking again at a card you already know just to be sure. This spends a move on old information. Trust your memory and turn over an unseen card.",
+    "Trying to memorise only the pictures. Without a position attached, knowing that a frog exists is no help, so always store the picture together with its row and column."
+  ],
+  "history": "Matching games based on memory are much older than playing cards printed for the purpose. In Japan, pairs of painted shells were matched in a traditional game called kai-awase, and in Europe the same idea was played with an ordinary pack of cards spread face down on a table. The English names Concentration, Pairs and Pelmanism all refer to this game. Sets of picture cards made specially for children became common in the twentieth century. Computer versions followed, as the rules are simple to program and the grid can be made any size, from a few pairs to dozens.",
+  "steps": [
+    "The game begins as soon as it loads, with sixteen cards shuffled face down in a 4 by 4 grid.",
+    "Click or tap any card to turn it over and see its picture. It stays face up while you choose again.",
+    "Click or tap a second card. The Moves counter goes up by one whether or not the two cards match.",
+    "If the pictures match, both cards stay face up and the Pairs counter rises by one.",
+    "If they differ, both cards stay visible for about a second, shake and turn face down again.",
+    "Find all eight pairs to see the You Win screen with your move count. Press Play Again for a new shuffle."
+  ],
+  "tips": [
+    "Take your time, because nothing is timed and a slow, careful game always needs fewer moves than a fast one.",
+    "Avoid looking away from the screen during a game, since the positions are quickly lost after an interruption.",
+    "Play several games in a row and compare move counts, because each shuffle is different and luck varies."
+  ],
+  "controls": [
+    "Mouse: click a face-down card to turn it over.",
+    "Touch: tap a face-down card to turn it over.",
+    "Button: Play Again on the win screen deals a new game. There are no keyboard controls."
+  ]
+}

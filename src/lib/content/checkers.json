@@ -1,0 +1,74 @@
+{
+  "desc": [
+    "Checkers, also called draughts, is a board game for two in which each side tries to capture or immobilise the other side's pieces. Our version uses the 8 by 8 board with 12 pieces each, placed on the dark squares of the three rows nearest each player.",
+    "You can play against the computer at Easy, Medium or Hard, or choose 2 Players and share one device. White starts at the bottom and always moves first. Against the computer you are White. Tap a piece to see its legal squares, then tap a highlighted square to move.",
+    "Ordinary pieces, called men, move and capture diagonally forward only. A man that reaches the far row becomes a king, which moves and captures one square diagonally in any direction. Captures are compulsory: when a jump is available the pieces that can make it are ringed, and a multiple jump must be completed.",
+    "A player with no legal move loses, whether all their pieces have been captured or are blocked. The game is drawn after 40 moves by each side without a capture or a move by a man. Piece counts are shown beside the board, and Undo takes back moves without limit. It suits beginners learning the rules as well as players who want a solid opponent."
+  ],
+  "faq": [
+    {
+      "q": "What is the difference between Easy, Medium and Hard?",
+      "a": "The levels differ in how far ahead the computer looks. Easy looks about two moves ahead, picks at random among moves it rates as roughly equal, and sometimes plays a completely random move. Medium looks five moves ahead. Hard looks up to eight moves ahead, within a short time limit for each move."
+    },
+    {
+      "q": "Do I have to capture when I can?",
+      "a": "Yes. If any of your pieces can jump, you must jump, and the pieces able to capture are marked with a pulsing ring. Tapping another piece shows a warning instead of moving it. When more than one capture is possible you may choose any of them, including a shorter one."
+    },
+    {
+      "q": "How do kings move in this version?",
+      "a": "A king moves one square diagonally, forwards or backwards, and captures by jumping one adjacent rival piece in any direction. It does not slide along the whole diagonal as kings do in some international rules. A man that reaches the far row by a jump is crowned and its move ends there."
+    },
+    {
+      "q": "How does the Undo button work?",
+      "a": "Against the computer, Undo removes the computer's reply together with your last move, so it is your turn again. In a two-player game it takes back one move at a time. You can press it repeatedly to go back to the start, and also to cancel a multiple jump you have begun. It is disabled once the game is over."
+    },
+    {
+      "q": "When is a game of Checkers a draw?",
+      "a": "The game ends in a draw when 40 moves have been made by each side in a row without any capture and without any man moving, which means only kings have been moving. This stops endless king chases. Any capture or any move by a man resets the count."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Use forced captures as a weapon",
+      "body": "Because the opponent must jump, you decide where their piece will land. Offer one man so that the capturing piece ends up on a square where you can jump it, and if possible a second piece behind it. The classic two-for-one works this way: give up one man, and the forced capture pulls a rival piece out of line and opens a double jump for you. Before every move, check what each side would be forced to take."
+    },
+    {
+      "title": "Keep your men connected",
+      "body": "A piece can only be jumped if the square directly behind it is empty. Men that advance in pairs or in a triangle, each one covered from behind by another, cannot be captured without an exchange. A man sent ahead alone is easily lost. Move up the middle of the board where possible, since a man on an edge square has only one forward square and takes little part in the play."
+    },
+    {
+      "title": "Hold the back row with purpose",
+      "body": "The opponent cannot crown a man while your back-row squares are occupied, so leave those pieces at home in the first half of the game. You do not need all four. Two well-placed back men, with one empty square between them, cover most of the crowning squares and release the others for the attack. Release the last guards only when you need them to win a race for a king."
+    },
+    {
+      "title": "Count moves in the endgame",
+      "body": "With few pieces left, the game is often decided by who has to move. Since a player with no legal move loses, you can win with equal material by pinning the last rival men against an edge, or behind your own pieces, until every available move loses a piece. When you are one piece ahead, exchange pieces whenever you can. Three pieces against two is a much easier win than six against five."
+    }
+  ],
+  "mistakes": [
+    "Moving a man forward without checking the square behind it. If that square is empty and a rival piece is diagonally in front, the man can be jumped.",
+    "Emptying the back row in the opening. Each back square you leave gives the opponent a place to crown, so keep at least two men at home.",
+    "Taking the first capture offered. A free piece is often bait for a double jump, so look at where your piece lands before accepting.",
+    "Lining men up along the edges because it feels safe. Edge pieces cannot be jumped, but they control one square only and are easily blocked."
+  ],
+  "history": "Checkers belongs to one of the oldest families of board games. Games played by jumping over and removing pieces are known from the ancient world, and the medieval game alquerque is usually named as a direct ancestor. The form played on a chessboard developed in Europe during the Middle Ages, and the rule that a capture must be taken was added later. Many national variants exist, which differ in board size and in how far a king may move. In 2007 a research team led by Jonathan Schaeffer showed by computer analysis that the 8 by 8 game ends in a draw when both sides play perfectly.",
+  "steps": [
+    "On the opening screen choose VS COMPUTER or 2 PLAYERS. Against the computer, also pick EASY, MEDIUM or HARD, then press Play.",
+    "White starts at the bottom and moves first. Tap one of your pieces to highlight the squares it can move to.",
+    "Tap a highlighted square to move. Men move one square diagonally forward onto an empty dark square.",
+    "When a capture is possible you must take it. Jump over the rival piece, and keep jumping while the status reads KEEP JUMPING.",
+    "A man that reaches the far row is crowned a king, which moves and captures one square diagonally in any direction.",
+    "You win when your opponent has no legal move left. Forty moves each without a capture or a man move is a draw."
+  ],
+  "tips": [
+    "Watch the piece counts beside the board, which show at a glance who is ahead after an exchange.",
+    "Start on EASY to learn how forced captures work, then move to MEDIUM once you win regularly.",
+    "Use UNDO after a blunder to replay the position and see which move would have avoided the loss."
+  ],
+  "controls": [
+    "Mouse or touch: click or tap a piece to select it, then click or tap a highlighted square to move or jump.",
+    "UNDO button: takes back your last move, or cancels a multiple jump you have started.",
+    "NEW GAME button: returns to the opening screen, where you choose the mode and difficulty again.",
+    "There are no keyboard controls."
+  ]
+}

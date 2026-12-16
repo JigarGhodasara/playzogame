@@ -1,0 +1,74 @@
+{
+  "desc": [
+    "Word Search is a puzzle in which a list of words is hidden inside a square grid of letters and the player has to find and mark each one. Every word lies in a single straight line, and the unused squares are filled with random letters.",
+    "Our version builds a new grid each time from one of seven themes: Christmas, Animals, Fruits, Countries, Sports, Space and Food. Each theme has a pool of about 26 to 30 words, and a puzzle uses a random selection of them, shown in alphabetical order beside the grid.",
+    "Three levels change the size and the directions. Easy is an 8 by 8 grid with 6 words running left to right or top to bottom. Medium is 10 by 10 with 8 words and adds diagonals. Hard is 12 by 12 with 10 words that may also be written backwards, in any of eight directions.",
+    "To mark a word, drag from one end to the other, or tap the first letter and then the last. A found word is coloured in and crossed off the list. A timer counts up from the start, wrong selections carry no penalty, and three hints are available per puzzle. It suits children building vocabulary and adults who want a calm puzzle."
+  ],
+  "faq": [
+    {
+      "q": "What is the difference between Easy, Medium and Hard?",
+      "a": "Easy gives 6 words of up to seven letters in an 8 by 8 grid, reading across or down only. Medium gives 8 words in a 10 by 10 grid and adds two diagonal directions. Hard gives 10 words in a 12 by 12 grid and allows all eight directions, including reversed words."
+    },
+    {
+      "q": "How does the hint work?",
+      "a": "Pressing Hint picks one of the words you have not found, at random, and flashes its first letter in the grid for about two seconds. It does not say which word it belongs to or which way it runs. You get three hints per puzzle and they add no time."
+    },
+    {
+      "q": "Is there a penalty for marking the wrong letters?",
+      "a": "No. A wrong selection flashes briefly, the board shakes and nothing else happens. The timer keeps running at the normal rate and no points are taken away, because the only result recorded is the time you needed to find every word on the list."
+    },
+    {
+      "q": "Do I have to drag from the first letter to the last?",
+      "a": "No. A word is accepted whether you mark it from its first letter to its last or the other way round. With the tap method, tap one end, then the other end. If the two squares are not on a straight line the selection is rejected."
+    },
+    {
+      "q": "Can the same word appear twice in one grid?",
+      "a": "No. After filling the empty squares the generator checks that each listed word can be read exactly once in the whole grid, in any direction, and it refills the grid if not. Words may cross and share a letter, but you will never find a second copy by accident."
+    }
+  ],
+  "strategy": [
+    {
+      "title": "Search for the rarest letter in the word",
+      "body": "The filler letters are chosen evenly from the whole alphabet, so a common letter such as E turns up about as often as a Z. Instead of scanning for the first letter, pick the least common letter of the word by position, for example the K in KOALA or the double O in COOKIE, and check the squares around each one. Double letters are especially quick to spot because few random pairs match."
+    },
+    {
+      "title": "Scan in the directions your level allows",
+      "body": "On Easy every word reads left to right or downwards, so read each row like a line of text, then each column from the top. On Medium, diagonals always travel towards the right, either rising or falling, and no word is reversed. Only Hard requires you to read right to left and upwards as well. Knowing this stops you wasting time checking directions that the level never uses."
+    },
+    {
+      "title": "Find the longest words first",
+      "body": "Long words have few places to fit. A nine-letter word in the 10 by 10 Medium grid can start in only two positions along any row or column. Check the list for the longest entries and run your eye along full rows, columns and the main diagonals. Once they are coloured in, the remaining short words have less uncoloured space to hide in and stand out sooner."
+    },
+    {
+      "title": "Use crossings and found words as landmarks",
+      "body": "Words are allowed to cross each other and share a square. When you have marked a word, look at each of its letters and ask whether an unfound word contains it. If PLANET is marked and SATURN is missing, check the lines running through the A, the N and the T. On Hard this works well, because ten words in the grid produce frequent crossings."
+    }
+  ],
+  "mistakes": [
+    "Reading only left to right on Hard. Half of the eight directions run backwards or upwards there, so also scan each row from the right and each column from the bottom.",
+    "Spending all three hints in the first minute. A hint only flashes one starting letter, so keep them for the final one or two words.",
+    "Dragging loosely on a small screen and marking a neighbouring row. Use the two-tap method instead: tap the first letter, then the last.",
+    "Hunting for one stubborn word for too long. Move on to the next entry in the list, since each word you colour in makes the others easier to see."
+  ],
+  "history": "The word search is a fairly recent puzzle compared with the crossword. In the English-speaking world it is usually credited to Norman Gibat, who printed one in a small advertising paper in Norman, Oklahoma, in 1968. Local teachers asked for copies to use in class, and the idea spread through schools and newspaper syndication. Similar letter-grid puzzles are known in Spanish as sopa de letras, or letter soup. The format has stayed popular in puzzle magazines and classrooms because it needs no specialist knowledge and can be themed around any vocabulary list. This version generates each grid by program, so the layout differs every time.",
+  "steps": [
+    "On the start screen pick one of the seven themes and a level, EASY 8×8, MEDIUM 10×10 or HARD 12×12, then press Play.",
+    "Read the word list. Easy hides 6 words, Medium 8 and Hard 10, and the timer starts counting as soon as the grid appears.",
+    "Find a word in the grid and drag in a straight line from one end to the other, then release.",
+    "A correct word is coloured in the grid and on the list, and the Found counter goes up. A wrong selection flashes and the board shakes.",
+    "Press Hint to flash the first letter of one unfound word. You have three hints in each puzzle.",
+    "When every word is found a Puzzle Solved box shows the theme, level and your time. Press Next Puzzle for a new grid."
+  ],
+  "tips": [
+    "Work through the list from top to bottom and tick words off in order, so you always know which ones are still missing.",
+    "On a phone, turn the screen sideways if the letters feel small, because the word list then moves beside the grid.",
+    "Begin with Easy, where words only read across or down, and move to Medium once you finish without using hints."
+  ],
+  "controls": [
+    "Drag across the letters with the mouse or a finger. The line snaps to the nearest straight or diagonal direction.",
+    "Alternatively tap or click one end of a word and then the other end. Tapping the same letter again cancels the selection.",
+    "Hint (3) flashes a starting letter, New Game builds another grid with the same settings, and the theme button reopens the theme and level screen.",
+    "There are no keyboard controls."
+  ]
+}

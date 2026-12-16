@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { games } from "@/lib/games";
 import { getGuide, getAllGuides } from "@/lib/guides";
+import { getExtra } from "@/lib/extra";
 
 export function generateStaticParams() {
   return getAllGuides().map((g) => ({ slug: g.slug }));
@@ -40,6 +41,7 @@ export default async function HowToPlayPage({ params }: { params: Promise<{ slug
   if (!guide) notFound();
 
   const game = games.find((g) => g.slug === slug)!;
+  const extra = getExtra(slug);
 
   return (
     <>
@@ -149,6 +151,47 @@ export default async function HowToPlayPage({ params }: { params: Promise<{ slug
             ))}
           </ul>
         </div>
+
+        {extra && (
+          <>
+            <div className="rounded-xl p-6 sm:p-8 mb-6" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
+              <h2 className="text-[1.1rem] font-black uppercase mb-4" style={{ letterSpacing: "0.04em" }}>
+                {guide.gameName.toUpperCase()} STRATEGY IN DEPTH
+              </h2>
+              <div className="flex flex-col gap-5">
+                {extra.strategy.map((st, i) => (
+                  <div key={i}>
+                    <h3 className="text-[0.9rem] font-extrabold uppercase mb-1.5" style={{ color: "var(--accent)", letterSpacing: "0.03em" }}>
+                      {st.title}
+                    </h3>
+                    <p className="text-[0.92rem] leading-relaxed" style={{ color: "var(--fg-muted)" }}>{st.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-xl p-6 sm:p-8 mb-6" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
+              <h2 className="text-[1.1rem] font-black uppercase mb-4" style={{ letterSpacing: "0.04em" }}>
+                COMMON MISTAKES TO AVOID
+              </h2>
+              <ul className="list-none p-0 m-0 flex flex-col gap-3">
+                {extra.mistakes.map((m, i) => (
+                  <li key={i} className="flex gap-2 items-start">
+                    <span style={{ color: "var(--accent)" }}>✕</span>
+                    <p className="text-[0.92rem] leading-relaxed" style={{ color: "var(--fg-muted)" }}>{m}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-xl p-6 sm:p-8 mb-8" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
+              <h2 className="text-[1.1rem] font-black uppercase mb-4" style={{ letterSpacing: "0.04em" }}>
+                A SHORT HISTORY OF {guide.gameName.toUpperCase()}
+              </h2>
+              <p className="text-[0.92rem] leading-relaxed" style={{ color: "var(--fg-muted)" }}>{extra.history}</p>
+            </div>
+          </>
+        )}
 
         {/* Play Now */}
         <div className="text-center mb-8">
