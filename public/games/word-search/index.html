@@ -207,6 +207,7 @@
 <script>
 //GEN-START
 const THEMES={
+  CHRISTMAS:['SANTA','SNOW','ELF','GIFT','TREE','STAR','BELL','SLEIGH','CANDY','HOLLY','ANGEL','CAROL','TINSEL','WREATH','RUDOLPH','COOKIE','CANDLE','WINTER','FROSTY','RIBBON','JOLLY','MERRY','TOYS','NOEL','REINDEER','STOCKING','SNOWMAN','PRESENT','CHIMNEY','MISTLETOE'],
   ANIMALS:['TIGER','LION','ZEBRA','HORSE','MONKEY','RABBIT','PANDA','KOALA','CAMEL','EAGLE','SHARK','WHALE','DOLPHIN','GIRAFFE','ELEPHANT','SNAKE','FROG','DEER','WOLF','BEAR','GOAT','SHEEP','MOUSE','PARROT','OTTER','HIPPO'],
   FRUITS:['APPLE','MANGO','BANANA','ORANGE','GRAPE','LEMON','PEACH','CHERRY','PAPAYA','GUAVA','MELON','KIWI','PLUM','PEAR','LIME','COCONUT','APRICOT','FIG','DATE','BERRY','LYCHEE','AVOCADO','OLIVE','QUINCE','RAISIN','PRUNE'],
   COUNTRIES:['INDIA','JAPAN','CHINA','BRAZIL','CANADA','FRANCE','GERMANY','ITALY','SPAIN','EGYPT','KENYA','NEPAL','PERU','CHILE','CUBA','MEXICO','RUSSIA','TURKEY','GREECE','NORWAY','SWEDEN','POLAND','IRELAND','VIETNAM','THAILAND','AUSTRALIA'],
@@ -336,7 +337,8 @@ const $=id=>document.getElementById(id);
 const SVGNS='http://www.w3.org/2000/svg';
 const COLORS=['#ec4899','#06b6d4','#22c55e','#a855f7','#ef4444','#3b82f6','#0d9488','#d946ef','#6366f1','#e11d48'];
 
-let theme='ANIMALS',level='EASY';
+// Christmas is the default theme during December
+let theme=new Date().getMonth()===11?'CHRISTMAS':'ANIMALS',level='EASY';
 let puzzle=null,found=[],cellPx=30,hints=3,seconds=0,timer=null,over=true;
 let drag=null,anchor=null,svg=null,liveLine=null;
 
