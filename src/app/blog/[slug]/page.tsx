@@ -59,14 +59,25 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           className="rounded-xl p-6 sm:p-8"
           style={{ background: "var(--card)", border: "1px solid var(--border)" }}
         >
-          {post.content.map((para, i) => (
+          {post.content.map((para, i) => {
+            const heading = para.match(/^<strong>([^<]+)<\/strong>$/);
+            return heading ? (
+              <h2
+                key={i}
+                className="text-[1.05rem] font-black uppercase mt-7 mb-3"
+                style={{ color: "var(--fg)", letterSpacing: "0.03em" }}
+              >
+                {heading[1]}
+              </h2>
+            ) : (
             <p
               key={i}
               className="text-[0.95rem] leading-[1.9] mb-4"
               style={{ color: "var(--fg-muted)" }}
               dangerouslySetInnerHTML={{ __html: para }}
             />
-          ))}
+            );
+          })}
         </div>
       </div>
 

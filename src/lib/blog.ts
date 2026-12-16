@@ -1,3 +1,18 @@
+import b0 from "./blogContent/best-arcade-games-online-free-2026.json";
+import b1 from "./blogContent/best-puzzle-games-sharpen-brain.json";
+import b2 from "./blogContent/best-strategy-board-games-online.json";
+import b3 from "./blogContent/carrom-game-tips-for-beginners.json";
+import b4 from "./blogContent/free-browser-games-no-download.json";
+import b5 from "./blogContent/free-online-brain-games.json";
+import b6 from "./blogContent/fun-games-play-when-bored.json";
+import b7 from "./blogContent/history-classic-arcade-games.json";
+import b8 from "./blogContent/improve-reflexes-free-online-games.json";
+import b9 from "./blogContent/play-games-online-without-downloading.json";
+import b10 from "./blogContent/snake-game-high-score-tips.json";
+import b11 from "./blogContent/top-10-free-browser-games.json";
+import b12 from "./blogContent/why-html5-games-are-future.json";
+import b13 from "./blogContent/word-search-tips-and-tricks.json";
+
 export interface BlogPost {
   id: number;
   title: string;
@@ -309,6 +324,32 @@ export const blogPosts: BlogPost[] = [
     tags: ["CARROM", "TIPS", "BOARD GAMES"],
   },
 ];
+
+const rewritten: Record<string, { excerpt: string; content: string[] }> = {
+  "best-arcade-games-online-free-2026": b0,
+  "best-puzzle-games-sharpen-brain": b1,
+  "best-strategy-board-games-online": b2,
+  "carrom-game-tips-for-beginners": b3,
+  "free-browser-games-no-download": b4,
+  "free-online-brain-games": b5,
+  "fun-games-play-when-bored": b6,
+  "history-classic-arcade-games": b7,
+  "improve-reflexes-free-online-games": b8,
+  "play-games-online-without-downloading": b9,
+  "snake-game-high-score-tips": b10,
+  "top-10-free-browser-games": b11,
+  "why-html5-games-are-future": b12,
+  "word-search-tips-and-tricks": b13,
+};
+
+// Full-length articles live in src/lib/blogContent; they replace the short originals above.
+for (const post of blogPosts) {
+  const r = rewritten[post.slug];
+  if (r) {
+    post.excerpt = r.excerpt;
+    post.content = r.content;
+  }
+}
 
 export function getBlogBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find((p) => p.slug === slug);
