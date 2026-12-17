@@ -12,6 +12,7 @@ import b10 from "./blogContent/snake-game-high-score-tips.json";
 import b11 from "./blogContent/top-10-free-browser-games.json";
 import b12 from "./blogContent/why-html5-games-are-future.json";
 import b13 from "./blogContent/word-search-tips-and-tricks.json";
+import b14 from "./blogContent/ludo-game-strategy-tips.json";
 
 export interface BlogPost {
   id: number;
@@ -323,6 +324,15 @@ export const blogPosts: BlogPost[] = [
     date: "2026-12-16",
     tags: ["CARROM", "TIPS", "BOARD GAMES"],
   },
+  {
+    id: 15,
+    title: "7 Ludo Strategies for Beginners That Fit the Real Rules",
+    slug: "ludo-game-strategy-tips",
+    excerpt: "",
+    content: [],
+    date: "2026-12-17",
+    tags: ["LUDO", "STRATEGY", "BOARD GAMES"],
+  },
 ];
 
 const rewritten: Record<string, { excerpt: string; content: string[] }> = {
@@ -340,6 +350,7 @@ const rewritten: Record<string, { excerpt: string; content: string[] }> = {
   "top-10-free-browser-games": b11,
   "why-html5-games-are-future": b12,
   "word-search-tips-and-tricks": b13,
+  "ludo-game-strategy-tips": b14,
 };
 
 // Full-length articles live in src/lib/blogContent; they replace the short originals above.
