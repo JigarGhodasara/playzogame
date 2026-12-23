@@ -5,6 +5,7 @@ import GameContent from "@/components/GameContent";
 import { getGuide } from "@/lib/guides";
 import { getCategoriesForGame, getRelatedGames } from "@/lib/categories";
 import { getExtra } from "@/lib/extra";
+import { gameSeo } from "@/lib/seo";
 
 export function generateStaticParams() {
   return games.map((g) => ({ slug: g.slug }));
@@ -15,9 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const game = getGameBySlug(slug);
   if (!game) return { title: "PlayzoGame" };
   const desc = (getExtra(slug)?.desc ?? game.desc)[0].replace(/<[^>]*>/g, "");
+  const seo = gameSeo[slug];
   return {
-    title: `Play ${game.name} Online Free - No Download`,
-    description: `${game.name} game online free on PlayzoGame — play instantly with no download and no login. ${desc} Works in your browser on PC and mobile!`,
+    title: seo?.title ?? `Play ${game.name} Online Free - No Download`,
+    description:
+      seo?.description ??
+      `${game.name} game online free on PlayzoGame — play instantly with no download and no login. ${desc} Works in your browser on PC and mobile!`,
     keywords: [
       `play ${game.name.toLowerCase()} online`,
       `play ${game.name.toLowerCase()} online free`,
@@ -29,8 +33,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       "free online game", "play online", "no download game", "browser game",
     ],
     openGraph: {
-      title: `Play ${game.name} Free Online | PlayzoGame`,
-      description: desc,
+      title: seo ? `${seo.title} | PlayzoGame` : `Play ${game.name} Free Online | PlayzoGame`,
+      description: seo?.description ?? desc,
       url: `https://www.playzogame.com/game/${slug}`,
       siteName: "PlayzoGame",
       images: [{ url: `https://www.playzogame.com/og?title=${encodeURIComponent(`Play ${game.name} Online Free`)}`, width: 1200, height: 630, alt: game.name }],
@@ -38,8 +42,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     twitter: {
       card: "summary_large_image",
-      title: `Play ${game.name} Free Online`,
-      description: desc,
+      title: seo?.title ?? `Play ${game.name} Free Online`,
+      description: seo?.description ?? desc,
       images: [`https://www.playzogame.com/og?title=${encodeURIComponent(`Play ${game.name} Online Free`)}`],
     },
     alternates: {
