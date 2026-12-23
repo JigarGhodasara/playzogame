@@ -13,6 +13,7 @@ import b11 from "./blogContent/top-10-free-browser-games.json";
 import b12 from "./blogContent/why-html5-games-are-future.json";
 import b13 from "./blogContent/word-search-tips-and-tricks.json";
 import b14 from "./blogContent/ludo-game-strategy-tips.json";
+import b15 from "./blogContent/wordle-tips-best-starting-words.json";
 
 export interface BlogPost {
   id: number;
@@ -333,6 +334,15 @@ export const blogPosts: BlogPost[] = [
     date: "2026-12-17",
     tags: ["LUDO", "STRATEGY", "BOARD GAMES"],
   },
+  {
+    id: 16,
+    title: "Wordle Tips: The Best Starting Words for Our Game, Tested",
+    slug: "wordle-tips-best-starting-words",
+    excerpt: "",
+    content: [],
+    date: "2026-12-23",
+    tags: ["WORDLE", "WORD GAMES", "TIPS"],
+  },
 ];
 
 const rewritten: Record<string, { excerpt: string; content: string[] }> = {
@@ -351,6 +361,7 @@ const rewritten: Record<string, { excerpt: string; content: string[] }> = {
   "why-html5-games-are-future": b12,
   "word-search-tips-and-tricks": b13,
   "ludo-game-strategy-tips": b14,
+  "wordle-tips-best-starting-words": b15,
 };
 
 // Full-length articles live in src/lib/blogContent; they replace the short originals above.

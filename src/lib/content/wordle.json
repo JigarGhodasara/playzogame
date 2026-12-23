@@ -2,7 +2,7 @@
   "desc": [
     "Wordle is a word guessing game in which you have six attempts to find a hidden five-letter English word. After each guess the letters are coloured to show how close you are, and you use that feedback to choose the next guess.",
     "In our version, a green tile means the letter is in the word and in the right position. A yellow tile means the letter is in the word but in a different position. A grey tile means the letter is not in the word, or that you have used it more times than it appears. The on-screen keyboard takes the same colours, so you can see which letters are still untested.",
-    "The answer is picked at random from a built-in list of 75 common words each time you start, so there is no daily limit: when a round ends, press New Word to play again. If you use all six rows without success, the answer is shown. The game does not keep statistics or streaks.",
+    "The answer is picked at random from a built-in list of 76 common words each time you start, so there is no daily limit: when a round ends, press New Word to play again. If you use all six rows without success, the answer is shown. The game does not keep statistics or streaks.",
     "Type with a physical keyboard, pressing Enter to submit and Backspace to delete, or tap the on-screen keys. A guess must have five letters, but it is not checked against a dictionary. The game suits anyone who likes vocabulary and deduction in rounds of a few minutes."
   ],
   "faq": [
@@ -24,7 +24,7 @@
     },
     {
       "q": "What kind of words can be the answer?",
-      "a": "The list holds 75 five-letter words, mostly everyday nouns and adjectives such as ocean, tiger and lemon, with a few less common ones such as epoch, nymph and umbra. Every answer is a single word of exactly five letters, and some contain a repeated letter."
+      "a": "The list holds 76 five-letter words, mostly everyday nouns and adjectives such as ocean, tiger and lemon, with a few less common ones such as epoch, nymph and umbra. Every answer is a single word of exactly five letters, and some contain a repeated letter."
     }
   ],
   "strategy": [
