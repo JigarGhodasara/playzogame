@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getBlogBySlug(slug);
   if (!post) return { title: "PlayzoGame" };
   return {
-    title: `${post.title} | Blog`,
+    title: post.title,
     description: post.excerpt,
     keywords: [...post.tags.map((t) => t.toLowerCase()), "free online games", "browser games", "playzogame"],
     openGraph: {
